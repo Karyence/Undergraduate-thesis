@@ -288,14 +288,14 @@ def main():
     dy_model = joblib.load(DAILY_MODEL_PATH)
     dy_feats = list(joblib.load(DAILY_FEAT_PATH))
 
-    # 加载 WorldPop 1-km 人口
+    # 加载 WorldPop 1-km 人口（使用 xarray 最近邻精准匹配，彻底避免 .round(3) 浮点精度错位导致人口丢失）
     ds_pop = xr.open_dataset(POP_NC_PATH)
-    pop_df = ds_pop.to_dataframe().reset_index().rename(columns={"longitude": "lon", "latitude": "lat"})
-    pop_col = [c for c in pop_df.columns if c not in ["lon", "lat", "spatial_ref"]][0]
-    pop_df = pop_df[["lon", "lat", pop_col]].rename(columns={pop_col: "pop"})
-    pop_df["lon"] = pop_df["lon"].round(3)
-    pop_df["lat"] = pop_df["lat"].round(3)
-    pop_df = pop_df.drop_duplicates(subset=["lat", "lon"]).reset_index(drop=True)
+    pop_var = [v for v in ds_pop.data_vars][0]
+    da_pop = ds_pop[pop_var]
+    if "longitude" in da_pop.dims:
+        da_pop = da_pop.rename({"longitude": "lon", "latitude": "lat"})
+    raw_nc_pop_sum = float(np.nansum(da_pop.values))
+    print(f"  📌 原始人口栅格总人口: {raw_nc_pop_sum / 1e6:.2f} million ({raw_nc_pop_sum:,.0f} 人)")
 
     grid_files = sorted(glob.glob(f"{INFERENCE_DIR}/YRD_Grid_Hourly_Features_Terrain_2025*.parquet"))
     if not grid_files:
@@ -324,6 +324,13 @@ def main():
 
     prev_h = None
     prev_d = None
+    sum_h_ann = None
+    sum_d_ann = None
+    sum_h_win = None
+    sum_d_win = None
+    n_win_days = 0
+    exc75_pop_days_h = 0.0
+    exc75_pop_days_d = 0.0
 
     # 结构：acc[erf_name][thr_name][bound] -> dict(annual_h, annual_d, winter_h, winter_d)
     acc_total = {}
@@ -357,8 +364,13 @@ def main():
         # 首日初始化坐标、人口、分省死亡基线及所有累加器
         if grid_coords is None:
             grid_coords = daily_merged[["lon", "lat"]].copy()
-            merged_pop = pd.merge(grid_coords, pop_df, on=["lon", "lat"], how="left")
-            pop_aligned = np.maximum(np.nan_to_num(merged_pop["pop"].values, nan=0.0), 0.0)
+            lat_idx = xr.DataArray(grid_coords["lat"].values, dims="points")
+            lon_idx = xr.DataArray(grid_coords["lon"].values, dims="points")
+            pop_vals = da_pop.sel(lat=lat_idx, lon=lon_idx, method="nearest", tolerance=0.015).values
+            pop_aligned = np.maximum(np.nan_to_num(pop_vals, nan=0.0), 0.0)
+            matched_pop_sum = float(np.sum(pop_aligned))
+            print(f"  ✅ 对齐后网格总人口: {matched_pop_sum / 1e6:.2f} million (覆盖原始人口 {matched_pop_sum / max(raw_nc_pop_sum, 1.0) * 100:.2f}%)")
+            assert matched_pop_sum > raw_nc_pop_sum * 0.90, f"人口匹配率异常偏低: {matched_pop_sum} vs {raw_nc_pop_sum}" 
 
             prov_labels, mort_rates = assign_province_mortality(
                 grid_coords["lon"].values, grid_coords["lat"].values, pop_aligned
@@ -406,6 +418,20 @@ def main():
         X_dy = daily_merged[dy_feats].astype("float32").values
         val_d = np.clip(batch_predict(dy_model, X_dy), 0.0, 300.0)
         val_h = daily_merged["pred_h"].values
+
+        if sum_h_ann is None:
+            sum_h_ann = np.zeros_like(val_h, dtype=np.float64)
+            sum_d_ann = np.zeros_like(val_d, dtype=np.float64)
+            sum_h_win = np.zeros_like(val_h, dtype=np.float64)
+            sum_d_win = np.zeros_like(val_d, dtype=np.float64)
+        sum_h_ann += val_h
+        sum_d_ann += val_d
+        if is_winter:
+            sum_h_win += val_h
+            sum_d_win += val_d
+            n_win_days += 1
+        exc75_pop_days_h += float(np.sum(pop_aligned[val_h >= 75.0]))
+        exc75_pop_days_d += float(np.sum(pop_aligned[val_d >= 75.0]))
 
         # 计算 2 日滑动平均 (lag 0-1)；首日取当日值
         if prev_h is None:
@@ -467,6 +493,16 @@ def main():
             "Exposure_Window": "2-day moving average (lag 0-1)",
             "Baseline_Mortality_Source": "2025 Provincial Statistical Communiques (per 1,000 residents), National 8.04/1000 fallback",
             "Provincial_Rates_Per_1000": PROVINCE_MORTALITY_RATE_PER_1000,
+        },
+        "Calibrated_Exposure_Check": {
+            "PWE_Annual_Hourly": float(np.sum(pop_aligned * (sum_h_ann / len(grid_files))) / total_pop),
+            "PWE_Annual_Direct": float(np.sum(pop_aligned * (sum_d_ann / len(grid_files))) / total_pop),
+            "PWE_Winter_Hourly": float(np.sum(pop_aligned * (sum_h_win / max(n_win_days, 1))) / total_pop),
+            "PWE_Winter_Direct": float(np.sum(pop_aligned * (sum_d_win / max(n_win_days, 1))) / total_pop),
+            "Exceed_Days_Per_Person_Hourly": exc75_pop_days_h / total_pop,
+            "Exceed_Days_Per_Person_Direct": exc75_pop_days_d / total_pop,
+            "Exceed_Billion_Person_Days_Hourly": exc75_pop_days_h / 1e9,
+            "Exceed_Billion_Person_Days_Direct": exc75_pop_days_d / 1e9,
         },
         "Results": {},
     }
