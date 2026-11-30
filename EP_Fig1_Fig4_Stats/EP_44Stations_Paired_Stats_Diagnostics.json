@@ -1,0 +1,40 @@
+{
+  "N_Stations": 44,
+  "Definition": "dRMSE = RMSE_direct - RMSE_hourly (positive = hourly-to-daily has lower RMSE)",
+  "Summary_Stats": {
+    "Mean_dRMSE": 0.722907203624011,
+    "SD_dRMSE": 0.875202356791902,
+    "Mean_95CI_Bootstrap": [
+      0.47254873172182466,
+      0.9819249465376731
+    ],
+    "Median_dRMSE": 0.6755063673802129,
+    "IQR_Q25_Q75": [
+      0.2613257772645463,
+      1.165547705276785
+    ],
+    "Median_95CI_Bootstrap": [
+      0.4132287659529865,
+      1.0131084933155767
+    ],
+    "Min_dRMSE": -0.7986801891552098,
+    "Max_dRMSE": 3.1449856486545045,
+    "Skewness": 0.31953434820364346,
+    "Kurtosis_Excess": -0.08903514154801195,
+    "Stations_Improved_Count": 34,
+    "Stations_Improved_pct": 77.27272727272727
+  },
+  "Normality_Tests": {
+    "Shapiro_Wilk_W": 0.976918720685304,
+    "Shapiro_Wilk_p": 0.5151862869632554,
+    "Normal_at_0.05": true,
+    "DAgostino_K2": 1.0111110213149839,
+    "DAgostino_p": 0.6031704147493183
+  },
+  "Paired_Hypothesis_Tests": {
+    "Wilcoxon_SignedRank_Stat": 117.0,
+    "Wilcoxon_SignedRank_p": 2.1235524627627456e-06,
+    "Paired_Student_t_Stat": 5.4789887939846516,
+    "Paired_Student_t_p": 2.0818709353230724e-06
+  }
+}
