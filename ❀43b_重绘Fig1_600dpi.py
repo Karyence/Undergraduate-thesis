@@ -116,14 +116,11 @@ def main():
     ax = fig.add_axes([0.12, 0.145, 0.84, 0.77], projection=proj)
     ax.set_extent([lon_min, lon_max, lat_min, lat_max], crs=proj)
 
-    # 1) 全陆地地形 + 柔和山体阴影无缝渲染
-    ax.imshow(
-        rgb_shaded,
-        origin="lower",
-        extent=[float(lon.min()), float(lon.max()), float(lat.min()), float(lat.max())],
-        transform=proj,
-        interpolation="bilinear",
-        zorder=1,
+    # 1) 全陆地地形无缝高速渲染（ArcGIS 经典分层设色）
+    ax.pcolormesh(
+        lon, lat, elev_clean,
+        cmap=arcgis_dem_cmap, norm=norm,
+        shading="auto", transform=proj, zorder=1,
     )
 
     # 2) Cartopy 10m 矢量海洋层（浅蓝海域，绝不遮内陆）
