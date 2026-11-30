@@ -2,8 +2,8 @@
   "Metadata": {
     "Study_Year": 2025,
     "Evaluated_Days": 365,
-    "Total_Population": 335308.96875,
-    "Total_Population_Millions": 0.33530896875,
+    "Total_Population": 234571744.0,
+    "Total_Population_Millions": 234.571744,
     "Exposure_Window": "2-day moving average (lag 0-1)",
     "Baseline_Mortality_Source": "2025 Provincial Statistical Communiques (per 1,000 residents), National 8.04/1000 fallback",
     "Provincial_Rates_Per_1000": {
@@ -18,95 +18,105 @@
       "湖北": 8.86
     }
   },
+  "Calibrated_Exposure_Check": {
+    "PWE_Annual_Hourly": 33.71651046660438,
+    "PWE_Annual_Direct": 31.80773708930889,
+    "PWE_Winter_Hourly": 52.88619941655048,
+    "PWE_Winter_Direct": 49.94350336156522,
+    "Exceed_Days_Per_Person_Hourly": 15.68580092760329,
+    "Exceed_Days_Per_Person_Direct": 11.775847443665299,
+    "Exceed_Billion_Person_Days_Hourly": 3.6794456796247217,
+    "Exceed_Billion_Person_Days_Direct": 2.762281071938511
+  },
   "Results": {
     "Liu_2019_AllCause": {
       "Citation": "Liu et al. (2019), NEJM 381, 705-715 (652 cities, all-cause, lag 0-1)",
       "Scenarios": {
         "WHO_15": {
           "Counterfactual_C0_ugm3": 15.0,
-          "Annual_Hourly_to_Daily_Deaths": 34.194501229396046,
-          "Annual_Direct_Daily_Deaths": 30.87317295135002,
-          "Annual_Diff_Hourly_minus_Daily": 3.3213282780460247,
-          "Annual_Diff_pct": 10.757975162707693,
-          "Annual_Hourly_per_100k": 10.197908322246763,
-          "Annual_Direct_per_100k": 9.207380603758462,
-          "Winter_Hourly_to_Daily_Deaths": 16.674778792761,
-          "Winter_Direct_Daily_Deaths": 15.409462794723,
-          "Winter_Diff_Hourly_minus_Daily": 1.265315998038,
-          "Winter_Diff_pct": 8.211292080028318,
+          "Annual_Hourly_to_Daily_Deaths": 23481.625386727228,
+          "Annual_Direct_Daily_Deaths": 21211.446173713513,
+          "Annual_Diff_Hourly_minus_Daily": 2270.1792130137146,
+          "Annual_Diff_pct": 10.702614024625326,
+          "Annual_Hourly_per_100k": 10.010423670946158,
+          "Annual_Direct_per_100k": 9.042626282265912,
+          "Winter_Hourly_to_Daily_Deaths": 11485.783135814654,
+          "Winter_Direct_Daily_Deaths": 10619.191211303954,
+          "Winter_Diff_Hourly_minus_Daily": 866.5919245106998,
+          "Winter_Diff_pct": 8.160620778616613,
           "Annual_Hourly_95UI": [
-            29.731003618104356,
-            38.63932622414157
+            20416.36409161296,
+            26534.10643130789
           ],
           "Annual_Direct_95UI": [
-            26.8402025241081,
-            34.890178150218844
+            18440.46033704739,
+            23971.500063014966
           ],
           "Annual_Diff_95UI": [
-            2.890801093996256,
-            3.7491480739227256
+            1975.9037545655701,
+            2562.6063682929234
           ],
           "Winter_Diff_95UI": [
-            1.1025903580726446,
-            1.426630232762875
+            755.1670758780219,
+            977.0432722676633
           ]
         },
         "GB_75": {
           "Counterfactual_C0_ugm3": 75.0,
-          "Annual_Hourly_to_Daily_Deaths": 0.8231405870790333,
-          "Annual_Direct_Daily_Deaths": 0.5928350734578076,
-          "Annual_Diff_Hourly_minus_Daily": 0.23030551362122564,
-          "Annual_Diff_pct": 38.84815928280542,
-          "Annual_Hourly_per_100k": 0.2454871965243349,
-          "Annual_Direct_per_100k": 0.1768026294279692,
-          "Winter_Hourly_to_Daily_Deaths": 0.6830575428222837,
-          "Winter_Direct_Daily_Deaths": 0.5028696847664889,
-          "Winter_Diff_Hourly_minus_Daily": 0.18018785805579485,
-          "Winter_Diff_pct": 35.831918987016756,
+          "Annual_Hourly_to_Daily_Deaths": 559.3571837179993,
+          "Annual_Direct_Daily_Deaths": 395.8602849353618,
+          "Annual_Diff_Hourly_minus_Daily": 163.49689878263752,
+          "Annual_Diff_pct": 41.30166753387099,
+          "Annual_Hourly_per_100k": 0.23845889286562977,
+          "Annual_Direct_per_100k": 0.16875872523476732,
+          "Winter_Hourly_to_Daily_Deaths": 462.9082661307242,
+          "Winter_Direct_Daily_Deaths": 334.0304121482175,
+          "Winter_Diff_Hourly_minus_Daily": 128.87785398250668,
+          "Winter_Diff_pct": 38.58267070763617,
           "Annual_Hourly_95UI": [
-            0.7152129513529252,
-            0.9307615704494511
+            485.9949638798908,
+            632.5172648558008
           ],
           "Annual_Direct_95UI": [
-            0.5150676793023341,
-            0.6703928709199934
+            343.9254471463579,
+            447.65680240972455
           ],
           "Annual_Diff_95UI": [
-            0.20014527205059107,
-            0.2603686995294576
+            142.0695167335329,
+            184.86046244607627
           ],
           "Winter_Diff_95UI": [
-            0.15660324225186684,
-            0.20369270782570714
+            111.99171135404748,
+            145.7124438470628
           ]
         },
         "Zero_0": {
           "Counterfactual_C0_ugm3": 0.0,
-          "Annual_Hourly_to_Daily_Deaths": 59.73958481951825,
-          "Annual_Direct_Daily_Deaths": 56.33136017804819,
-          "Annual_Diff_Hourly_minus_Daily": 3.4082246414700563,
-          "Annual_Diff_pct": 6.0503148347520455,
-          "Annual_Hourly_per_100k": 17.81628002442695,
-          "Annual_Direct_per_100k": 16.799836994532583,
-          "Winter_Hourly_to_Daily_Deaths": 23.019719418185677,
-          "Winter_Direct_Daily_Deaths": 21.767230079888797,
-          "Winter_Diff_Hourly_minus_Daily": 1.2524893382968791,
-          "Winter_Diff_pct": 5.754013412363755,
+          "Annual_Hourly_to_Daily_Deaths": 41138.899823522355,
+          "Annual_Direct_Daily_Deaths": 38828.894890293406,
+          "Annual_Diff_Hourly_minus_Daily": 2310.004933228949,
+          "Annual_Diff_pct": 5.949190518441494,
+          "Annual_Hourly_per_100k": 17.537875245333193,
+          "Annual_Direct_per_100k": 16.553099801437895,
+          "Winter_Hourly_to_Daily_Deaths": 15875.957294268177,
+          "Winter_Direct_Daily_Deaths": 15018.14248491772,
+          "Winter_Diff_Hourly_minus_Daily": 857.8148093504569,
+          "Winter_Diff_pct": 5.711856910479677,
           "Annual_Hourly_95UI": [
-            51.95888536177084,
-            67.48255206221205
+            35780.538889274365,
+            46471.360013732985
           ],
           "Annual_Direct_95UI": [
-            48.98877252171251,
-            63.64007101495194
+            33767.43070488158,
+            43867.0857797103
           ],
           "Annual_Diff_95UI": [
-            2.970112840058327,
-            3.842481047260108
+            2013.1081843927823,
+            2604.2742340226832
           ],
           "Winter_Diff_95UI": [
-            1.0928789981738483,
-            1.4102764850817593
+            748.5220236063833,
+            965.8520666187542
           ]
         }
       }
@@ -116,42 +126,42 @@
       "Scenarios": {
         "WHO_15": {
           "Counterfactual_C0_ugm3": 15.0,
-          "Annual_Hourly_to_Daily_Deaths": 11.182519910139842,
-          "Annual_Direct_Daily_Deaths": 10.090528206476366,
-          "Annual_Diff_Hourly_minus_Daily": 1.091991703663476,
-          "Annual_Diff_pct": 10.821947883388376,
-          "Annual_Hourly_per_100k": 3.334989801145855,
-          "Annual_Direct_per_100k": 3.0093224896706157,
-          "Winter_Hourly_to_Daily_Deaths": 5.465564758936727,
-          "Winter_Direct_Daily_Deaths": 5.047050944905859,
-          "Winter_Diff_Hourly_minus_Daily": 0.4185138140308684,
-          "Winter_Diff_pct": 8.292244690996968
+          "Annual_Hourly_to_Daily_Deaths": 7678.844512925601,
+          "Annual_Direct_Daily_Deaths": 6932.459472593792,
+          "Annual_Diff_Hourly_minus_Daily": 746.3850403318083,
+          "Annual_Diff_pct": 10.766525838088269,
+          "Annual_Hourly_per_100k": 3.2735590322957226,
+          "Annual_Direct_per_100k": 2.955368517272819,
+          "Winter_Hourly_to_Daily_Deaths": 3764.6075069172985,
+          "Winter_Direct_Daily_Deaths": 3477.931401548462,
+          "Winter_Diff_Hourly_minus_Daily": 286.6761053688365,
+          "Winter_Diff_pct": 8.242718796615744
         },
         "GB_75": {
           "Counterfactual_C0_ugm3": 75.0,
-          "Annual_Hourly_to_Daily_Deaths": 0.2682606335274925,
-          "Annual_Direct_Daily_Deaths": 0.1931333553072863,
-          "Annual_Diff_Hourly_minus_Daily": 0.07512727822020623,
-          "Annual_Diff_pct": 38.899173113144755,
-          "Annual_Hourly_per_100k": 0.0800040137690151,
-          "Annual_Direct_per_100k": 0.05759862494202559,
-          "Winter_Hourly_to_Daily_Deaths": 0.22264101888733875,
-          "Winter_Direct_Daily_Deaths": 0.16383846172420546,
-          "Winter_Diff_Hourly_minus_Daily": 0.05880255716313329,
-          "Winter_Diff_pct": 35.89056961613661
+          "Annual_Hourly_to_Daily_Deaths": 182.25326210347805,
+          "Annual_Direct_Daily_Deaths": 128.95088236480547,
+          "Annual_Diff_Hourly_minus_Daily": 53.302379738672585,
+          "Annual_Diff_pct": 41.335412958151565,
+          "Annual_Hourly_per_100k": 0.07769617047459819,
+          "Annual_Direct_per_100k": 0.05497289663532769,
+          "Winter_Hourly_to_Daily_Deaths": 150.840736445018,
+          "Winter_Direct_Daily_Deaths": 108.8166214083448,
+          "Winter_Diff_Hourly_minus_Daily": 42.024115036673194,
+          "Winter_Diff_pct": 38.619205864675465
         },
         "Zero_0": {
           "Counterfactual_C0_ugm3": 0.0,
-          "Annual_Hourly_to_Daily_Deaths": 19.56983053080815,
-          "Annual_Direct_Daily_Deaths": 18.44213351932392,
-          "Annual_Diff_Hourly_minus_Daily": 1.12769701148423,
-          "Annual_Diff_pct": 6.114786070183331,
-          "Annual_Hourly_per_100k": 5.8363576148179455,
-          "Annual_Direct_per_100k": 5.5000418235379875,
-          "Winter_Hourly_to_Daily_Deaths": 7.567008445854068,
-          "Winter_Direct_Daily_Deaths": 7.149881504454211,
-          "Winter_Diff_Hourly_minus_Daily": 0.4171269413998573,
-          "Winter_Diff_pct": 5.834039922759516
+          "Annual_Hourly_to_Daily_Deaths": 13475.966790471035,
+          "Annual_Direct_Daily_Deaths": 12711.55771339917,
+          "Annual_Diff_Hourly_minus_Daily": 764.4090770718649,
+          "Annual_Diff_pct": 6.0134964911979765,
+          "Annual_Hourly_per_100k": 5.744923306053024,
+          "Annual_Direct_per_100k": 5.419048985456309,
+          "Winter_Hourly_to_Daily_Deaths": 5218.518644278231,
+          "Winter_Direct_Daily_Deaths": 4932.790050690442,
+          "Winter_Diff_Hourly_minus_Daily": 285.72859358778896,
+          "Winter_Diff_pct": 5.792433706919993
         }
       }
     }
