@@ -1,12 +1,10 @@
 # -*- coding: utf-8 -*-
 """
 43b. 单独重绘正文 Fig. 1（600 DPI 终版，仅耗时 ~5 秒，无需重跑模型）
-修复与优化项：
-  1. 彻底修复苏北/太湖等低洼区蓝斑：改用 np.clip(elev, 0, None) + Cartopy 10m 矢量海洋遮罩（与 39 号原代码一致）
-  2. 彻底消除图例遮挡站点：将两类站点图例水平居中置于地图框正上方（与底部横向高程色标上下对称，零遮挡）
-  3. 采用 Environmental Pollution 经典低饱和自然分层设色地形色带（凸显白色训练站与红色测试星标）
-  4. 严格遵循 FYL-08/10/11 & 附录批注 03：加粗省界、隔一度经度标注、去红框/去 Land Elevation、单位 m 置 1400 右侧
-  5. 统一 600 DPI 高清输出 + Liberation Serif / Times New Roman 字体
+三项精修：
+  1. 彻底解决单位 "m" 与色标框重合：去掉右侧尖头改为规整矩形色标，将 "1400 m" 直接对齐标在最右侧刻度线上（与参考图一致，零重叠）
+  2. 统一 Times New Roman / Liberation Serif 衬线字体（与 Fig. 2 完全一致，含刻度、图例与色标数字）
+  3. 采用 Natural Earth / Tom Patterson 经典湿润亚热带地形色带（柔绿平原 -> 米黄低丘 -> 暖沙褐 -> 沉稳深褐高地，去掉不真实的泛白雪顶，高对比衬托白点与红星）
 """
 
 import os
@@ -28,8 +26,10 @@ from cartopy.mpl.ticker import LongitudeFormatter, LatitudeFormatter
 
 warnings.filterwarnings("ignore")
 
+# 与 Fig. 2 完全统一的 Times New Roman 同源衬线字体配置
 plt.rcParams["font.family"] = "serif"
-plt.rcParams["font.serif"] = ["Times New Roman", "Liberation Serif", "Nimbus Roman", "DejaVu Serif"]
+plt.rcParams["font.serif"] = ["Times New Roman", "Liberation Serif", "Nimbus Roman", "STIXGeneral", "DejaVu Serif"]
+plt.rcParams["mathtext.fontset"] = "stix"
 plt.rcParams["axes.unicode_minus"] = False
 
 BASE_DIR = "/home/wangzonghan/bisheshuju"
@@ -79,19 +79,19 @@ def main():
     elev = ds[elev_name].values.astype(np.float32)
     ds.close()
 
-    # 关键修复：陆地低洼处（<=0 m）截断到 0 而不是设为 NaN，杜绝苏北/太湖等陆地蓝斑
+    # 陆地低洼处截断到 0，杜绝内陆蓝斑
     elev_clean = np.clip(np.nan_to_num(elev, nan=0.0), 0.0, None)
 
-    # Environmental Pollution 经典低饱和自然分层设色地形色带（克制耐看，高对比凸显白点与红星）
+    # Natural Earth / Tom Patterson 经典湿润亚热带分层设色地形色带（无假雪顶，与白点/红星高对比）
     ep_terrain = LinearSegmentedColormap.from_list(
-        "ep_hypsometric",
+        "ep_natural_earth_humid",
         [
-            (0.00, "#C4DFC3"),  # 0 m: 柔和灰绿平原
-            (0.14, "#D7E6C4"),  # 200 m: 浅黄绿丘陵
-            (0.32, "#ECE6C8"),  # 450 m: 柔和米黄台地
-            (0.55, "#D9BD99"),  # 770 m: 浅棕山地
-            (0.78, "#B48D6E"),  # 1100 m: 暖褐中山
-            (1.00, "#EDE9E3"),  # 1400+ m: 浅灰白高山
+            (0.00, "#BFD8B8"),  # 0 m: 自然鼠尾草绿平原
+            (0.11, "#D4E4BC"),  # 150 m: 柔和黄绿低地
+            (0.25, "#EFE8BE"),  # 350 m: 温润米黄低丘
+            (0.46, "#E0C293"),  # 650 m: 暖沙褐丘陵
+            (0.71, "#C49368"),  # 1000 m: 沉稳赭石中低山
+            (1.00, "#8F6348"),  # 1400 m: 深暖褐高地
         ],
     )
 
@@ -110,11 +110,11 @@ def main():
         shading="auto", transform=proj, zorder=1
     )
 
-    # 2) 用 Cartopy 10m 矢量海洋层平滑遮罩海域（只遮海、不遮内陆湖泊与低洼平原）
-    ocean = cfeature.NaturalEarthFeature("physical", "ocean", "10m", facecolor="#E1EEF6")
+    # 2) Cartopy 10m 矢量海洋遮罩（只遮海、不遮内陆低洼平原）
+    ocean = cfeature.NaturalEarthFeature("physical", "ocean", "10m", facecolor="#E3EFF7")
     ax.add_feature(ocean, edgecolor="none", zorder=2)
 
-    # 3) 海岸线与加粗省界（批注 FYL-11）
+    # 3) 海岸线与加粗省界
     ax.add_feature(cfeature.COASTLINE.with_scale("10m"), linewidth=0.75, edgecolor="#3B4A58", zorder=4)
     if os.path.exists(PROVINCE_SHP_PATH):
         provinces = list(shpreader.Reader(PROVINCE_SHP_PATH).geometries())
@@ -122,28 +122,28 @@ def main():
     else:
         ax.add_feature(cfeature.STATES.with_scale("10m"), linewidth=1.15, edgecolor="#222222", zorder=5)
 
-    # 4) 绘制 254 白点训练/验证站 + 44 红星留出测试站（批注 附录最终版-03）
+    # 4) 254 白色圆点训练/验证站 + 44 红色五角星留出测试站
     ax.scatter(
         sites_train["lon"].values, sites_train["lat"].values,
-        s=28, c="#FFFFFF", edgecolors="#222222", linewidths=0.7,
+        s=28, c="#FFFFFF", edgecolors="#222222", linewidths=0.72,
         marker="o", label=f"Training & validation stations (n = {len(sites_train)})",
         transform=proj, zorder=7
     )
     ax.scatter(
         sites_test["lon"].values, sites_test["lat"].values,
-        s=100, c="#D62728", edgecolors="#5C0A0A", linewidths=0.55,
+        s=102, c="#D62728", edgecolors="#5C0A0A", linewidths=0.55,
         marker="*", label=f"Held-out test stations (n = {len(sites_test)})",
         transform=proj, zorder=9
     )
 
-    # 5) 经度隔一度标注（115, 117, 119, 121, 123°E），纬度 1.5° 标注（批注 FYL-10）
+    # 5) 经度隔一度标注，纬度 1.5° 标注
     lon_ticks = np.array([115.0, 117.0, 119.0, 121.0, 123.0])
     lat_ticks = np.array([27.0, 28.5, 30.0, 31.5, 33.0, 34.5])
     ax.set_xticks(lon_ticks, crs=proj)
     ax.set_yticks(lat_ticks, crs=proj)
     ax.xaxis.set_major_formatter(LongitudeFormatter(zero_direction_label=False, number_format=".0f"))
     ax.yaxis.set_major_formatter(LatitudeFormatter(number_format=".1f"))
-    ax.tick_params(axis="both", which="major", labelsize=10.8, length=4.5, width=0.9, direction="out")
+    ax.tick_params(axis="both", which="major", labelsize=11.0, length=4.5, width=0.9, direction="out")
     ax.gridlines(draw_labels=False, xlocs=lon_ticks, ylocs=lat_ticks,
                  linestyle=":", linewidth=0.55, color="#7A8A96", alpha=0.55, zorder=3)
 
@@ -151,32 +151,28 @@ def main():
         spine.set_edgecolor("#222222")
         spine.set_linewidth(1.0)
 
-    # 6) 图例水平居中置于地图框正上方（完全零遮挡，与底部横向高程色标上下对称）
+    # 6) 图例水平居中置于地图框正上方（完全零遮挡）
     ax.legend(
         loc="lower center",
         bbox_to_anchor=(0.50, 1.015),
         ncol=2,
         frameon=False,
-        fontsize=10.2,
+        fontsize=10.5,
         handletextpad=0.35,
         columnspacing=1.2,
     )
 
-    # 7) 底部横向高程色标（无 Land Elevation 字样，单位 m 置于 1400 最右侧）
-    cax = fig.add_axes([0.14, 0.055, 0.74, 0.025])
-    cbar = fig.colorbar(mesh, cax=cax, orientation="horizontal", extend="max")
+    # 7) 底部规整矩形高程色标：无尖头、无 Land Elevation，"1400 m" 直接干净标在最右刻度线上（零重合）
+    cax = fig.add_axes([0.11, 0.055, 0.84, 0.025])
+    cbar = fig.colorbar(mesh, cax=cax, orientation="horizontal")
     cbar.set_ticks([0, 200, 400, 600, 800, 1000, 1200, 1400])
-    cbar.ax.tick_params(labelsize=10.2, length=3.5, width=0.85)
+    cbar.set_ticklabels(["0", "200", "400", "600", "800", "1000", "1200", "1400 m"])
+    cbar.ax.tick_params(labelsize=10.5, length=3.8, width=0.85)
     cbar.outline.set_linewidth(0.85)
-    cax.text(
-        1.045, 0.5, "m",
-        transform=cax.transAxes, va="center", ha="left",
-        fontsize=10.8, fontweight="bold", color="#222222"
-    )
 
     fig.savefig(OUT_PATH, dpi=600, bbox_inches="tight", pad_inches=0.08, facecolor="white")
     plt.close(fig)
-    print(f"🎉 已生成 600 DPI 终版 Fig. 1: {OUT_PATH}")
+    print(f"🎉 已生成 600 DPI 精修版 Fig. 1: {OUT_PATH}")
 
 
 if __name__ == "__main__":
