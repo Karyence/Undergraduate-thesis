@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-43b. 单独重绘正文 Fig. 1（600 DPI 终版，仅耗时 ~5 秒，无需重跑模型）
-三项精修：
-  1. 彻底解决单位 "m" 与色标框重合：去掉右侧尖头改为规整矩形色标，将 "1400 m" 直接对齐标在最右侧刻度线上（与参考图一致，零重叠）
-  2. 统一 Times New Roman / Liberation Serif 衬线字体（与 Fig. 2 完全一致，含刻度、图例与色标数字）
-  3. 采用 Natural Earth / Tom Patterson 经典湿润亚热带地形色带（柔绿平原 -> 米黄低丘 -> 暖沙褐 -> 沉稳深褐高地，去掉不真实的泛白雪顶，高对比衬托白点与红星）
+43b. 单独重绘正文 Fig. 1（600 DPI 终版，约 5 秒）
+参考真实发表的长三角地形与站点分布图 (ArcGIS 经典分层设色 DEM + 轻微山体阴影) 进行全面升级：
+  1. 色带严格对齐经典 ArcGIS/科研出版级 DEM 分层设色（鲜明自然绿平原 -> 金黄低丘 -> 暖橙褐中山 -> 深褐/浅灰高脊），
+     叠加 22% 柔和西北向山体阴影 (hillshade)，地形立体层次感与 ArcGIS 出图一致，同时保持白点训练站与红星留出站极高对比度
+  2. 全图字号进一步放大至印刷级舒适大字（经纬度刻度 13.0 pt、上方图例 12.5 pt、色标刻度 12.5 pt），全部统一 Times/Liberation Serif 衬线体
+  3. 保持零内陆蓝斑（np.clip + Cartopy 10m 矢量海洋遮罩）、零图例遮挡、零色标单位重合（1400 m）与 600 DPI 高清输出
 """
 
 import os
@@ -18,7 +19,8 @@ from sklearn.cluster import KMeans
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.colors import LinearSegmentedColormap, Normalize, LightSource
+from matplotlib.cm import ScalarMappable
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 import cartopy.io.shapereader as shpreader
@@ -26,7 +28,7 @@ from cartopy.mpl.ticker import LongitudeFormatter, LatitudeFormatter
 
 warnings.filterwarnings("ignore")
 
-# 与 Fig. 2 完全统一的 Times New Roman 同源衬线字体配置
+# 与 Fig. 2 完全统一的 Times New Roman 同源衬线体
 plt.rcParams["font.family"] = "serif"
 plt.rcParams["font.serif"] = ["Times New Roman", "Liberation Serif", "Nimbus Roman", "STIXGeneral", "DejaVu Serif"]
 plt.rcParams["mathtext.fontset"] = "stix"
@@ -79,100 +81,116 @@ def main():
     elev = ds[elev_name].values.astype(np.float32)
     ds.close()
 
-    # 陆地低洼处截断到 0，杜绝内陆蓝斑
+    # 确保纬度升序，便于 hillshade 与 imshow 对齐
+    if lat[0] > lat[-1]:
+        lat = lat[::-1]
+        elev = elev[::-1, :]
+
     elev_clean = np.clip(np.nan_to_num(elev, nan=0.0), 0.0, None)
 
-    # Natural Earth / Tom Patterson 经典湿润亚热带分层设色地形色带（无假雪顶，与白点/红星高对比）
-    ep_terrain = LinearSegmentedColormap.from_list(
-        "ep_natural_earth_humid",
+    # 经典 ArcGIS / 环境地学期刊 DEM 分层设色色带（参考长三角已发表地形与站点分布图）
+    arcgis_dem_cmap = LinearSegmentedColormap.from_list(
+        "arcgis_elevation_ep",
         [
-            (0.00, "#BFD8B8"),  # 0 m: 自然鼠尾草绿平原
-            (0.11, "#D4E4BC"),  # 150 m: 柔和黄绿低地
-            (0.25, "#EFE8BE"),  # 350 m: 温润米黄低丘
-            (0.46, "#E0C293"),  # 650 m: 暖沙褐丘陵
-            (0.71, "#C49368"),  # 1000 m: 沉稳赭石中低山
-            (1.00, "#8F6348"),  # 1400 m: 深暖褐高地
+            (0.00, "#75B36E"),  # 0 m: 鲜明自然绿平原
+            (0.10, "#A9D17A"),  # 140 m: 浅草绿冲积平原
+            (0.24, "#EAE28A"),  # 335 m: 明亮米黄低丘
+            (0.42, "#F0BF60"),  # 590 m: 暖金黄丘陵
+            (0.62, "#D1803B"),  # 870 m: 赭橙中低山
+            (0.82, "#944D27"),  # 1150 m: 深暖褐山地
+            (1.00, "#E5E2DC"),  # 1400+ m: 浅灰高山脊
         ],
     )
+    norm = Normalize(vmin=0.0, vmax=1400.0)
+
+    # 叠加柔和西北向山体阴影 (hillshade)，显著提升山脉立体层次感
+    ls = LightSource(azdeg=315, altdeg=45)
+    rgb_base = arcgis_dem_cmap(norm(elev_clean))[:, :, :3]
+    rgb_shaded = ls.shade_rgb(rgb_base, elev_clean, blend_mode="soft", vert_exag=0.003, fraction=0.55)
 
     lon_min, lon_max = 114.5, 123.0
     lat_min, lat_max = 27.0, 35.5
 
-    fig = plt.figure(figsize=(7.2, 7.1), dpi=600)
+    fig = plt.figure(figsize=(7.6, 7.5), dpi=600)
     proj = ccrs.PlateCarree()
-    ax = fig.add_axes([0.11, 0.14, 0.84, 0.78], projection=proj)
+    ax = fig.add_axes([0.12, 0.145, 0.84, 0.77], projection=proj)
     ax.set_extent([lon_min, lon_max, lat_min, lat_max], crs=proj)
 
-    # 1) 全陆地地形无缝渲染
-    mesh = ax.pcolormesh(
-        lon, lat, elev_clean,
-        cmap=ep_terrain, vmin=0, vmax=1400,
-        shading="auto", transform=proj, zorder=1
+    # 1) 全陆地地形 + 柔和山体阴影无缝渲染
+    ax.imshow(
+        rgb_shaded,
+        origin="lower",
+        extent=[float(lon.min()), float(lon.max()), float(lat.min()), float(lat.max())],
+        transform=proj,
+        interpolation="bilinear",
+        zorder=1,
     )
 
-    # 2) Cartopy 10m 矢量海洋遮罩（只遮海、不遮内陆低洼平原）
-    ocean = cfeature.NaturalEarthFeature("physical", "ocean", "10m", facecolor="#E3EFF7")
+    # 2) Cartopy 10m 矢量海洋层（浅蓝海域，绝不遮内陆）
+    ocean = cfeature.NaturalEarthFeature("physical", "ocean", "10m", facecolor="#DCECF7")
     ax.add_feature(ocean, edgecolor="none", zorder=2)
 
     # 3) 海岸线与加粗省界
-    ax.add_feature(cfeature.COASTLINE.with_scale("10m"), linewidth=0.75, edgecolor="#3B4A58", zorder=4)
+    ax.add_feature(cfeature.COASTLINE.with_scale("10m"), linewidth=0.8, edgecolor="#2F3E4E", zorder=4)
     if os.path.exists(PROVINCE_SHP_PATH):
         provinces = list(shpreader.Reader(PROVINCE_SHP_PATH).geometries())
-        ax.add_geometries(provinces, crs=proj, facecolor="none", edgecolor="#222222", linewidth=1.15, zorder=5)
+        ax.add_geometries(provinces, crs=proj, facecolor="none", edgecolor="#1E1E1E", linewidth=1.2, zorder=5)
     else:
-        ax.add_feature(cfeature.STATES.with_scale("10m"), linewidth=1.15, edgecolor="#222222", zorder=5)
+        ax.add_feature(cfeature.STATES.with_scale("10m"), linewidth=1.2, edgecolor="#1E1E1E", zorder=5)
 
     # 4) 254 白色圆点训练/验证站 + 44 红色五角星留出测试站
     ax.scatter(
         sites_train["lon"].values, sites_train["lat"].values,
-        s=28, c="#FFFFFF", edgecolors="#222222", linewidths=0.72,
+        s=30, c="#FFFFFF", edgecolors="#1A1A1A", linewidths=0.75,
         marker="o", label=f"Training & validation stations (n = {len(sites_train)})",
         transform=proj, zorder=7
     )
     ax.scatter(
         sites_test["lon"].values, sites_test["lat"].values,
-        s=102, c="#D62728", edgecolors="#5C0A0A", linewidths=0.55,
+        s=110, c="#D62728", edgecolors="#540808", linewidths=0.6,
         marker="*", label=f"Held-out test stations (n = {len(sites_test)})",
         transform=proj, zorder=9
     )
 
-    # 5) 经度隔一度标注，纬度 1.5° 标注
+    # 5) 放大版 Times 衬线经纬度刻度（隔一度经度标注）
     lon_ticks = np.array([115.0, 117.0, 119.0, 121.0, 123.0])
     lat_ticks = np.array([27.0, 28.5, 30.0, 31.5, 33.0, 34.5])
     ax.set_xticks(lon_ticks, crs=proj)
     ax.set_yticks(lat_ticks, crs=proj)
     ax.xaxis.set_major_formatter(LongitudeFormatter(zero_direction_label=False, number_format=".0f"))
     ax.yaxis.set_major_formatter(LatitudeFormatter(number_format=".1f"))
-    ax.tick_params(axis="both", which="major", labelsize=11.0, length=4.5, width=0.9, direction="out")
+    ax.tick_params(axis="both", which="major", labelsize=12.8, length=5.0, width=1.0, direction="out")
     ax.gridlines(draw_labels=False, xlocs=lon_ticks, ylocs=lat_ticks,
-                 linestyle=":", linewidth=0.55, color="#7A8A96", alpha=0.55, zorder=3)
+                 linestyle=":", linewidth=0.55, color="#556677", alpha=0.50, zorder=3)
 
     for spine in ax.spines.values():
-        spine.set_edgecolor("#222222")
-        spine.set_linewidth(1.0)
+        spine.set_edgecolor("#1E1E1E")
+        spine.set_linewidth(1.05)
 
-    # 6) 图例水平居中置于地图框正上方（完全零遮挡）
+    # 6) 放大版顶部居中无框图例（与底部色标对称，零遮挡）
     ax.legend(
         loc="lower center",
         bbox_to_anchor=(0.50, 1.015),
         ncol=2,
         frameon=False,
-        fontsize=10.5,
+        fontsize=12.2,
         handletextpad=0.35,
-        columnspacing=1.2,
+        columnspacing=1.1,
     )
 
-    # 7) 底部规整矩形高程色标：无尖头、无 Land Elevation，"1400 m" 直接干净标在最右刻度线上（零重合）
-    cax = fig.add_axes([0.11, 0.055, 0.84, 0.025])
-    cbar = fig.colorbar(mesh, cax=cax, orientation="horizontal")
+    # 7) 底部规整矩形高程色标（大字号 12.2 pt，"1400 m" 零重合）
+    cax = fig.add_axes([0.12, 0.052, 0.84, 0.026])
+    sm = ScalarMappable(norm=norm, cmap=arcgis_dem_cmap)
+    sm.set_array([])
+    cbar = fig.colorbar(sm, cax=cax, orientation="horizontal")
     cbar.set_ticks([0, 200, 400, 600, 800, 1000, 1200, 1400])
     cbar.set_ticklabels(["0", "200", "400", "600", "800", "1000", "1200", "1400 m"])
-    cbar.ax.tick_params(labelsize=10.5, length=3.8, width=0.85)
-    cbar.outline.set_linewidth(0.85)
+    cbar.ax.tick_params(labelsize=12.2, length=4.2, width=0.95)
+    cbar.outline.set_linewidth(0.95)
 
     fig.savefig(OUT_PATH, dpi=600, bbox_inches="tight", pad_inches=0.08, facecolor="white")
     plt.close(fig)
-    print(f"🎉 已生成 600 DPI 精修版 Fig. 1: {OUT_PATH}")
+    print(f"🎉 已生成 600 DPI ArcGIS 经典色带+大字号版 Fig. 1: {OUT_PATH}")
 
 
 if __name__ == "__main__":
