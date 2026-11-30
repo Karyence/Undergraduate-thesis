@@ -66,7 +66,7 @@ DAILY_MODEL_PATH = f"{BASE_DIR}/Results/Models_对照组_日均RF/best_rf_daily_
 DAILY_FEAT_PATH = f"{BASE_DIR}/Results/Models_对照组_日均RF/best_features_list_daily.pkl"
 DAILY_PRED_CSV = f"{BASE_DIR}/Results/Models_对照组_日均RF/Daily_Model_Test_Results_14808.csv"
 
-DEM_NC_PATH = f"{BASE_DIR}/GEBCO/GEBCO_2025_YRD_1km.nc"
+DEM_NC_PATH = f"{BASE_DIR}/GEBCO/GEBCO_2025_YRD_1km_with_slope.nc"
 PROVINCE_SHP_PATH = "/home/yanchengzhu/Map/GIS/中国_省.shp"
 
 OUTPUT_DIR = f"{BASE_DIR}/Results/EP_Supplementary_Stats"
@@ -127,10 +127,28 @@ def calc_exceedance(obs, pred, threshold=75.0):
 # =============================================================================
 def plot_fig1_study_area(sites_train, sites_test, out_path):
     print("\n[Task 1/4] 正在绘制出版级 Fig. 1 (Study Area & Spatial Split)...")
-    ds = xr.open_dataset(DEM_NC_PATH)
+    import glob
+    dem_path = DEM_NC_PATH
+    if not os.path.exists(dem_path):
+        nc_list = sorted(glob.glob(f"{BASE_DIR}/GEBCO/*.nc"))
+        if not nc_list:
+            raise FileNotFoundError(f"在 {BASE_DIR}/GEBCO/ 下未找到任何 .nc 地形文件")
+        dem_path = nc_list[0]
+        print(f"  ℹ️ 自动匹配地形文件: {dem_path}")
+
+    ds = None
+    for eng in [None, "netcdf4", "h5netcdf", "scipy"]:
+        try:
+            ds = xr.open_dataset(dem_path) if eng is None else xr.open_dataset(dem_path, engine=eng)
+            break
+        except Exception:
+            continue
+    if ds is None:
+        raise RuntimeError(f"所有引擎均无法读取地形文件: {dem_path}")
+
     lon_name = "lon" if "lon" in ds.coords else "longitude"
     lat_name = "lat" if "lat" in ds.coords else "latitude"
-    elev_name = "z_high" if "z_high" in ds.data_vars else ("DEM" if "DEM" in ds.data_vars else list(ds.data_vars)[0])
+    elev_name = next((v for v in ["z_high", "elevation", "DEM", "dem", "z"] if v in ds.data_vars), list(ds.data_vars)[0])
 
     lon = ds[lon_name].values
     lat = ds[lat_name].values
