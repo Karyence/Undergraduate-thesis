@@ -146,8 +146,8 @@ def main():
     )
     ax.scatter(
         sites_test["lon"].values, sites_test["lat"].values,
-        s=110, c="#D62728", edgecolors="#540808", linewidths=0.6,
-        marker="*", label=f"Held-out test stations (n = {len(sites_test)})",
+        s=44, c="#0D52BD", edgecolors="#06285E", linewidths=0.75,
+        marker="o", label=f"Held-out test stations (n = {len(sites_test)})",
         transform=proj, zorder=9
     )
 
@@ -185,8 +185,9 @@ def main():
     sm.set_array([])
     cbar = fig.colorbar(sm, cax=cax, orientation="horizontal")
     cbar.set_ticks([0, 200, 400, 600, 800, 1000, 1200, 1400])
-    cbar.set_ticklabels(["0", "200", "400", "600", "800", "1000", "1200", "1400 m"])
+    cbar.set_ticklabels(["0", "200", "400", "600", "800", "1000", "1200", "1400"])
     cbar.ax.tick_params(labelsize=13.0, length=4.2, width=0.95)
+    cbar.set_label("Elevation (m)", fontsize=13.5, labelpad=6)
     cbar.outline.set_linewidth(0.95)
 
     fig.savefig(OUT_PATH, dpi=600, bbox_inches="tight", pad_inches=0.08, facecolor="white")
