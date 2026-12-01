@@ -127,17 +127,15 @@ def main():
         zorder=1,
     )
 
-    # 2) Cartopy 10m 矢量海洋层（浅蓝海域，绝不遮内陆）
-    ocean = cfeature.NaturalEarthFeature("physical", "ocean", "10m", facecolor="#DCECF7")
-    ax.add_feature(ocean, edgecolor="none", zorder=2)
-
-    # 3) 海岸线与加粗省界
-    ax.add_feature(cfeature.COASTLINE.with_scale("10m"), linewidth=0.8, edgecolor="#2F3E4E", zorder=4)
-    if os.path.exists(PROVINCE_SHP_PATH):
-        provinces = list(shpreader.Reader(PROVINCE_SHP_PATH).geometries())
-        ax.add_geometries(provinces, crs=proj, facecolor="none", edgecolor="#1E1E1E", linewidth=1.2, zorder=5)
-    else:
-        ax.add_feature(cfeature.STATES.with_scale("10m"), linewidth=1.2, edgecolor="#1E1E1E", zorder=5)
+    # 2) 单一矢量源统一绘制：仅用中国省界矢量多边形裁剪海域 + 绘制海岸线与省界（杜绝两套底图重影）
+    from shapely.geometry import box as shp_box
+    from shapely.ops import unary_union
+    provinces = list(shpreader.Reader(PROVINCE_SHP_PATH).geometries())
+    land_union = unary_union(provinces)
+    domain_box = shp_box(lon_min - 0.5, lat_min - 0.5, lon_max + 0.5, lat_max + 0.5)
+    sea_mask = domain_box.difference(land_union)
+    ax.add_geometries([sea_mask], crs=proj, facecolor="#DCECF7", edgecolor="none", zorder=2)
+    ax.add_geometries(provinces, crs=proj, facecolor="none", edgecolor="#1E1E1E", linewidth=1.15, zorder=5)
 
     # 4) 254 白色圆点训练/验证站 + 44 红色五角星留出测试站
     ax.scatter(
