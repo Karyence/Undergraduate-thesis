@@ -146,7 +146,7 @@ def main():
     )
     ax.scatter(
         sites_test["lon"].values, sites_test["lat"].values,
-        s=95, c="#9C1B6E", edgecolors="#4A0832", linewidths=0.60,
+        s=95, c="#D62728", edgecolors="#5C0A0A", linewidths=0.60,
         marker="*", label=f"Held-out test stations (n = {len(sites_test)})",
         transform=proj, zorder=9
     )
