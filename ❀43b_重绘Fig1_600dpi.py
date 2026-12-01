@@ -57,6 +57,8 @@ def main():
     )
     sites_test = sites_info[sites_info["site_code"].isin(test_sites)].reset_index(drop=True)
     sites_train = sites_info[~sites_info["site_code"].isin(test_sites)].reset_index(drop=True)
+    import matplotlib.font_manager as fm
+    print("🔤 实际加载字体:", fm.findfont(plt.rcParams["font.serif"][0]), "| fallback:", fm.findfont(fm.FontProperties(family="serif")))
     print(f"✅ 站点数核对: 训练/验证站 = {len(sites_train)}, 留出测试站 = {len(sites_test)}")
 
     # 2. 安全读取 GEBCO 1-km 地形栅格
@@ -158,7 +160,7 @@ def main():
     ax.set_yticks(lat_ticks, crs=proj)
     ax.xaxis.set_major_formatter(LongitudeFormatter(zero_direction_label=False, number_format=".0f"))
     ax.yaxis.set_major_formatter(LatitudeFormatter(number_format=".1f"))
-    ax.tick_params(axis="both", which="major", labelsize=12.8, length=5.0, width=1.0, direction="out")
+    ax.tick_params(axis="both", which="major", labelsize=13.5, length=5.0, width=1.0, direction="out")
     ax.gridlines(draw_labels=False, xlocs=lon_ticks, ylocs=lat_ticks,
                  linestyle=":", linewidth=0.55, color="#556677", alpha=0.50, zorder=3)
 
@@ -172,10 +174,11 @@ def main():
         bbox_to_anchor=(0.50, 1.015),
         ncol=2,
         frameon=False,
-        fontsize=14.2,
-        markerscale=1.25,
-        handletextpad=0.35,
-        columnspacing=1.0,
+        fontsize=15.5,
+        markerscale=1.35,
+        handlelength=1.0,
+        handletextpad=0.18,
+        columnspacing=1.2,
     )
 
     # 7) 底部规整矩形高程色标（大字号 12.2 pt，"1400 m" 零重合）
@@ -185,7 +188,7 @@ def main():
     cbar = fig.colorbar(sm, cax=cax, orientation="horizontal")
     cbar.set_ticks([0, 200, 400, 600, 800, 1000, 1200, 1400])
     cbar.set_ticklabels(["0", "200", "400", "600", "800", "1000", "1200", "1400 m"])
-    cbar.ax.tick_params(labelsize=12.2, length=4.2, width=0.95)
+    cbar.ax.tick_params(labelsize=13.0, length=4.2, width=0.95)
     cbar.outline.set_linewidth(0.95)
 
     fig.savefig(OUT_PATH, dpi=600, bbox_inches="tight", pad_inches=0.08, facecolor="white")
