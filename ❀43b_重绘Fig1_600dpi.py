@@ -106,7 +106,7 @@ def main():
     # 叠加柔和西北向山体阴影 (hillshade)，显著提升山脉立体层次感
     ls = LightSource(azdeg=315, altdeg=45)
     rgb_base = arcgis_dem_cmap(norm(elev_clean))[:, :, :3]
-    rgb_shaded = ls.shade_rgb(rgb_base, elev_clean, blend_mode="soft", vert_exag=0.003, fraction=0.55)
+    rgb_shaded = ls.shade_rgb(rgb_base, elev_clean, blend_mode="overlay", vert_exag=0.012, fraction=0.75)
 
     lon_min, lon_max = 114.5, 123.0
     lat_min, lat_max = 27.0, 35.5
@@ -116,11 +116,13 @@ def main():
     ax = fig.add_axes([0.12, 0.145, 0.84, 0.77], projection=proj)
     ax.set_extent([lon_min, lon_max, lat_min, lat_max], crs=proj)
 
-    # 1) 全陆地地形无缝高速渲染（ArcGIS 经典分层设色）
-    ax.pcolormesh(
-        lon, lat, elev_clean,
-        cmap=arcgis_dem_cmap, norm=norm,
-        shading="auto", transform=proj, zorder=1,
+    # 1) 全陆地 3D 山体阴影地形高速渲染（跳过冗余重投影，3秒出图）
+    ax.imshow(
+        rgb_shaded,
+        origin="lower",
+        extent=[float(lon.min()), float(lon.max()), float(lat.min()), float(lat.max())],
+        interpolation="bilinear",
+        zorder=1,
     )
 
     # 2) Cartopy 10m 矢量海洋层（浅蓝海域，绝不遮内陆）
@@ -170,9 +172,10 @@ def main():
         bbox_to_anchor=(0.50, 1.015),
         ncol=2,
         frameon=False,
-        fontsize=12.2,
+        fontsize=14.2,
+        markerscale=1.25,
         handletextpad=0.35,
-        columnspacing=1.1,
+        columnspacing=1.0,
     )
 
     # 7) 底部规整矩形高程色标（大字号 12.2 pt，"1400 m" 零重合）
