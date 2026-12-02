@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-43c. 按 Environmental Pollution 期刊规范重绘正文 Fig. 4（纯三线全年日均 + 冬季重污染放大子窗，600 DPI）
+43c. 按 Environmental Pollution 期刊规范重绘正文 Fig. 4（方案 A：全年三线 + 两大典型污染过程放大，600 DPI）
 """
 import os
 import pandas as pd
@@ -8,8 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
-from matplotlib.patches import Rectangle, ConnectionPatch
-from matplotlib import font_manager
+import matplotlib.gridspec as gridspec
 
 plt.rcParams.update({
     "font.family": "serif",
@@ -23,12 +22,9 @@ plt.rcParams.update({
     "ytick.right": True,
     "xtick.major.width": 0.9,
     "ytick.major.width": 0.9,
-    "xtick.major.size": 4.2,
-    "ytick.major.size": 4.2,
+    "xtick.major.size": 4.0,
+    "ytick.major.size": 4.0,
 })
-
-matched_font = font_manager.findfont(font_manager.FontProperties(family="serif"))
-print(f"Matched serif font: {matched_font}")
 
 CSV_PATH = "/home/wangzonghan/1/EP_Fig1_Fig4_Stats/EP_44Stations_Daily_TimeSeries_2025.csv"
 OUT_PATH = "/home/wangzonghan/1/EP_Figures/Fig4.png"
@@ -37,118 +33,102 @@ df = pd.read_csv(CSV_PATH)
 df["date"] = pd.to_datetime(df["date"])
 df = df.sort_values("date").reset_index(drop=True)
 
-C_OBS = "#111111"
-C_HOURLY = "#005AB5"
-C_DIRECT = "#E6550D"
+C_OBS = "#4D4D4D"
+C_HOURLY = "#0072B2"
+C_DIRECT = "#D62728"
 
-fig, ax = plt.subplots(figsize=(10.0, 4.6), dpi=600)
+fig = plt.figure(figsize=(10.2, 6.2), dpi=600)
 fig.patch.set_facecolor("white")
-ax.set_facecolor("white")
+gs = gridspec.GridSpec(2, 2, height_ratios=[1.15, 1.0], hspace=0.30, wspace=0.14)
 
-# 主图：纯三条逐日 44 站均值线（无多余灰线）
-l1, = ax.plot(df["date"], df["obs_mean"], color=C_OBS, lw=1.05, zorder=3, label="Observed")
-l2, = ax.plot(df["date"], df["hourly_agg_mean"], color=C_HOURLY, lw=1.15, zorder=4, label="Hourly-to-daily")
-l3, = ax.plot(df["date"], df["direct_daily_mean"], color=C_DIRECT, lw=1.05, ls="--", zorder=5, label="Direct daily")
+ax_a = fig.add_subplot(gs[0, :])
+ax_b = fig.add_subplot(gs[1, 0])
+ax_c = fig.add_subplot(gs[1, 1])
 
-# GB 3095-2012 二级限值 (75 ug/m3)
-ax.axhline(75.0, color="#666666", lw=0.95, ls=":", zorder=2)
-ax.text(
-    pd.Timestamp("2025-02-04"), 77.2,
+# Panel (a): 2025 全年 44 站逐日三线
+l1, = ax_a.plot(df["date"], df["obs_mean"], color=C_OBS, lw=1.20, zorder=3, label="Observed")
+l2, = ax_a.plot(df["date"], df["hourly_agg_mean"], color=C_HOURLY, lw=1.25, zorder=4, label="Hourly-to-daily")
+l3, = ax_a.plot(df["date"], df["direct_daily_mean"], color=C_DIRECT, lw=1.15, ls="--", zorder=5, label="Direct daily")
+
+w1_s, w1_e = pd.Timestamp("2025-11-10"), pd.Timestamp("2025-11-17")
+w2_s, w2_e = pd.Timestamp("2025-12-16"), pd.Timestamp("2025-12-23")
+ax_a.axvspan(w1_s, w1_e, color="#DCEBF7", alpha=0.65, zorder=1)
+ax_a.axvspan(w2_s, w2_e, color="#FCE8E6", alpha=0.65, zorder=1)
+ax_a.text(pd.Timestamp("2025-11-13 12:00"), 104, "(b)", fontsize=10.5, fontweight="bold", ha="center", va="top", color="#1A4D7A")
+ax_a.text(pd.Timestamp("2025-12-19 12:00"), 104, "(c)", fontsize=10.5, fontweight="bold", ha="center", va="top", color="#8B1E1E")
+
+ax_a.axhline(75.0, color="#666666", lw=0.95, ls=":", zorder=2)
+ax_a.text(
+    pd.Timestamp("2025-06-15"), 77.5,
     r"GB 3095-2012 Class II (75 $\mathrm{\mu g/m^3}$)",
-    fontsize=10.5, color="#333333", ha="left", va="bottom"
+    fontsize=10.8, color="#333333", ha="center", va="bottom"
 )
 
-ax.set_xlim(pd.Timestamp("2025-01-01"), pd.Timestamp("2025-12-31"))
-ax.set_ylim(0, 112)
-ax.set_yticks([0, 25, 50, 75, 100])
-ax.xaxis.set_major_locator(mdates.MonthLocator(interval=1))
-ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
+ax_a.set_xlim(pd.Timestamp("2025-01-01"), pd.Timestamp("2025-12-31"))
+ax_a.set_ylim(0, 112)
+ax_a.set_yticks([0, 25, 50, 75, 100])
+ax_a.xaxis.set_major_locator(mdates.MonthLocator(interval=1))
+ax_a.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
+ax_a.set_ylabel(r"Daily $\mathrm{PM_{2.5}}$ ($\mathrm{\mu g/m^3}$)", fontsize=12.5, labelpad=6)
+ax_a.tick_params(axis="both", labelsize=11.0, pad=4)
+ax_a.text(0.012, 0.94, "(a)", transform=ax_a.transAxes, fontsize=12.5, fontweight="bold", va="top", ha="left")
 
-ax.set_xlabel("Month (2025)", fontsize=13.0, labelpad=6)
-ax.set_ylabel(r"Daily $\mathrm{PM_{2.5}}$ ($\mathrm{\mu g/m^3}$)", fontsize=13.0, labelpad=6)
-ax.tick_params(axis="both", labelsize=11.5, pad=5)
-
-ax.legend(
+ax_a.legend(
     handles=[l1, l2, l3],
-    loc="lower center",
-    bbox_to_anchor=(0.50, 1.015),
-    ncol=3,
-    frameon=False,
-    fontsize=12.5,
-    handlelength=2.4,
-    handletextpad=0.5,
-    columnspacing=2.4,
+    loc="lower center", bbox_to_anchor=(0.50, 1.03),
+    ncol=3, frameon=False, fontsize=12.5,
+    handlelength=2.6, handletextpad=0.5, columnspacing=2.4,
 )
 
-# 冬季重污染过程高亮框 (Dec 15-24)
-z_start = pd.Timestamp("2025-12-15")
-z_end = pd.Timestamp("2025-12-24")
-rect = Rectangle(
-    (mdates.date2num(z_start), 18),
-    mdates.date2num(z_end) - mdates.date2num(z_start),
-    82,
-    facecolor="#FFF7EC",
-    edgecolor="#555555",
-    linewidth=0.85,
-    linestyle="--",
-    alpha=0.85,
-    zorder=1,
+# Panel (b): Episode 1 (Nov 10-17, 2025)
+sub1 = df[(df["date"] >= w1_s) & (df["date"] <= w1_e)].copy()
+ax_b.plot(sub1["date"], sub1["obs_mean"], color=C_OBS, lw=2.0, zorder=3)
+ax_b.plot(sub1["date"], sub1["hourly_agg_mean"], color=C_HOURLY, lw=2.1, zorder=4)
+ax_b.plot(sub1["date"], sub1["direct_daily_mean"], color=C_DIRECT, lw=2.0, ls="--", zorder=5)
+ax_b.fill_between(
+    sub1["date"], sub1["direct_daily_mean"], sub1["hourly_agg_mean"],
+    where=(sub1["hourly_agg_mean"] >= sub1["direct_daily_mean"]),
+    color="#0072B2", alpha=0.10, interpolate=True, zorder=2
 )
-ax.add_patch(rect)
+ax_b.axhline(75.0, color="#666666", lw=0.90, ls=":", zorder=2)
 
-# 局部放大子窗 (Inset)
-axins = ax.inset_axes([0.42, 0.43, 0.41, 0.50])
-axins.set_facecolor("white")
+ax_b.set_xlim(pd.Timestamp("2025-11-09 18:00"), pd.Timestamp("2025-11-17 06:00"))
+ax_b.set_ylim(10, 88)
+ax_b.set_yticks([20, 40, 60, 80])
+ax_b.xaxis.set_major_locator(mdates.DayLocator(bymonthday=[10, 12, 14, 16]))
+ax_b.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
+ax_b.set_ylabel(r"Daily $\mathrm{PM_{2.5}}$ ($\mathrm{\mu g/m^3}$)", fontsize=12.5, labelpad=6)
+ax_b.set_xlabel("Episode 1: Nov 10–17, 2025", fontsize=12.0, labelpad=5)
+ax_b.tick_params(axis="both", labelsize=11.0, pad=4)
+ax_b.text(0.025, 0.94, "(b)", transform=ax_b.transAxes, fontsize=12.5, fontweight="bold", va="top", ha="left")
 
-sub = df[(df["date"] >= z_start) & (df["date"] <= z_end)].copy()
-axins.plot(sub["date"], sub["obs_mean"], color=C_OBS, lw=1.55, marker="o", ms=4.2, mfc="white", mew=1.2, zorder=4)
-axins.plot(sub["date"], sub["hourly_agg_mean"], color=C_HOURLY, lw=1.65, marker="s", ms=4.0, zorder=5)
-axins.plot(sub["date"], sub["direct_daily_mean"], color=C_DIRECT, lw=1.50, ls="--", marker="^", ms=4.4, zorder=6)
-axins.axhline(75.0, color="#666666", lw=0.85, ls=":", zorder=2)
-
-dec20 = sub[sub["date"] == "2025-12-20"].iloc[0]
-axins.annotate(
-    "",
-    xy=(pd.Timestamp("2025-12-20"), dec20["hourly_agg_mean"]),
-    xytext=(pd.Timestamp("2025-12-20"), dec20["direct_daily_mean"]),
-    arrowprops=dict(arrowstyle="<->", color="#333333", lw=0.8),
-    zorder=7,
+# Panel (c): Episode 2 (Dec 16-23, 2025)
+sub2 = df[(df["date"] >= w2_s) & (df["date"] <= w2_e)].copy()
+ax_c.plot(sub2["date"], sub2["obs_mean"], color=C_OBS, lw=2.0, zorder=3)
+ax_c.plot(sub2["date"], sub2["hourly_agg_mean"], color=C_HOURLY, lw=2.1, zorder=4)
+ax_c.plot(sub2["date"], sub2["direct_daily_mean"], color=C_DIRECT, lw=2.0, ls="--", zorder=5)
+ax_c.fill_between(
+    sub2["date"], sub2["direct_daily_mean"], sub2["hourly_agg_mean"],
+    where=(sub2["hourly_agg_mean"] >= sub2["direct_daily_mean"]),
+    color="#0072B2", alpha=0.10, interpolate=True, zorder=2
 )
-axins.text(
-    pd.Timestamp("2025-12-15 00:00"), 106.5,
-    "Winter haze episode (Dec 15–24)",
-    fontsize=10.2, fontweight="bold", color="#222222", ha="left", va="top"
-)
+ax_c.axhline(75.0, color="#666666", lw=0.90, ls=":", zorder=2)
 
-axins.set_xlim(pd.Timestamp("2025-12-14 16:00"), pd.Timestamp("2025-12-24 08:00"))
-axins.set_ylim(15, 111)
-axins.set_yticks([25, 50, 75, 100])
-axins.xaxis.set_major_locator(mdates.DayLocator(bymonthday=[15, 17, 19, 21, 23]))
-axins.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
-axins.tick_params(axis="both", labelsize=9.5, pad=3, length=3.2)
+ax_c.set_xlim(pd.Timestamp("2025-12-15 18:00"), pd.Timestamp("2025-12-23 06:00"))
+ax_c.set_ylim(10, 108)
+ax_c.set_yticks([25, 50, 75, 100])
+ax_c.xaxis.set_major_locator(mdates.DayLocator(bymonthday=[16, 18, 20, 22]))
+ax_c.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
+ax_c.set_xlabel("Episode 2: Dec 16–23, 2025", fontsize=12.0, labelpad=5)
+ax_c.tick_params(axis="both", labelsize=11.0, pad=4)
+ax_c.text(0.025, 0.94, "(c)", transform=ax_c.transAxes, fontsize=12.5, fontweight="bold", va="top", ha="left")
 
-for sp in axins.spines.values():
-    sp.set_color("#333333")
-    sp.set_linewidth(0.85)
-
-con1 = ConnectionPatch(
-    xyA=(1.0, 1.0), coordsA=axins.transAxes,
-    xyB=(mdates.date2num(z_start), 100), coordsB=ax.transData,
-    color="#555555", lw=0.75, ls="--", zorder=2
-)
-con2 = ConnectionPatch(
-    xyA=(1.0, 0.0), coordsA=axins.transAxes,
-    xyB=(mdates.date2num(z_start), 18), coordsB=ax.transData,
-    color="#555555", lw=0.75, ls="--", zorder=2
-)
-fig.add_artist(con1)
-fig.add_artist(con2)
-
-for spine in ax.spines.values():
-    spine.set_color("#000000")
-    spine.set_linewidth(1.0)
+for ax in (ax_a, ax_b, ax_c):
+    for spine in ax.spines.values():
+        spine.set_color("#000000")
+        spine.set_linewidth(1.0)
 
 os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
 fig.savefig(OUT_PATH, dpi=600, bbox_inches="tight", pad_inches=0.06, facecolor="white")
 plt.close(fig)
-print(f"Saved 600 DPI Fig. 4 to: {OUT_PATH}")
+print(f"Saved 600 DPI Fig. 4 (Option A) to: {OUT_PATH}")
