@@ -53,7 +53,7 @@ def style_clean_ax(ax):
     ax.tick_params(axis="both", labelsize=11.8, colors="#111111")
 
 def draw_validation_tier(fig, subspec):
-    gs_top = gridspec.GridSpecFromSubplotSpec(1, 3, subplot_spec=subspec, wspace=0.42)
+    gs_top = gridspec.GridSpecFromSubplotSpec(1, 3, subplot_spec=subspec, wspace=0.38)
     ax_a = fig.add_subplot(gs_top[0, 0])
     ax_b = fig.add_subplot(gs_top[0, 1])
     ax_c = fig.add_subplot(gs_top[0, 2])
@@ -131,7 +131,7 @@ def draw_validation_tier(fig, subspec):
     return b1, b2
 
 def draw_exposure_tier(fig, subspec):
-    gs_bot = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=subspec, width_ratios=[1.45, 1.0], wspace=0.36)
+    gs_bot = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=subspec, width_ratios=[1.45, 1.0], wspace=0.34)
     ax_d = fig.add_subplot(gs_bot[0, 0])
     ax_e = fig.add_subplot(gs_bot[0, 1])
 
@@ -179,7 +179,7 @@ def draw_exposure_tier(fig, subspec):
 fig = plt.figure(figsize=(10.6, 7.1), dpi=600)
 fig.patch.set_facecolor("white")
 
-outer = gridspec.GridSpec(2, 1, height_ratios=[1.05, 1.0], hspace=0.49, left=0.095, right=0.968, top=0.955, bottom=0.145)
+outer = gridspec.GridSpec(2, 1, height_ratios=[1.05, 1.0], hspace=0.49, left=0.092, right=0.952, top=0.955, bottom=0.145)
 b1, b2 = draw_validation_tier(fig, outer[0])
 draw_exposure_tier(fig, outer[1])
 
