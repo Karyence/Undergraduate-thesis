@@ -100,7 +100,7 @@ ax_b.set_yticks(y_p)
 ax_b.set_yticklabels(df_p["Province_EN"].values, fontsize=11.4)
 ax_b.set_xlim(0, 645)
 ax_b.set_xticks([0, 150, 300, 450, 600])
-ax_b.set_xlabel("Annual underestimated deaths (cases)", fontsize=12.5, labelpad=6)
+ax_b.set_xlabel("Mortality difference: Hourly − Direct (cases)", fontsize=12.2, labelpad=6)
 ax_b.text(0.50, -0.185, "(b)", transform=ax_b.transAxes, fontsize=13.0, fontweight="bold", ha="center", va="top")
 
 # 淡灰虚线圆角外框（与 Fig. 5 一致）
@@ -114,7 +114,7 @@ fig.patches.append(box_all)
 
 fig.legend(
     handles=[b1, b2, b3],
-    labels=["Hourly-to-daily", "Direct daily", "Underestimated burden (95% UI)"],
+    labels=["Hourly-to-daily", "Direct daily", "Difference: Hourly − Direct (95% UI)"],
     loc="lower center",
     bbox_to_anchor=(0.50, 0.005),
     ncol=3,
