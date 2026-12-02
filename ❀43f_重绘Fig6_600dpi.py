@@ -43,8 +43,8 @@ C_HOURLY = "#B9DCF2"
 E_HOURLY = "#4A86B8"
 C_DIRECT = "#F4C2CE"
 E_DIRECT = "#C76D82"
-C_DIFF   = "#9EC5DF"
-E_DIFF   = "#34699A"
+C_DIFF   = "#D5C6E8"
+E_DIFF   = "#6E5A9E"
 
 def style_clean_ax(ax):
     ax.set_facecolor("white")
