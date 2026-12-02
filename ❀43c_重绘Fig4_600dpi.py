@@ -52,8 +52,8 @@ l3, = ax_a.plot(df["date"], df["direct_daily_mean"], color=C_DIRECT, lw=1.15, ls
 
 w1_s, w1_e = pd.Timestamp("2025-11-10"), pd.Timestamp("2025-11-17")
 w2_s, w2_e = pd.Timestamp("2025-12-16"), pd.Timestamp("2025-12-23")
-ax_a.axvspan(w1_s, w1_e, facecolor="#F6D57E", edgecolor="#B58900", linestyle="--", linewidth=0.85, alpha=0.52, zorder=1)
-ax_a.axvspan(w2_s, w2_e, facecolor="#F6D57E", edgecolor="#B58900", linestyle="--", linewidth=0.85, alpha=0.52, zorder=1)
+ax_a.axvspan(w1_s, w1_e, facecolor="#CBD5E1", edgecolor="#475569", linestyle="--", linewidth=0.95, alpha=0.55, zorder=1)
+ax_a.axvspan(w2_s, w2_e, facecolor="#CBD5E1", edgecolor="#475569", linestyle="--", linewidth=0.95, alpha=0.55, zorder=1)
 ax_a.text(pd.Timestamp("2025-11-13 12:00"), 104, "(b)", fontsize=11.0, fontweight="bold", ha="center", va="top", color="#111111")
 ax_a.text(pd.Timestamp("2025-12-19 12:00"), 104, "(c)", fontsize=11.0, fontweight="bold", ha="center", va="top", color="#111111")
 
