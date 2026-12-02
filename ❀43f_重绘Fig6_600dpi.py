@@ -57,7 +57,7 @@ def style_clean_ax(ax):
 fig = plt.figure(figsize=(10.8, 5.1), dpi=600)
 fig.patch.set_facecolor("white")
 
-gs = gridspec.GridSpec(1, 2, width_ratios=[1.32, 1.0], wspace=0.32, left=0.085, right=0.955, top=0.92, bottom=0.23)
+gs = gridspec.GridSpec(1, 2, width_ratios=[1.32, 1.0], wspace=0.32, left=0.085, right=0.955, top=0.935, bottom=0.265)
 ax_a = fig.add_subplot(gs[0, 0])
 ax_b = fig.add_subplot(gs[0, 1])
 
@@ -78,7 +78,7 @@ ax_a.set_ylim(0, 5000)
 ax_a.set_yticks([0, 1000, 2000, 3000, 4000, 5000])
 ax_a.set_xlabel("Month (2025)", fontsize=12.5, labelpad=6)
 ax_a.set_ylabel("Attributable deaths (cases/month)", fontsize=12.5, labelpad=6)
-ax_a.text(0.50, -0.195, "(a)", transform=ax_a.transAxes, fontsize=13.0, fontweight="bold", ha="center", va="top")
+ax_a.text(0.50, -0.185, "(a)", transform=ax_a.transAxes, fontsize=13.0, fontweight="bold", ha="center", va="top")
 
 # ── Panel (b): Provincial Underestimation with 95% UI Error Bars ──
 style_clean_ax(ax_b)
@@ -101,11 +101,11 @@ ax_b.set_yticklabels(df_p["Province_EN"].values, fontsize=11.4)
 ax_b.set_xlim(0, 645)
 ax_b.set_xticks([0, 150, 300, 450, 600])
 ax_b.set_xlabel("Annual underestimated deaths (cases)", fontsize=12.5, labelpad=6)
-ax_b.text(0.50, -0.195, "(b)", transform=ax_b.transAxes, fontsize=13.0, fontweight="bold", ha="center", va="top")
+ax_b.text(0.50, -0.185, "(b)", transform=ax_b.transAxes, fontsize=13.0, fontweight="bold", ha="center", va="top")
 
 # 淡灰虚线圆角外框（与 Fig. 5 一致）
 box_all = FancyBboxPatch(
-    (0.015, 0.075), 0.970, 0.890,
+    (0.015, 0.088), 0.970, 0.880,
     boxstyle="round,pad=0.008,rounding_size=0.022",
     transform=fig.transFigure,
     facecolor="none", edgecolor="#AEB6BF", linewidth=1.05, linestyle="--", zorder=1
