@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-43c. 按 Environmental Pollution 期刊规范重绘正文 Fig. 4（单面板，600 DPI，Times New Roman）
+43c. 按 Environmental Pollution 期刊规范重绘正文 Fig. 4（纯三线全年日均 + 冬季重污染放大子窗，600 DPI）
 """
 import os
 import pandas as pd
@@ -8,6 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
+from matplotlib.patches import Rectangle, ConnectionPatch
 from matplotlib import font_manager
 
 plt.rcParams.update({
@@ -36,30 +37,25 @@ df = pd.read_csv(CSV_PATH)
 df["date"] = pd.to_datetime(df["date"])
 df = df.sort_values("date").reset_index(drop=True)
 
-C_OBS = "#000000"
+C_OBS = "#111111"
 C_HOURLY = "#005AB5"
-C_DIRECT = "#C43E2F"
+C_DIRECT = "#E6550D"
 
-fig, ax = plt.subplots(figsize=(9.6, 4.3), dpi=600)
+fig, ax = plt.subplots(figsize=(10.0, 4.6), dpi=600)
 fig.patch.set_facecolor("white")
 ax.set_facecolor("white")
 
-# 逐日 44 站均值细线（三线同口径，无差异平滑）
-ax.plot(df["date"], df["obs_mean"], color=C_OBS, lw=0.70, alpha=0.26, zorder=2)
-ax.plot(df["date"], df["direct_daily_mean"], color=C_DIRECT, lw=0.70, alpha=0.30, zorder=3)
-ax.plot(df["date"], df["hourly_agg_mean"], color=C_HOURLY, lw=0.72, alpha=0.32, zorder=4)
+# 主图：纯三条逐日 44 站均值线（无多余灰线）
+l1, = ax.plot(df["date"], df["obs_mean"], color=C_OBS, lw=1.05, zorder=3, label="Observed")
+l2, = ax.plot(df["date"], df["hourly_agg_mean"], color=C_HOURLY, lw=1.15, zorder=4, label="Hourly-to-daily")
+l3, = ax.plot(df["date"], df["direct_daily_mean"], color=C_DIRECT, lw=1.05, ls="--", zorder=5, label="Direct daily")
 
-# 7 日居中滑动平均粗线（三线采用完全一致的 7d 窗口）
-l1, = ax.plot(df["date"], df["obs_roll7"], color=C_OBS, lw=1.75, zorder=5, label="Observed")
-l2, = ax.plot(df["date"], df["hourly_agg_roll7"], color=C_HOURLY, lw=1.75, zorder=7, label="Hourly-to-daily")
-l3, = ax.plot(df["date"], df["direct_daily_roll7"], color=C_DIRECT, lw=1.60, ls="--", zorder=6, label="Direct daily")
-
-# GB 3095-2012 二级日均限值（75 ug/m3）
-ax.axhline(75.0, color="#555555", lw=1.0, ls=(0, (5, 3)), zorder=4)
+# GB 3095-2012 二级限值 (75 ug/m3)
+ax.axhline(75.0, color="#666666", lw=0.95, ls=":", zorder=2)
 ax.text(
-    pd.Timestamp("2025-07-02"), 77.2,
+    pd.Timestamp("2025-02-04"), 77.2,
     r"GB 3095-2012 Class II (75 $\mathrm{\mu g/m^3}$)",
-    fontsize=11.0, color="#333333", ha="center", va="bottom"
+    fontsize=10.5, color="#333333", ha="left", va="bottom"
 )
 
 ax.set_xlim(pd.Timestamp("2025-01-01"), pd.Timestamp("2025-12-31"))
@@ -78,11 +74,75 @@ ax.legend(
     bbox_to_anchor=(0.50, 1.015),
     ncol=3,
     frameon=False,
-    fontsize=12.0,
+    fontsize=12.5,
     handlelength=2.4,
     handletextpad=0.5,
-    columnspacing=2.2,
+    columnspacing=2.4,
 )
+
+# 冬季重污染过程高亮框 (Dec 15-24)
+z_start = pd.Timestamp("2025-12-15")
+z_end = pd.Timestamp("2025-12-24")
+rect = Rectangle(
+    (mdates.date2num(z_start), 18),
+    mdates.date2num(z_end) - mdates.date2num(z_start),
+    82,
+    facecolor="#FFF7EC",
+    edgecolor="#555555",
+    linewidth=0.85,
+    linestyle="--",
+    alpha=0.85,
+    zorder=1,
+)
+ax.add_patch(rect)
+
+# 局部放大子窗 (Inset)
+axins = ax.inset_axes([0.42, 0.43, 0.41, 0.50])
+axins.set_facecolor("white")
+
+sub = df[(df["date"] >= z_start) & (df["date"] <= z_end)].copy()
+axins.plot(sub["date"], sub["obs_mean"], color=C_OBS, lw=1.55, marker="o", ms=4.2, mfc="white", mew=1.2, zorder=4)
+axins.plot(sub["date"], sub["hourly_agg_mean"], color=C_HOURLY, lw=1.65, marker="s", ms=4.0, zorder=5)
+axins.plot(sub["date"], sub["direct_daily_mean"], color=C_DIRECT, lw=1.50, ls="--", marker="^", ms=4.4, zorder=6)
+axins.axhline(75.0, color="#666666", lw=0.85, ls=":", zorder=2)
+
+dec20 = sub[sub["date"] == "2025-12-20"].iloc[0]
+axins.annotate(
+    "",
+    xy=(pd.Timestamp("2025-12-20"), dec20["hourly_agg_mean"]),
+    xytext=(pd.Timestamp("2025-12-20"), dec20["direct_daily_mean"]),
+    arrowprops=dict(arrowstyle="<->", color="#333333", lw=0.8),
+    zorder=7,
+)
+axins.text(
+    pd.Timestamp("2025-12-15 00:00"), 106.5,
+    "Winter haze episode (Dec 15–24)",
+    fontsize=10.2, fontweight="bold", color="#222222", ha="left", va="top"
+)
+
+axins.set_xlim(pd.Timestamp("2025-12-14 16:00"), pd.Timestamp("2025-12-24 08:00"))
+axins.set_ylim(15, 111)
+axins.set_yticks([25, 50, 75, 100])
+axins.xaxis.set_major_locator(mdates.DayLocator(bymonthday=[15, 17, 19, 21, 23]))
+axins.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
+axins.tick_params(axis="both", labelsize=9.5, pad=3, length=3.2)
+
+for sp in axins.spines.values():
+    sp.set_color("#333333")
+    sp.set_linewidth(0.85)
+
+con1 = ConnectionPatch(
+    xyA=(1.0, 1.0), coordsA=axins.transAxes,
+    xyB=(mdates.date2num(z_start), 100), coordsB=ax.transData,
+    color="#555555", lw=0.75, ls="--", zorder=2
+)
+con2 = ConnectionPatch(
+    xyA=(1.0, 0.0), coordsA=axins.transAxes,
+    xyB=(mdates.date2num(z_start), 18), coordsB=ax.transData,
+    color="#555555", lw=0.75, ls="--", zorder=2
+)
+fig.add_artist(con1)
+fig.add_artist(con2)
 
 for spine in ax.spines.values():
     spine.set_color("#000000")
