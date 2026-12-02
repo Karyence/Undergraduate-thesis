@@ -96,8 +96,8 @@ for i in range(len(cats_a)):
 
 ax_b.set_xticks(x_b)
 ax_b.set_xticklabels(cats_a, fontsize=11.0)
-ax_b.set_ylim(-22.5, 7.0)
-ax_b.set_yticks([-20, -15, -10, -5, 0, 5])
+ax_b.set_ylim(-22.5, 10.5)
+ax_b.set_yticks([-20, -15, -10, -5, 0, 5, 10])
 ax_b.set_ylabel(r"Mean error ($\mathrm{\mu g/m^3}$)", fontsize=12.0, labelpad=5)
 ax_b.tick_params(axis="y", labelsize=10.8)
 ax_b.text(0.03, 0.94, "(b)", transform=ax_b.transAxes, fontsize=12.5, fontweight="bold", va="top", ha="left")
