@@ -39,18 +39,16 @@ pwe_win_d = float(exp_chk.get("winter_pwe_direct_ugm3", 49.94))
 exc_day_h = float(exp_chk.get("exceed_days_per_person_hourly", 15.69))
 exc_day_d = float(exp_chk.get("exceed_days_per_person_direct", 11.78))
 
-# 通透浅色学术配色（对标参考图：浅天蓝 vs 浅樱粉）
 C_HOURLY = "#B9DCF2"
 E_HOURLY = "#4A86B8"
 C_DIRECT = "#F4C2CE"
 E_DIRECT = "#C76D82"
 C_ACCENT = "#1F5A8A"
 
-fig = plt.figure(figsize=(10.6, 6.9), dpi=600)
+fig = plt.figure(figsize=(10.6, 7.2), dpi=600)
 fig.patch.set_facecolor("white")
 
-# 双层布局：上层 3 列验证子图，下层 2 列暴露子图（按组数比例分配宽度保持柱宽一致）
-outer = gridspec.GridSpec(2, 1, height_ratios=[1.05, 1.0], hspace=0.40, left=0.07, right=0.97, top=0.94, bottom=0.12)
+outer = gridspec.GridSpec(2, 1, height_ratios=[1.05, 1.0], hspace=0.52, left=0.07, right=0.97, top=0.93, bottom=0.14)
 gs_top = gridspec.GridSpecFromSubplotSpec(1, 3, subplot_spec=outer[0], wspace=0.30)
 gs_bot = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=outer[1], width_ratios=[1.45, 1.0], wspace=0.30)
 
@@ -81,17 +79,17 @@ b1 = ax_a.bar(x_a - w/2, rmse_h, width=w, color=C_HOURLY, edgecolor=E_HOURLY, lw
 b2 = ax_a.bar(x_a + w/2, rmse_d, width=w, color=C_DIRECT, edgecolor=E_DIRECT, lw=0.85, label="Direct daily", zorder=3)
 
 for i in range(len(cats_a)):
-    ax_a.text(x_a[i] - w/2, rmse_h[i] + 0.45, f"{rmse_h[i]:.2f}", ha="center", va="bottom", fontsize=9.0, fontweight="bold", color="#111111")
-    ax_a.text(x_a[i] + w/2, rmse_d[i] + 0.45, f"{rmse_d[i]:.2f}", ha="center", va="bottom", fontsize=9.0, fontweight="bold", color="#111111")
+    ax_a.text(x_a[i] - w/2 - 0.02, rmse_h[i] + 0.45, f"{rmse_h[i]:.2f}", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#111111")
+    ax_a.text(x_a[i] + w/2 + 0.02, rmse_d[i] + 0.45, f"{rmse_d[i]:.2f}", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#111111")
     pct = (rmse_h[i] - rmse_d[i]) / rmse_d[i] * 100.0
-    ax_a.text(x_a[i], max(rmse_h[i], rmse_d[i]) + 2.3, f"{pct:.1f}%", ha="center", va="bottom", fontsize=9.2, fontweight="bold", color=C_ACCENT)
+    ax_a.text(x_a[i], max(rmse_h[i], rmse_d[i]) + 2.35, f"{pct:.1f}%", ha="center", va="bottom", fontsize=9.2, fontweight="bold", color=C_ACCENT)
 
 ax_a.set_xticks(x_a)
 ax_a.set_xticklabels(cats_a, fontsize=9.8)
 ax_a.set_ylim(0, 30.5)
 ax_a.set_yticks([0, 10, 20, 30])
 ax_a.set_title(r"RMSE ($\mathrm{\mu g/m^3}$)", fontsize=11.0, fontweight="bold", pad=6)
-ax_a.text(0.50, -0.32, "(a)", transform=ax_a.transAxes, fontsize=11.5, fontweight="bold", ha="center", va="top")
+ax_a.text(0.50, -0.22, "(a)", transform=ax_a.transAxes, fontsize=11.5, fontweight="bold", ha="center", va="top")
 
 # ── (b) Concentration-stratified Mean Error (ME) ──
 style_clean_ax(ax_b)
@@ -105,20 +103,20 @@ ax_b.axhline(0.0, color="#666666", lw=0.85, ls="--", zorder=2)
 
 for i in range(len(cats_a)):
     if me_h[i] >= 0:
-        ax_b.text(x_b[i] - w/2, me_h[i] + 0.45, f"+{me_h[i]:.2f}", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#111111")
+        ax_b.text(x_b[i] - w/2 - 0.05, me_h[i] + 0.45, f"+{me_h[i]:.2f}", ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#111111")
     else:
-        ax_b.text(x_b[i] - w/2, me_h[i] - 0.65, f"{me_h[i]:.2f}", ha="center", va="top", fontsize=8.8, fontweight="bold", color="#111111")
+        ax_b.text(x_b[i] - w/2 - 0.04, me_h[i] - 0.65, f"{me_h[i]:.2f}", ha="center", va="top", fontsize=8.5, fontweight="bold", color="#111111")
     if me_d[i] >= 0:
-        ax_b.text(x_b[i] + w/2, me_d[i] + 0.45, f"+{me_d[i]:.2f}", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#111111")
+        ax_b.text(x_b[i] + w/2 + 0.05, me_d[i] + 0.45, f"+{me_d[i]:.2f}", ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#111111")
     else:
-        ax_b.text(x_b[i] + w/2, me_d[i] - 0.65, f"{me_d[i]:.2f}", ha="center", va="top", fontsize=8.8, fontweight="bold", color="#111111")
+        ax_b.text(x_b[i] + w/2 + 0.04, me_d[i] - 0.65, f"{me_d[i]:.2f}", ha="center", va="top", fontsize=8.5, fontweight="bold", color="#111111")
 
 ax_b.set_xticks(x_b)
 ax_b.set_xticklabels(cats_a, fontsize=9.8)
 ax_b.set_ylim(-23.0, 7.5)
 ax_b.set_yticks([-20, -10, 0, 5])
 ax_b.set_title(r"Mean error ($\mathrm{\mu g/m^3}$)", fontsize=11.0, fontweight="bold", pad=6)
-ax_b.text(0.50, -0.32, "(b)", transform=ax_b.transAxes, fontsize=11.5, fontweight="bold", ha="center", va="top")
+ax_b.text(0.50, -0.22, "(b)", transform=ax_b.transAxes, fontsize=11.5, fontweight="bold", ha="center", va="top")
 
 # ── (c) Exceedance-day detection (POD, CSI, F1-score) ──
 style_clean_ax(ax_c)
@@ -131,8 +129,8 @@ ax_c.bar(x_c - w/2, val_ch, width=w, color=C_HOURLY, edgecolor=E_HOURLY, lw=0.85
 ax_c.bar(x_c + w/2, val_cd, width=w, color=C_DIRECT, edgecolor=E_DIRECT, lw=0.85, zorder=3)
 
 for i in range(len(cats_c)):
-    ax_c.text(x_c[i] - w/2, val_ch[i] + 1.2, f"{val_ch[i]:.1f}", ha="center", va="bottom", fontsize=9.0, fontweight="bold", color="#111111")
-    ax_c.text(x_c[i] + w/2, val_cd[i] + 1.2, f"{val_cd[i]:.1f}", ha="center", va="bottom", fontsize=9.0, fontweight="bold", color="#111111")
+    ax_c.text(x_c[i] - w/2 - 0.02, val_ch[i] + 1.2, f"{val_ch[i]:.1f}", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#111111")
+    ax_c.text(x_c[i] + w/2 + 0.02, val_cd[i] + 1.2, f"{val_cd[i]:.1f}", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#111111")
     diff = val_ch[i] - val_cd[i]
     ax_c.text(x_c[i], max(val_ch[i], val_cd[i]) + 6.8, f"+{diff:.1f} pp", ha="center", va="bottom", fontsize=9.2, fontweight="bold", color=C_ACCENT)
 
@@ -141,7 +139,7 @@ ax_c.set_xticklabels(cats_c, fontsize=10.2)
 ax_c.set_ylim(0, 88)
 ax_c.set_yticks([0, 20, 40, 60, 80])
 ax_c.set_title("Exceedance detection (%)", fontsize=11.0, fontweight="bold", pad=6)
-ax_c.text(0.50, -0.32, "(c)", transform=ax_c.transAxes, fontsize=11.5, fontweight="bold", ha="center", va="top")
+ax_c.text(0.50, -0.22, "(c)", transform=ax_c.transAxes, fontsize=11.5, fontweight="bold", ha="center", va="top")
 
 # ── (d) Regional Population-Weighted Exposure (PWE) ──
 style_clean_ax(ax_d)
@@ -166,8 +164,8 @@ ax_d.set_xlim(-0.55, 1.55)
 ax_d.set_ylim(0, 66)
 ax_d.set_yticks([0, 20, 40, 60])
 ax_d.set_ylabel(r"PWE ($\mathrm{\mu g/m^3}$)", fontsize=11.0, labelpad=5)
-ax_d.set_title("Population-weighted exposure (234.57M)", fontsize=11.0, fontweight="bold", pad=6)
-ax_d.text(0.50, -0.24, "(d)", transform=ax_d.transAxes, fontsize=11.5, fontweight="bold", ha="center", va="top")
+ax_d.set_title("Population-weighted exposure", fontsize=11.0, fontweight="bold", pad=6)
+ax_d.text(0.50, -0.14, "(d)", transform=ax_d.transAxes, fontsize=11.5, fontweight="bold", ha="center", va="top")
 
 # ── (e) Annual Exceedance Days per Resident ──
 style_clean_ax(ax_e)
@@ -179,7 +177,7 @@ ax_e.bar(x_e + w_e/2, [exc_day_d], width=w_e, color=C_DIRECT, edgecolor=E_DIRECT
 ax_e.text(-w_e/2, exc_day_h + 0.35, f"{exc_day_h:.2f}", ha="center", va="bottom", fontsize=9.8, fontweight="bold", color="#111111")
 ax_e.text(w_e/2, exc_day_d + 0.35, f"{exc_day_d:.2f}", ha="center", va="bottom", fontsize=9.8, fontweight="bold", color="#111111")
 pct_e = (exc_day_h - exc_day_d) / exc_day_d * 100.0
-ax_e.text(0.0, max(exc_day_h, exc_day_d) + 1.85, f"+{pct_e:.1f}% (+3.91 d/person)", ha="center", va="bottom", fontsize=9.8, fontweight="bold", color=C_ACCENT)
+ax_e.text(0.0, max(exc_day_h, exc_day_d) + 1.85, f"+{pct_e:.1f}%", ha="center", va="bottom", fontsize=10.0, fontweight="bold", color=C_ACCENT)
 
 ax_e.set_xticks([0.0])
 ax_e.set_xticklabels([r"Daily $\mathrm{PM_{2.5}} \geq 75\ \mathrm{\mu g/m^3}$"], fontsize=10.5)
@@ -188,29 +186,28 @@ ax_e.set_ylim(0, 21.0)
 ax_e.set_yticks([0, 5, 10, 15, 20])
 ax_e.set_ylabel("Days / person / yr", fontsize=11.0, labelpad=5)
 ax_e.set_title("Annual exceedance burden", fontsize=11.0, fontweight="bold", pad=6)
-ax_e.text(0.50, -0.24, "(e)", transform=ax_e.transAxes, fontsize=11.5, fontweight="bold", ha="center", va="top")
+ax_e.text(0.50, -0.14, "(e)", transform=ax_e.transAxes, fontsize=11.5, fontweight="bold", ha="center", va="top")
 
-# ── 双层淡灰虚线圆角分组框（参考图核心设计语言）──
+# ── 双层淡灰虚线圆角分组框 ──
 box_top = FancyBboxPatch(
-    (0.025, 0.495), 0.96, 0.485,
+    (0.020, 0.505), 0.965, 0.472,
     boxstyle="round,pad=0.008,rounding_size=0.022",
     transform=fig.transFigure,
     facecolor="none", edgecolor="#AEB6BF", linewidth=1.0, linestyle="--", zorder=1
 )
 box_bot = FancyBboxPatch(
-    (0.025, 0.068), 0.96, 0.405,
+    (0.020, 0.068), 0.965, 0.415,
     boxstyle="round,pad=0.008,rounding_size=0.022",
     transform=fig.transFigure,
     facecolor="none", edgecolor="#AEB6BF", linewidth=1.0, linestyle="--", zorder=1
 )
 fig.patches.extend([box_top, box_bot])
 
-# 底部居中一行清爽图例（对标参考图）
 fig.legend(
     handles=[b1, b2],
     labels=["Hourly-to-daily", "Direct daily"],
     loc="lower center",
-    bbox_to_anchor=(0.50, 0.005),
+    bbox_to_anchor=(0.50, 0.002),
     ncol=2,
     frameon=False,
     fontsize=12.0,
@@ -222,4 +219,4 @@ fig.legend(
 os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
 fig.savefig(OUT_PATH, dpi=600, bbox_inches="tight", pad_inches=0.08, facecolor="white")
 plt.close(fig)
-print(f"Saved tiered pastel 600 DPI Fig. 5 to: {OUT_PATH}")
+print(f"Saved polished 600 DPI Fig. 5 to: {OUT_PATH}")
