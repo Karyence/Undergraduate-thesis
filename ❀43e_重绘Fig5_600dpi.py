@@ -173,7 +173,7 @@ def draw_exposure_tier(fig, subspec):
     ax_e.set_xlim(-0.55, 0.55)
     ax_e.set_ylim(0, 19.5)
     ax_e.set_yticks([0, 5, 10, 15])
-    ax_e.set_ylabel("Exceedance days (days/person/yr)", fontsize=11.0, labelpad=4)
+    ax_e.set_ylabel("Annual exceedance (days/person)", fontsize=11.0, labelpad=4)
     ax_e.text(0.50, -0.15, "(e)", transform=ax_e.transAxes, fontsize=11.5, fontweight="bold", ha="center", va="top")
 
 fig = plt.figure(figsize=(10.6, 6.8), dpi=600)
