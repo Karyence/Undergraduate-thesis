@@ -164,8 +164,8 @@ def plot_fig3(df):
         stats_text = (
             f"Y = {slope:.2f}X + {intercept:.2f}\n"
             f"$R^2$ = {r2:.2f}\n"
-            f"RMSE = {rmse:.2f} $\\mu$g/m$^3$\n"
-            f"MAE = {mae:.2f} $\\mu$g/m$^3$"
+            f"RMSE = {rmse:.2f} μg/m³\n"
+            f"MAE = {mae:.2f} μg/m³"
         )
         ax.text(
             0.045, 0.955, stats_text,
