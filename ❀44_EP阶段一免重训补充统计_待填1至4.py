@@ -1,11 +1,15 @@
 # -*- coding: utf-8 -*-
 import gc, glob, json, os, time, warnings
-from concurrent.futures import ProcessPoolExecutor
 import joblib, numpy as np, pandas as pd, rasterio, xarray as xr
 from rasterio.warp import Resampling, reproject
-from rasterio.windows import from_bounds
+from rasterio.windows import Window, from_bounds
 from scipy.spatial import cKDTree
 from sklearn.cluster import KMeans
+
+try:
+    import h5py
+except ImportError:
+    h5py = None
 
 try:
     import chinese_calendar as conc
@@ -72,43 +76,129 @@ def batch_predict(model, X, batch_size=250000):
     return np.concatenate(preds)
 
 
-def _aod_worker(args):
-    date_str, fpaths, t_bounds, t_shape, flip_lat, st_lat_i, st_lon_i = args
+def _build_tile_footprint(sample_fp, t_bounds, t_shape, flip_lat, st_lat_i, st_lon_i):
+    th, tw = t_shape
+    t_trans = rasterio.transform.from_bounds(*t_bounds, tw, th)
+    with rasterio.open(sample_fp) as sb:
+        ap = next(s for s in sb.subdatasets if s.endswith("Optical_Depth_055"))
+    with rasterio.open(ap) as sa:
+        sh, sw = sa.height, sa.width
+        src_crs, src_trans = sa.crs, sa.transform
+        nd = float(sa.nodata) if sa.nodata is not None else -28672.0
+
+    h5_paths = {}
+    if h5py is not None:
+        try:
+            with h5py.File(sample_fp, "r") as hf:
+                def _visitor(name, obj):
+                    if isinstance(obj, h5py.Dataset):
+                        if name.endswith("Optical_Depth_055"):
+                            h5_paths["aod"] = name
+                        elif name.endswith("AOD_QA"):
+                            h5_paths["qa"] = name
+                hf.visititems(_visitor)
+        except Exception:
+            h5_paths = {}
+
+    flat_ids = np.arange(sh * sw, dtype=np.float64).reshape(sh, sw)
+    st_to_rc = [[] for _ in range(len(st_lat_i))]
+    for mr in range(8):
+        for mc in range(8):
+            probe = np.full((sh, sw), np.nan, dtype=np.float64)
+            probe[mr::8, mc::8] = flat_ids[mr::8, mc::8]
+            tmp = np.full((th, tw), np.nan, dtype=np.float64)
+            reproject(
+                source=probe, destination=tmp, src_transform=src_trans, src_crs=src_crs,
+                dst_transform=t_trans, dst_crs="EPSG:4326", resampling=Resampling.average,
+                src_nodata=np.nan, dst_nodata=np.nan,
+            )
+            if flip_lat:
+                tmp = tmp[::-1, :]
+            vals = tmp[st_lat_i, st_lon_i]
+            for k in np.where(np.isfinite(vals))[0]:
+                idx_int = int(round(vals[k]))
+                r, c = divmod(idx_int, sw)
+                if 0 <= r < sh and 0 <= c < sw and (r % 8 == mr) and (c % 8 == mc):
+                    st_to_rc[k].append((r, c))
+
+    uniq_rc = sorted({rc for lst in st_to_rc for rc in lst})
+    if not uniq_rc:
+        return {"empty": True}
+
+    rc_to_pos = {rc: i for i, rc in enumerate(uniq_rc)}
+    pix_r = np.array([rc[0] for rc in uniq_rc], dtype=np.int64)
+    pix_c = np.array([rc[1] for rc in uniq_rc], dtype=np.int64)
+    r0, r1 = int(pix_r.min()), int(pix_r.max())
+    c0, c1 = int(pix_c.min()), int(pix_c.max())
+    st_mappings = [(k, np.array([rc_to_pos[rc] for rc in lst], dtype=np.int64)) for k, lst in enumerate(st_to_rc) if lst]
+    return {
+        "empty": False,
+        "aod_path": h5_paths.get("aod"),
+        "qa_path": h5_paths.get("qa"),
+        "nodata": nd,
+        "r0": r0, "r1": r1, "c0": c0, "c1": c1,
+        "rel_r": pix_r - r0,
+        "rel_c": pix_c - c0,
+        "st_mappings": st_mappings,
+        "n_stations": len(st_mappings),
+        "n_pixels": len(uniq_rc),
+    }
+
+
+def _read_tile_window_points(fp, finfo, use_h5py=True):
+    r0, r1, c0, c1 = finfo["r0"], finfo["r1"], finfo["c0"], finfo["c1"]
+    if use_h5py and h5py is not None and finfo["aod_path"] and finfo["qa_path"]:
+        with h5py.File(fp, "r") as hf:
+            aa_box = hf[finfo["aod_path"]][..., r0 : r1 + 1, c0 : c1 + 1]
+            qa_box = hf[finfo["qa_path"]][..., r0 : r1 + 1, c0 : c1 + 1]
+    else:
+        win = Window(c0, r0, c1 - c0 + 1, r1 - r0 + 1)
+        with rasterio.open(fp) as sb:
+            ap = next(s for s in sb.subdatasets if s.endswith("Optical_Depth_055"))
+            qp = next(s for s in sb.subdatasets if s.endswith("AOD_QA"))
+        with rasterio.open(ap) as sa, rasterio.open(qp) as sq:
+            aa_box = sa.read(window=win)
+            qa_box = sq.read(window=win)
+    if aa_box.ndim == 2:
+        aa_box = aa_box[None, :, :]
+        qa_box = qa_box[None, :, :]
+    aa_pts = aa_box[:, finfo["rel_r"], finfo["rel_c"]]
+    qa_pts = qa_box[:, finfo["rel_r"], finfo["rel_c"]]
+    return (((qa_pts & 0b111) == 1) & (((qa_pts >> 5) & 0b111) == 0) & (aa_pts != finfo["nodata"])).any(axis=0)
+
+
+def _full_reproject_one_day_ref(fpaths, t_bounds, t_shape, flip_lat, st_lat_i, st_lon_i):
     th, tw = t_shape
     t_trans = rasterio.transform.from_bounds(*t_bounds, tw, th)
     dest = np.full((th, tw), np.nan, dtype=np.float32)
     for fp in fpaths:
-        try:
-            with rasterio.open(fp) as sb:
-                ap = next(s for s in sb.subdatasets if s.endswith("Optical_Depth_055"))
-                qp = next(s for s in sb.subdatasets if s.endswith("AOD_QA"))
-            with rasterio.open(ap) as sa, rasterio.open(qp) as sq:
-                aa, qa = sa.read().astype(np.float32), sq.read()
-                nd = sa.nodata if sa.nodata else -28672.0
-                bands = [
-                    np.where(((qa[b] & 0b111) == 1) & (((qa[b] >> 5) & 0b111) == 0) & (aa[b] != nd), aa[b] * 0.001, np.nan)
-                    for b in range(aa.shape[0])
-                ]
-                tile_2d = np.nanmean(np.array(bands), axis=0)
-                if not sa.crs:
-                    continue
-                tmp = np.full(t_shape, np.nan, dtype=np.float32)
-                reproject(
-                    source=tile_2d, destination=tmp, src_transform=sa.transform, src_crs=sa.crs,
-                    dst_transform=t_trans, dst_crs="EPSG:4326", resampling=Resampling.average,
-                    src_nodata=np.nan, dst_nodata=np.nan,
-                )
-                dest = np.fmax(dest, tmp)
-        except Exception:
-            pass
+        with rasterio.open(fp) as sb:
+            ap = next(s for s in sb.subdatasets if s.endswith("Optical_Depth_055"))
+            qp = next(s for s in sb.subdatasets if s.endswith("AOD_QA"))
+        with rasterio.open(ap) as sa, rasterio.open(qp) as sq:
+            aa, qa = sa.read().astype(np.float32), sq.read()
+            nd = sa.nodata if sa.nodata else -28672.0
+            bands = [
+                np.where(((qa[b] & 0b111) == 1) & (((qa[b] >> 5) & 0b111) == 0) & (aa[b] != nd), aa[b] * 0.001, np.nan)
+                for b in range(aa.shape[0])
+            ]
+            tile_2d = np.nanmean(np.array(bands), axis=0)
+            if not sa.crs:
+                continue
+            tmp = np.full(t_shape, np.nan, dtype=np.float32)
+            reproject(
+                source=tile_2d, destination=tmp, src_transform=sa.transform, src_crs=sa.crs,
+                dst_transform=t_trans, dst_crs="EPSG:4326", resampling=Resampling.average,
+                src_nodata=np.nan, dst_nodata=np.nan,
+            )
+            dest = np.fmax(dest, tmp)
     if flip_lat:
         dest = dest[::-1, :]
-    r_date = (pd.Timestamp(year=int(date_str[1:5]), month=1, day=1) + pd.Timedelta(days=int(date_str[5:8]) - 1)).strftime("%Y-%m-%d")
-    return r_date, np.isfinite(dest[st_lat_i, st_lon_i])
+    return np.isfinite(dest[st_lat_i, st_lon_i])
 
 
 def compute_slot_1(df_hourly, df_dir):
-    print("\n[1/4] 正在核验 [待填#1] 原始 VJ119A2 插值 AOD 占比与 WorldPop 重投影核验...")
+    print("\n[1/4] 正在核验 [待填#1] 原始 VJ119A2 插值 AOD 占比与 WorldPop 重投影核验（单进程极速无锁模式）...", flush=True)
     t0 = time.time()
     gebco_fallbacks = sorted(glob.glob(f"{BASE_DIR}/GEBCO/*.nc")) + [POP_1KM_NC]
     ds = safe_open_nc(TARGET_GRID_NC, fallback_paths=gebco_fallbacks)
@@ -126,22 +216,69 @@ def compute_slot_1(df_hourly, df_dir):
     s2pos = {s: i for i, s in enumerate(s298["site_code"].values)}
 
     d_groups = {}
+    tile_samples = {}
     for f in sorted(glob.glob(os.path.join(AOD_RAW_H5_DIR, "*.h5"))):
-        ds_tok = os.path.basename(f).split(".")[1]
+        parts = os.path.basename(f).split(".")
+        ds_tok, tile_tok = parts[1], parts[2]
         if ds_tok.startswith("A2025"):
-            d_groups.setdefault(ds_tok, []).append(f)
+            d_groups.setdefault(ds_tok, []).append((tile_tok, f))
+            tile_samples.setdefault(tile_tok, f)
+
+    print(f"  -> 识别到 {len(tile_samples)} 个固定卫星瓦片 ({sorted(tile_samples.keys())})，正在预计算 298 站精确重投影足迹...", flush=True)
+    tile_footprints = {}
+    for t_tok, s_fp in sorted(tile_samples.items()):
+        fp_info = _build_tile_footprint(s_fp, t_bounds, t_shape, flip_lat, slat_i, slon_i)
+        tile_footprints[t_tok] = fp_info
+        if fp_info["empty"]:
+            print(f"     * 瓦片 {t_tok}: 覆盖 0 个站点（自动跳过全年读取）", flush=True)
+        else:
+            print(f"     * 瓦片 {t_tok}: 精确映射 {fp_info['n_stations']} 个站点 -> {fp_info['n_pixels']} 个源像元 ({time.time() - t0:.1f}s)", flush=True)
 
     d_list = pd.date_range("2025-01-01", "2025-12-31", freq="D").strftime("%Y-%m-%d").tolist()
     d2row = {d: i for i, d in enumerate(d_list)}
     valid_mat = np.zeros((len(d_list), len(s298)), dtype=bool)
 
-    tasks = [(k, v, t_bounds, t_shape, flip_lat, slat_i, slon_i) for k, v in sorted(d_groups.items())]
-    with ProcessPoolExecutor(max_workers=min(12, os.cpu_count() or 4)) as ex:
-        for rd, vec in ex.map(_aod_worker, tasks, chunksize=8):
-            if rd in d2row:
-                valid_mat[d2row[rd], :] = vec
+    sorted_days = sorted(d_groups.items())
+    checked_ref = False
+    use_h5 = h5py is not None
+    for idx_d, (date_str, tf_list) in enumerate(sorted_days):
+        r_date = (pd.Timestamp(year=int(date_str[1:5]), month=1, day=1) + pd.Timedelta(days=int(date_str[5:8]) - 1)).strftime("%Y-%m-%d")
+        if r_date not in d2row:
+            continue
+        day_valid = np.zeros(len(s298), dtype=bool)
+        for t_tok, fp in tf_list:
+            finfo = tile_footprints.get(t_tok)
+            if not finfo or finfo["empty"]:
+                continue
+            try:
+                v_pts = _read_tile_window_points(fp, finfo, use_h5py=use_h5)
+                for st_k, pos_arr in finfo["st_mappings"]:
+                    if v_pts[pos_arr].any():
+                        day_valid[st_k] = True
+            except Exception:
+                try:
+                    v_pts = _read_tile_window_points(fp, finfo, use_h5py=False)
+                    use_h5 = False
+                    for st_k, pos_arr in finfo["st_mappings"]:
+                        if v_pts[pos_arr].any():
+                            day_valid[st_k] = True
+                except Exception:
+                    pass
 
-    print(f"  -> 原始 VJ119A2 有效站日命中总数: {int(np.sum(valid_mat)):,} / {valid_mat.size:,}")
+        if (not checked_ref) and day_valid.any():
+            ref_vec = _full_reproject_one_day_ref([x[1] for x in tf_list], t_bounds, t_shape, flip_lat, slat_i, slon_i)
+            mismatch = int(np.sum(ref_vec != day_valid))
+            print(f"  -> 首日 ({r_date}) 与全图 GDAL 重投影一致性校核: 不一致站数 = {mismatch}/298", flush=True)
+            if mismatch > 0 and use_h5:
+                use_h5 = False
+                day_valid = ref_vec
+            checked_ref = True
+
+        valid_mat[d2row[r_date], :] = day_valid
+        if (idx_d + 1) % 60 == 0 or (idx_d + 1) == len(sorted_days):
+            print(f"  -> [待填#1] 原始 H5 扫描进度: {idx_d + 1}/{len(sorted_days)} 天 ({time.time() - t0:.1f}s)", flush=True)
+
+    print(f"  -> 原始 VJ119A2 有效站日命中总数: {int(np.sum(valid_mat)):,} / {valid_mat.size:,}", flush=True)
 
     dh = df_hourly[["date", "hour", "site_code"]].copy()
     dh["dstr"] = pd.to_datetime(dh["date"]).dt.strftime("%Y-%m-%d")
@@ -180,7 +317,7 @@ def compute_slot_1(df_hourly, df_dir):
     except Exception as e:
         pop_chk = {"error": str(e)}
 
-    print(f"  -> [待填#1] 完成 ({time.time() - t0:.1f}s): #1a={ih_cal:,}/{len(dh):,} ({ih_cal / len(dh) * 100:.2f}%), #1b={isd_test:,}/{len(dt):,} ({isd_test / len(dt) * 100:.2f}%)")
+    print(f"  ✅ [待填#1] 完成 ({time.time() - t0:.1f}s): #1a={ih_cal:,}/{len(dh):,} ({ih_cal / len(dh) * 100:.2f}%), #1b={isd_test:,}/{len(dt):,} ({isd_test / len(dt) * 100:.2f}%)", flush=True)
     return {
         "slot_1a_hourly_calendar_date": {"interp_hours": ih_cal, "total_hours": len(dh), "pct": ih_cal / len(dh) * 100.0},
         "slot_1a_hourly_20py_nearest_check": {"interp_hours": ih_20py, "total_hours": len(dh), "pct": ih_20py / len(dh) * 100.0},
@@ -191,7 +328,7 @@ def compute_slot_1(df_hourly, df_dir):
 
 
 def compute_slot_2(daily_agg):
-    print("\n[2/4] 正在核验 [待填#2] 全年 44 站观测日均值 >=75 天数与 Episode 2 全过程指标...")
+    print("\n[2/4] 正在核验 [待填#2] 全年 44 站观测日均值 >=75 天数与 Episode 2 全过程指标...", flush=True)
     df = daily_agg.copy()
     df["date"] = pd.to_datetime(df["date"])
     ts = df.groupby("date").agg(
@@ -208,6 +345,7 @@ def compute_slot_2(daily_agg):
     re_h = float(np.sqrt(np.mean((ep2["pred_hourly_agg"] - ep2["obs_daily"]) ** 2)))
     re_d = float(np.sqrt(np.mean((ep2["pred_direct_daily"] - ep2["obs_daily"]) ** 2)))
     d17 = ts[ts["date"] == "2025-12-17"].iloc[0]
+    print(f"  ✅ [待填#2] 完成: K={len(hts)} 天, RMSE {rk_d:.2f}->{rk_h:.2f}", flush=True)
     return {
         "slot_2a_K_days": int(len(hts)),
         "slot_2a_dates": [r["date"].strftime("%Y-%m-%d") for _, r in hts.iterrows()],
@@ -238,7 +376,8 @@ def _grid_stats(mh, md, eh, ed, pp, m):
 
 
 def compute_slot_3(s298_df, t44_df):
-    print("\n[3/4] 正在核验 [待填#3] 365 天 1-km 网格站点所在格点 vs 非站点人口格点差值...")
+    print("\n[3/4] 正在核验 [待填#3] 365 天 1-km 网格站点所在格点 vs 非站点人口格点差值...", flush=True)
+    t0 = time.time()
     try:
         import cudf
         has_cudf = True
@@ -246,7 +385,7 @@ def compute_slot_3(s298_df, t44_df):
         has_cudf = False
 
     if os.path.exists(GRID_CACHE_NPZ):
-        print(f"  -> 读取已缓存的逐格点汇总 {GRID_CACHE_NPZ}...")
+        print(f"  -> 读取已缓存的逐格点汇总 {GRID_CACHE_NPZ}...", flush=True)
         z = np.load(GRID_CACHE_NPZ)
         lons, lats, pop_a, mh, md, eh, ed = z["lon"], z["lat"], z["pop"], z["mean_h"], z["mean_d"], z["exc_h"], z["exc_d"]
     else:
@@ -320,8 +459,8 @@ def compute_slot_3(s298_df, t44_df):
             sd += vd
             eh += (vh >= 75.0).astype(np.int32)
             ed += (vd >= 75.0).astype(np.int32)
-            if (i + 1) % 50 == 0 or (i + 1) == len(gfiles):
-                print(f"   -> 网格推理进度: {i + 1}/{len(gfiles)}")
+            if (i + 1) % 20 == 0 or (i + 1) == len(gfiles):
+                print(f"  -> [待填#3] 网格推理进度: {i + 1}/{len(gfiles)} 天 ({time.time() - t0:.1f}s)", flush=True)
             del gdf, dm
             gc.collect()
 
@@ -342,6 +481,7 @@ def compute_slot_3(s298_df, t44_df):
     mnon298 = mpop & (~m298)
     mnon44 = mpop & (~m44)
     p80 = float(np.percentile(pop_a[mnon298], 80.0))
+    print(f"  ✅ [待填#3] 完成 ({time.time() - t0:.1f}s)", flush=True)
     return {
         "full_populated_grid_check": _grid_stats(mh, md, eh, ed, pop_a, mpop),
         "slot_3a_44_test_station_cells": _grid_stats(mh, md, eh, ed, pop_a, m44),
@@ -354,7 +494,7 @@ def compute_slot_3(s298_df, t44_df):
 
 
 def compute_slot_4(daily_agg):
-    print("\n[4/4] 正在核验 [待填#4] 44 站地面观测 lag 0-1 超阈值暴露验证与三档分解...")
+    print("\n[4/4] 正在核验 [待填#4] 44 站地面观测 lag 0-1 超阈值暴露验证与三档分解...", flush=True)
     df = daily_agg.copy()
     df["date"] = pd.to_datetime(df["date"])
     st_order = df.sort_values(["date", "site_code"])["site_code"].unique()
@@ -421,11 +561,13 @@ def compute_slot_4(daily_agg):
                     "H_D": round(rv["H_D"], 1), "CI_low": np.nan, "CI_high": np.nan, "Share_pct": round(rv["share_pct"], 2),
                 })
     pd.DataFrame(t_rows).to_csv(OUT_TABLE_S4_CSV, index=False, encoding="utf-8-sig")
+    print("  ✅ [待填#4] 完成", flush=True)
     return out
 
 
 def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
+    print("🚀 正在读取小时数据集与直接日均测试集...", flush=True)
     df_h = pd.read_parquet(DATA_FILE)
     df_dir = pd.read_csv(DAILY_PRED_CSV)
 
@@ -485,8 +627,8 @@ def main():
     with open(OUT_MD, "w", encoding="utf-8") as f:
         f.write("\n".join(md) + "\n")
 
-    print("\n=== STAGE_1_DONE ===")
-    print(json.dumps(res, ensure_ascii=False, indent=2))
+    print("\n=== STAGE_1_DONE ===", flush=True)
+    print(json.dumps(res, ensure_ascii=False, indent=2), flush=True)
 
 
 if __name__ == "__main__":
