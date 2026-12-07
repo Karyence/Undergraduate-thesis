@@ -53,6 +53,21 @@ def safe_open_nc(path, fallback_paths=None):
     raise last_err
 
 
+def align_pop_nearest_42py(lons, lats):
+    dsp = safe_open_nc(POP_1KM_NC)
+    pvar = [v for v in dsp.data_vars if v not in ["spatial_ref", "crs"]][0]
+    da_pop = dsp[pvar]
+    if "longitude" in da_pop.dims:
+        da_pop = da_pop.rename({"longitude": "lon", "latitude": "lat"})
+    lat_idx = xr.DataArray(np.asarray(lats, dtype=np.float64), dims="points")
+    lon_idx = xr.DataArray(np.asarray(lons, dtype=np.float64), dims="points")
+    pop_vals = da_pop.sel(lat=lat_idx, lon=lon_idx, method="nearest", tolerance=0.015).values
+    dsp.close()
+    pop_a = np.maximum(np.nan_to_num(pop_vals, nan=0.0), 0.0)
+    print(f"  -> 对齐后全网格总人口: {float(np.sum(pop_a)) / 1e6:.6f} million (有效人口格点数: {int(np.sum(pop_a > 0)):,})", flush=True)
+    return pop_a
+
+
 def fast_nearest_idx(array, values):
     array = np.asarray(array, dtype=np.float64)
     values = np.asarray(values, dtype=np.float64)
@@ -198,7 +213,6 @@ def _full_reproject_one_day_ref(fpaths, t_bounds, t_shape, flip_lat, st_lat_i, s
 
 
 def compute_slot_1(df_hourly, df_dir):
-    print("\n[1/4] 正在核验 [待填#1] 原始 VJ119A2 插值 AOD 占比与 WorldPop 重投影核验（单进程极速无锁模式）...", flush=True)
     t0 = time.time()
     gebco_fallbacks = sorted(glob.glob(f"{BASE_DIR}/GEBCO/*.nc")) + [POP_1KM_NC]
     ds = safe_open_nc(TARGET_GRID_NC, fallback_paths=gebco_fallbacks)
@@ -224,15 +238,10 @@ def compute_slot_1(df_hourly, df_dir):
             d_groups.setdefault(ds_tok, []).append((tile_tok, f))
             tile_samples.setdefault(tile_tok, f)
 
-    print(f"  -> 识别到 {len(tile_samples)} 个固定卫星瓦片 ({sorted(tile_samples.keys())})，正在预计算 298 站精确重投影足迹...", flush=True)
-    tile_footprints = {}
-    for t_tok, s_fp in sorted(tile_samples.items()):
-        fp_info = _build_tile_footprint(s_fp, t_bounds, t_shape, flip_lat, slat_i, slon_i)
-        tile_footprints[t_tok] = fp_info
-        if fp_info["empty"]:
-            print(f"     * 瓦片 {t_tok}: 覆盖 0 个站点（自动跳过全年读取）", flush=True)
-        else:
-            print(f"     * 瓦片 {t_tok}: 精确映射 {fp_info['n_stations']} 个站点 -> {fp_info['n_pixels']} 个源像元 ({time.time() - t0:.1f}s)", flush=True)
+    tile_footprints = {
+        t_tok: _build_tile_footprint(s_fp, t_bounds, t_shape, flip_lat, slat_i, slon_i)
+        for t_tok, s_fp in sorted(tile_samples.items())
+    }
 
     d_list = pd.date_range("2025-01-01", "2025-12-31", freq="D").strftime("%Y-%m-%d").tolist()
     d2row = {d: i for i, d in enumerate(d_list)}
@@ -267,9 +276,7 @@ def compute_slot_1(df_hourly, df_dir):
 
         if (not checked_ref) and day_valid.any():
             ref_vec = _full_reproject_one_day_ref([x[1] for x in tf_list], t_bounds, t_shape, flip_lat, slat_i, slon_i)
-            mismatch = int(np.sum(ref_vec != day_valid))
-            print(f"  -> 首日 ({r_date}) 与全图 GDAL 重投影一致性校核: 不一致站数 = {mismatch}/298", flush=True)
-            if mismatch > 0 and use_h5:
+            if int(np.sum(ref_vec != day_valid)) > 0 and use_h5:
                 use_h5 = False
                 day_valid = ref_vec
             checked_ref = True
@@ -277,8 +284,6 @@ def compute_slot_1(df_hourly, df_dir):
         valid_mat[d2row[r_date], :] = day_valid
         if (idx_d + 1) % 60 == 0 or (idx_d + 1) == len(sorted_days):
             print(f"  -> [待填#1] 原始 H5 扫描进度: {idx_d + 1}/{len(sorted_days)} 天 ({time.time() - t0:.1f}s)", flush=True)
-
-    print(f"  -> 原始 VJ119A2 有效站日命中总数: {int(np.sum(valid_mat)):,} / {valid_mat.size:,}", flush=True)
 
     dh = df_hourly[["date", "hour", "site_code"]].copy()
     dh["dstr"] = pd.to_datetime(dh["date"]).dt.strftime("%Y-%m-%d")
@@ -317,7 +322,6 @@ def compute_slot_1(df_hourly, df_dir):
     except Exception as e:
         pop_chk = {"error": str(e)}
 
-    print(f"  ✅ [待填#1] 完成 ({time.time() - t0:.1f}s): #1a={ih_cal:,}/{len(dh):,} ({ih_cal / len(dh) * 100:.2f}%), #1b={isd_test:,}/{len(dt):,} ({isd_test / len(dt) * 100:.2f}%)", flush=True)
     return {
         "slot_1a_hourly_calendar_date": {"interp_hours": ih_cal, "total_hours": len(dh), "pct": ih_cal / len(dh) * 100.0},
         "slot_1a_hourly_20py_nearest_check": {"interp_hours": ih_20py, "total_hours": len(dh), "pct": ih_20py / len(dh) * 100.0},
@@ -328,7 +332,6 @@ def compute_slot_1(df_hourly, df_dir):
 
 
 def compute_slot_2(daily_agg):
-    print("\n[2/4] 正在核验 [待填#2] 全年 44 站观测日均值 >=75 天数与 Episode 2 全过程指标...", flush=True)
     df = daily_agg.copy()
     df["date"] = pd.to_datetime(df["date"])
     ts = df.groupby("date").agg(
@@ -345,7 +348,6 @@ def compute_slot_2(daily_agg):
     re_h = float(np.sqrt(np.mean((ep2["pred_hourly_agg"] - ep2["obs_daily"]) ** 2)))
     re_d = float(np.sqrt(np.mean((ep2["pred_direct_daily"] - ep2["obs_daily"]) ** 2)))
     d17 = ts[ts["date"] == "2025-12-17"].iloc[0]
-    print(f"  ✅ [待填#2] 完成: K={len(hts)} 天, RMSE {rk_d:.2f}->{rk_h:.2f}", flush=True)
     return {
         "slot_2a_K_days": int(len(hts)),
         "slot_2a_dates": [r["date"].strftime("%Y-%m-%d") for _, r in hts.iterrows()],
@@ -368,6 +370,7 @@ def _grid_stats(mh, md, eh, ed, pp, m):
     return {
         "n_cells": int(np.sum(m)),
         "pop_M": ps / 1e6,
+        "mean_pop_per_cell": float(np.mean(pp[m])),
         "unw_conc_H_D_diff_pct": [uh, ud, uh - ud, (uh - ud) / max(ud, 1e-9) * 100.0],
         "PWE_H_D_diff_pct": [ph, pd_, ph - pd_, (ph - pd_) / max(pd_, 1e-9) * 100.0 if ps > 0 else np.nan],
         "unw_exc_H_D_diff_pct": [ueh, ued, ueh - ued, (ueh - ued) / max(ued, 1e-9) * 100.0],
@@ -388,17 +391,13 @@ def compute_slot_3(s298_df, t44_df):
         print(f"  -> 读取已缓存的逐格点汇总 {GRID_CACHE_NPZ}...", flush=True)
         z = np.load(GRID_CACHE_NPZ)
         lons, lats, pop_a, mh, md, eh, ed = z["lon"], z["lat"], z["pop"], z["mean_h"], z["mean_d"], z["exc_h"], z["exc_d"]
+        if float(np.sum(pop_a)) < 2.0e8:
+            print("  -> 检测到旧缓存中 float32/float64 坐标合并导致人口未全量对齐，正在按 ❀42 号脚本最近邻规则秒级修复...", flush=True)
+            pop_a = align_pop_nearest_42py(lons, lats)
+            np.savez_compressed(GRID_CACHE_NPZ, lon=lons, lat=lats, pop=pop_a, mean_h=mh, mean_d=md, exc_h=eh, exc_d=ed)
     else:
         hr_m, hr_f = joblib.load(HOURLY_MODEL_PATH), list(joblib.load(HOURLY_FEAT_PATH))
         dy_m, dy_f = joblib.load(DAILY_MODEL_PATH), list(joblib.load(DAILY_FEAT_PATH))
-
-        dsp = safe_open_nc(POP_1KM_NC)
-        pop_df = dsp.to_dataframe().reset_index().rename(columns={"longitude": "lon", "latitude": "lat"})
-        dsp.close()
-        pcol = [c for c in pop_df.columns if c not in ["lon", "lat", "spatial_ref", "crs"]][0]
-        pop_df = pop_df[["lon", "lat", pcol]].rename(columns={pcol: "pop"})
-        pop_df["lon"], pop_df["lat"] = pop_df["lon"].round(3), pop_df["lat"].round(3)
-        pop_df = pop_df.drop_duplicates(subset=["lat", "lon"]).reset_index(drop=True)
 
         gfiles = sorted(glob.glob(f"{INFERENCE_DIR}/YRD_Grid_Hourly_Features_Terrain_2025*.parquet"))
         pcols = pd.read_parquet(gfiles[0]).columns.tolist()
@@ -439,8 +438,7 @@ def compute_slot_3(s298_df, t44_df):
 
             if gcoords is None:
                 gcoords = dm[["lon", "lat"]].copy()
-                mp_df = pd.merge(gcoords, pop_df, on=["lon", "lat"], how="left")
-                pop_a = np.maximum(np.nan_to_num(mp_df["pop"].values, nan=0.0), 0.0)
+                pop_a = align_pop_nearest_42py(gcoords["lon"].values, gcoords["lat"].values)
                 if lc_patch is not None:
                     mlc = pd.merge(gcoords, lc_patch, on=["lon", "lat"], how="left")
                     for mc in miss_c:
@@ -470,6 +468,7 @@ def compute_slot_3(s298_df, t44_df):
         mh, md, eh, ed = sh / len(gfiles), sd / len(gfiles), eh.astype(np.float64), ed.astype(np.float64)
         np.savez_compressed(GRID_CACHE_NPZ, lon=lons, lat=lats, pop=pop_a, mean_h=mh, mean_d=md, exc_h=eh, exc_d=ed)
 
+    assert float(np.sum(pop_a)) > 2.30e8, f"人口总量异常: {np.sum(pop_a)}"
     tree = cKDTree(np.column_stack([lons, lats]))
     _, i44 = tree.query(t44_df[["lon", "lat"]].values, k=1)
     _, i298 = tree.query(s298_df[["lon", "lat"]].values, k=1)
@@ -494,7 +493,6 @@ def compute_slot_3(s298_df, t44_df):
 
 
 def compute_slot_4(daily_agg):
-    print("\n[4/4] 正在核验 [待填#4] 44 站地面观测 lag 0-1 超阈值暴露验证与三档分解...", flush=True)
     df = daily_agg.copy()
     df["date"] = pd.to_datetime(df["date"])
     st_order = df.sort_values(["date", "site_code"])["site_code"].unique()
@@ -561,50 +559,57 @@ def compute_slot_4(daily_agg):
                     "H_D": round(rv["H_D"], 1), "CI_low": np.nan, "CI_high": np.nan, "Share_pct": round(rv["share_pct"], 2),
                 })
     pd.DataFrame(t_rows).to_csv(OUT_TABLE_S4_CSV, index=False, encoding="utf-8-sig")
-    print("  ✅ [待填#4] 完成", flush=True)
     return out
 
 
 def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    print("🚀 正在读取小时数据集与直接日均测试集...", flush=True)
-    df_h = pd.read_parquet(DATA_FILE)
-    df_dir = pd.read_csv(DAILY_PRED_CSV)
+    prev = None
+    if os.path.exists(OUT_JSON):
+        try:
+            with open(OUT_JSON, "r", encoding="utf-8") as f:
+                prev = json.load(f)
+        except Exception:
+            prev = None
 
-    r1 = compute_slot_1(df_h, df_dir)
-
-    df_h["date"] = pd.to_datetime(df_h["date"])
-    if "month" not in df_h.columns:
-        df_h["month"] = df_h["date"].dt.month
-        df_h["day_of_week"] = df_h["date"].dt.dayofweek
-        df_h["is_weekend"] = df_h["day_of_week"].isin([5, 6]).astype(int)
-        df_h["season"] = (df_h["month"] % 12 // 3 + 1).astype(int)
-        df_h["is_holiday"] = df_h["date"].apply(lambda x: 1 if (conc and conc.is_holiday(x)) else 0)
-
-    sinfo = df_h[["site_code", "lon", "lat"]].drop_duplicates().reset_index(drop=True)
+    df_s = pd.read_parquet(DATA_FILE, columns=["site_code", "lon", "lat"])
+    sinfo = df_s.drop_duplicates().reset_index(drop=True)
     km = KMeans(n_clusters=int(len(sinfo) * 0.15), random_state=42)
     sinfo["cluster"] = km.fit_predict(sinfo[["lon", "lat"]])
     t44_codes = sinfo.groupby("cluster").apply(lambda x: x.sample(n=1, random_state=42)).reset_index(drop=True)["site_code"].tolist()
     t44 = sinfo[sinfo["site_code"].isin(t44_codes)].reset_index(drop=True)
 
-    th = df_h[df_h["site_code"].isin(t44_codes)].copy()
-    hm, hf = joblib.load(HOURLY_MODEL_PATH), list(joblib.load(HOURLY_FEAT_PATH))
-    th["pred_h"] = batch_predict(hm, th[hf].astype("float32").values, batch_size=50000)
-    del hm
-    gc.collect()
+    if prev and "Slot_1" in prev and "Slot_2" in prev and "Slot_4" in prev and os.path.exists(OUT_TABLE_S4_CSV):
+        print("⚡ 复用已生成的 [待填#1]、[待填#2]、[待填#4] 结果，仅秒级刷新 [待填#3] 全量 234.57M 人口对齐...", flush=True)
+        r1, r2, r4 = prev["Slot_1"], prev["Slot_2"], prev["Slot_4"]
+    else:
+        df_h = pd.read_parquet(DATA_FILE)
+        df_dir = pd.read_csv(DAILY_PRED_CSV)
+        r1 = compute_slot_1(df_h, df_dir)
+        df_h["date"] = pd.to_datetime(df_h["date"])
+        if "month" not in df_h.columns:
+            df_h["month"] = df_h["date"].dt.month
+            df_h["day_of_week"] = df_h["date"].dt.dayofweek
+            df_h["is_weekend"] = df_h["day_of_week"].isin([5, 6]).astype(int)
+            df_h["season"] = (df_h["month"] % 12 // 3 + 1).astype(int)
+            df_h["is_holiday"] = df_h["date"].apply(lambda x: 1 if (conc and conc.is_holiday(x)) else 0)
+        th = df_h[df_h["site_code"].isin(t44_codes)].copy()
+        hm, hf = joblib.load(HOURLY_MODEL_PATH), list(joblib.load(HOURLY_FEAT_PATH))
+        th["pred_h"] = batch_predict(hm, th[hf].astype("float32").values, batch_size=50000)
+        del hm
+        gc.collect()
+        dagg = th.groupby(["date", "site_code", "lon", "lat"]).agg(
+            obs_daily=("pm25_hourly", "mean"), pred_hourly_agg=("pred_h", "mean"), valid_hours=("pm25_hourly", "count")
+        ).reset_index()
+        df_dir["date"] = pd.to_datetime(df_dir["date"])
+        dagg = pd.merge(
+            dagg, df_dir[["date", "site_code", "predicted_pm25"]].rename(columns={"predicted_pm25": "pred_direct_daily"}),
+            on=["date", "site_code"], how="inner",
+        )
+        r2 = compute_slot_2(dagg)
+        r4 = compute_slot_4(dagg)
 
-    dagg = th.groupby(["date", "site_code", "lon", "lat"]).agg(
-        obs_daily=("pm25_hourly", "mean"), pred_hourly_agg=("pred_h", "mean"), valid_hours=("pm25_hourly", "count")
-    ).reset_index()
-    df_dir["date"] = pd.to_datetime(df_dir["date"])
-    dagg = pd.merge(
-        dagg, df_dir[["date", "site_code", "predicted_pm25"]].rename(columns={"predicted_pm25": "pred_direct_daily"}),
-        on=["date", "site_code"], how="inner",
-    )
-
-    r2 = compute_slot_2(dagg)
     r3 = compute_slot_3(sinfo, t44)
-    r4 = compute_slot_4(dagg)
 
     res = {"script_path": os.path.abspath(__file__), "Slot_1": r1, "Slot_2": r2, "Slot_3": r3, "Slot_4": r4}
     with open(OUT_JSON, "w", encoding="utf-8") as f:
@@ -621,14 +626,14 @@ def main():
         f"- **[待填#2a–2c]（全年 44 站观测日均 ≥75 μg/m³）**：共 `{r2['slot_2a_K_days']}` 天（`n = {r2['slot_2a_n_station_days']}` 站日），RMSE `{r2['slot_2b_RMSE_D_to_H'][0]:.2f} -> {r2['slot_2b_RMSE_D_to_H'][1]:.2f}` (`{r2['slot_2b_RMSE_D_to_H'][2]:+.1f}%`)，ME `{r2['slot_2c_ME_D_to_H'][0]:+.2f} -> {r2['slot_2c_ME_D_to_H'][1]:+.2f}`",
         f"- **[待填#2d–2e]（Episode 2 完整 8 天及 12-17 首日）**：8 天 RMSE `{r2['slot_2d_Ep2_8d_RMSE_D_to_H'][0]:.2f} -> {r2['slot_2d_Ep2_8d_RMSE_D_to_H'][1]:.2f}` (`{r2['slot_2d_Ep2_8d_RMSE_D_to_H'][2]:+.1f}%`)；12-17 均值 D=`{r2['slot_2e_Dec17_D_H_Obs'][0]:.1f}`, H=`{r2['slot_2e_Dec17_D_H_Obs'][1]:.1f}`, Obs=`{r2['slot_2e_Dec17_D_H_Obs'][2]:.1f}`",
         f"- **[待填#3a]（44 测试站所在 1-km 网格）**：年均差 `{s3_44['unw_conc_H_D_diff_pct'][2]:+.2f} μg/m³ ({s3_44['unw_conc_H_D_diff_pct'][3]:+.1f}%)`，单日超标天差 `{s3_44['unw_exc_H_D_diff_pct'][3]:+.1f}%`（PWE 差 `{s3_44['PWE_H_D_diff_pct'][2]:+.2f} μg/m³, {s3_44['PWE_H_D_diff_pct'][3]:+.1f}%`）",
-        f"- **[待填#3b]（非站点有人口陆地网格）**：年均差 `{s3_non['unw_conc_H_D_diff_pct'][2]:+.2f} μg/m³`（PWE 差 `{s3_non['PWE_H_D_diff_pct'][2]:+.2f} μg/m³, {s3_non['PWE_H_D_diff_pct'][3]:+.1f}%`），人均超标天差 `{s3_non['pop_exc_H_D_diff_pct'][3]:+.1f}%`",
+        f"- **[待填#3b]（非站点有人口陆地网格）**：年均差 `{s3_non['unw_conc_H_D_diff_pct'][2]:+.2f} μg/m³ ({s3_non['unw_conc_H_D_diff_pct'][3]:+.1f}%)`（PWE 差 `{s3_non['PWE_H_D_diff_pct'][2]:+.2f} μg/m³, {s3_non['PWE_H_D_diff_pct'][3]:+.1f}%`），单日超标天差 `{s3_non['unw_exc_H_D_diff_pct'][3]:+.1f}%`，人均超标天差 `{s3_non['pop_exc_H_D_diff_pct'][3]:+.1f}%`",
         f"- **[待填#4]（44 站 lag 0–1 超阈值暴露验证）**：C0=15 下 Obs=`{c15['Obs']:,.1f}`, H=`{c15['H']:,.1f} ({c15['H_vs_Obs_pct']:+.1f}%)`, D=`{c15['D']:,.1f} ({c15['D_vs_Obs_pct']:+.1f}%)`, H-D=`{c15['H_D']:+,.1f}` (95% CI: `{c15['H_D_CI95'][0]:+,.1f} to {c15['H_D_CI95'][1]:+,.1f}`)；三档占比 35–75: `{c15['regimes']['Moderate (35-75)']['share_pct']:.1f}%`, ≥75: `{c15['regimes']['High (>=75)']['share_pct']:.1f}%`, <35: `{c15['regimes']['Clean (<35)']['share_pct']:.1f}%`；C0=75 下低估由 `{c75['D_vs_Obs_pct']:+.1f}%` 收窄至 `{c75['H_vs_Obs_pct']:+.1f}%`, H-D=`{c75['H_D']:+,.1f}` (95% CI: `{c75['H_D_CI95'][0]:+,.1f} to {c75['H_D_CI95'][1]:+,.1f}`)",
     ]
     with open(OUT_MD, "w", encoding="utf-8") as f:
         f.write("\n".join(md) + "\n")
 
     print("\n=== STAGE_1_DONE ===", flush=True)
-    print(json.dumps(res, ensure_ascii=False, indent=2), flush=True)
+    print(json.dumps(res["Slot_3"], ensure_ascii=False, indent=2), flush=True)
 
 
 if __name__ == "__main__":
