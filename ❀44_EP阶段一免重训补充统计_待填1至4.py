@@ -22,12 +22,11 @@ DAILY_MODEL_PATH = f"{BASE_DIR}/Results/Models_对照组_日均RF/best_rf_daily_
 DAILY_FEAT_PATH = f"{BASE_DIR}/Results/Models_对照组_日均RF/best_features_list_daily.pkl"
 DAILY_PRED_CSV = f"{BASE_DIR}/Results/Models_对照组_日均RF/Daily_Model_Test_Results_14808.csv"
 AOD_RAW_H5_DIR = "/data/Satellite/AOD_YRD"
-TARGET_GRID_NC = f"{BASE_DIR}/GEBCO/GEBCO_2025_YRD_1km.nc"
+TARGET_GRID_NC = f"{BASE_DIR}/GEBCO/GEBCO_2025_YRD_1km_with_slope.nc"
 POP_RAW_TIF = "/home/wangzonghan/Population_Raw/chn_pop_2025_CN_1km_R2025A_UA_v1.tif"
 POP_1KM_NC = f"{BASE_DIR}/Population/YRD_Population_1km_2025.nc"
 LC_NC_PATH = f"{BASE_DIR}/LandCover/YRD_LandCover_Fractions_1km_Final.nc"
 INFERENCE_DIR = "/data/Machine_Learning/wangzonghan/YRD_PM25_Project/Inference_Features"
-PROVINCE_SHP_PATH = "/home/yanchengzhu/Map/GIS/中国_省.shp"
 
 OUTPUT_DIR = f"{BASE_DIR}/Results/EP_Supplementary_Stats"
 GRID_CACHE_NPZ = os.path.join(OUTPUT_DIR, "EP_Grid_365d_Pixel_Summary_Cache.npz")
@@ -35,10 +34,19 @@ OUT_JSON = os.path.join(OUTPUT_DIR, "EP_Stage1_Supplemental_Stats_1to4.json")
 OUT_MD = os.path.join(OUTPUT_DIR, "EP_Stage1_Report_for_Advisor.md")
 OUT_TABLE_S4_CSV = os.path.join(OUTPUT_DIR, "EP_TableS4_44Stations_Lag01_Validation.csv")
 
-PROV_MORT_PER_1000 = {
-    "上海": 6.61, "江苏": 7.80, "浙江": 6.54, "安徽": 8.67, "江西": 7.51,
-    "河南": 8.39, "山东": 8.21, "福建": 6.89, "湖北": 8.86,
-}
+
+def safe_open_nc(path, fallback_paths=None):
+    candidates = [path] + (fallback_paths or [])
+    target = next((p for p in candidates if p and os.path.exists(p)), None)
+    if target is None:
+        raise FileNotFoundError(f"未找到 NetCDF 文件: {candidates}")
+    last_err = None
+    for eng in [None, "netcdf4", "h5netcdf", "scipy"]:
+        try:
+            return xr.open_dataset(target) if eng is None else xr.open_dataset(target, engine=eng)
+        except Exception as e:
+            last_err = e
+    raise last_err
 
 
 def fast_nearest_idx(array, values):
@@ -102,8 +110,13 @@ def _aod_worker(args):
 def compute_slot_1(df_hourly, df_dir):
     print("\n[1/4] 正在核验 [待填#1] 原始 VJ119A2 插值 AOD 占比与 WorldPop 重投影核验...")
     t0 = time.time()
-    with xr.open_dataset(TARGET_GRID_NC) as ds:
-        tlon, tlat = ds["lon"].values, ds["lat"].values
+    gebco_fallbacks = sorted(glob.glob(f"{BASE_DIR}/GEBCO/*.nc")) + [POP_1KM_NC]
+    ds = safe_open_nc(TARGET_GRID_NC, fallback_paths=gebco_fallbacks)
+    lon_name = "lon" if "lon" in ds.coords else "longitude"
+    lat_name = "lat" if "lat" in ds.coords else "latitude"
+    tlon, tlat = ds[lon_name].values, ds[lat_name].values
+    ds.close()
+
     t_shape = (len(tlat), len(tlon))
     t_bounds = (float(np.min(tlon)), float(np.min(tlat)), float(np.max(tlon)), float(np.max(tlat)))
     flip_lat = bool(tlat[0] < tlat[-1])
@@ -128,6 +141,8 @@ def compute_slot_1(df_hourly, df_dir):
             if rd in d2row:
                 valid_mat[d2row[rd], :] = vec
 
+    print(f"  -> 原始 VJ119A2 有效站日命中总数: {int(np.sum(valid_mat)):,} / {valid_mat.size:,}")
+
     dh = df_hourly[["date", "hour", "site_code"]].copy()
     dh["dstr"] = pd.to_datetime(dh["date"]).dt.strftime("%Y-%m-%d")
     ri, ci = dh["dstr"].map(d2row).values, dh["site_code"].map(s2pos).values
@@ -144,22 +159,26 @@ def compute_slot_1(df_hourly, df_dir):
     isd_test = int(np.sum(~valid_mat[dt["dstr"].map(d2row).values, dt["site_code"].map(s2pos).values]))
 
     pop_chk = {}
-    if os.path.exists(POP_RAW_TIF) and os.path.exists(POP_1KM_NC):
-        with rasterio.open(POP_RAW_TIF) as src:
-            rc = src.read(1, window=from_bounds(114.5, 27.0, 123.0, 35.5, src.transform)).astype(np.float64)
-            nd = src.nodata if src.nodata is not None else -9999.0
-            rc[(rc == nd) | (rc < 0)] = np.nan
-            rx, ry = abs(src.transform.a), abs(src.transform.e)
-        with xr.open_dataset(POP_1KM_NC) as dsp:
+    try:
+        if os.path.exists(POP_RAW_TIF) and os.path.exists(POP_1KM_NC):
+            with rasterio.open(POP_RAW_TIF) as src:
+                rc = src.read(1, window=from_bounds(114.5, 27.0, 123.0, 35.5, src.transform)).astype(np.float64)
+                nd = src.nodata if src.nodata is not None else -9999.0
+                rc[(rc == nd) | (rc < 0)] = np.nan
+                rx, ry = abs(src.transform.a), abs(src.transform.e)
+            dsp = safe_open_nc(POP_1KM_NC)
             pv = [v for v in dsp.data_vars if v not in ["spatial_ref", "crs"]][0]
             nc_s = float(np.nansum(np.maximum(dsp[pv].values.astype(np.float64), 0.0)))
-        pop_chk = {
-            "raw_tif_crs": str(src.crs),
-            "raw_tif_res_deg": [float(rx), float(ry)],
-            "raw_tif_bbox_sum_millions": float(np.nansum(rc)) / 1e6,
-            "reprojected_1km_nc_sum_millions": nc_s / 1e6,
-            "cell_deg2_ratio_001_vs_raw": float((0.01 * 0.01) / (rx * ry)),
-        }
+            dsp.close()
+            pop_chk = {
+                "raw_tif_crs": str(src.crs),
+                "raw_tif_res_deg": [float(rx), float(ry)],
+                "raw_tif_bbox_sum_millions": float(np.nansum(rc)) / 1e6,
+                "reprojected_1km_nc_sum_millions": nc_s / 1e6,
+                "cell_deg2_ratio_001_vs_raw": float((0.01 * 0.01) / (rx * ry)),
+            }
+    except Exception as e:
+        pop_chk = {"error": str(e)}
 
     print(f"  -> [待填#1] 完成 ({time.time() - t0:.1f}s): #1a={ih_cal:,}/{len(dh):,} ({ih_cal / len(dh) * 100:.2f}%), #1b={isd_test:,}/{len(dt):,} ({isd_test / len(dt) * 100:.2f}%)")
     return {
@@ -234,12 +253,13 @@ def compute_slot_3(s298_df, t44_df):
         hr_m, hr_f = joblib.load(HOURLY_MODEL_PATH), list(joblib.load(HOURLY_FEAT_PATH))
         dy_m, dy_f = joblib.load(DAILY_MODEL_PATH), list(joblib.load(DAILY_FEAT_PATH))
 
-        with xr.open_dataset(POP_1KM_NC) as dsp:
-            pop_df = dsp.to_dataframe().reset_index().rename(columns={"longitude": "lon", "latitude": "lat"})
-            pcol = [c for c in pop_df.columns if c not in ["lon", "lat", "spatial_ref", "crs"]][0]
-            pop_df = pop_df[["lon", "lat", pcol]].rename(columns={pcol: "pop"})
-            pop_df["lon"], pop_df["lat"] = pop_df["lon"].round(3), pop_df["lat"].round(3)
-            pop_df = pop_df.drop_duplicates(subset=["lat", "lon"]).reset_index(drop=True)
+        dsp = safe_open_nc(POP_1KM_NC)
+        pop_df = dsp.to_dataframe().reset_index().rename(columns={"longitude": "lon", "latitude": "lat"})
+        dsp.close()
+        pcol = [c for c in pop_df.columns if c not in ["lon", "lat", "spatial_ref", "crs"]][0]
+        pop_df = pop_df[["lon", "lat", pcol]].rename(columns={pcol: "pop"})
+        pop_df["lon"], pop_df["lat"] = pop_df["lon"].round(3), pop_df["lat"].round(3)
+        pop_df = pop_df.drop_duplicates(subset=["lat", "lon"]).reset_index(drop=True)
 
         gfiles = sorted(glob.glob(f"{INFERENCE_DIR}/YRD_Grid_Hourly_Features_Terrain_2025*.parquet"))
         pcols = pd.read_parquet(gfiles[0]).columns.tolist()
@@ -248,17 +268,18 @@ def compute_slot_3(s298_df, t44_df):
 
         lc_patch = None
         if miss_c and os.path.exists(LC_NC_PATH):
-            with xr.open_dataset(LC_NC_PATH) as dsl:
-                ldf = dsl.to_dataframe().reset_index().rename(columns={"longitude": "lon", "latitude": "lat"})
-                raw_c = [c for c in ldf.columns if c not in ["lon", "lat", "time", "date", "spatial_ref", "x", "y"]]
-                ldf = ldf.rename(columns={c: f"LC_{c}" for c in raw_c})
-                kc = [c for c in miss_c if c in ldf.columns]
-                if kc:
-                    lc_patch = ldf[["lon", "lat"] + kc].copy()
-                    lc_patch["lon"], lc_patch["lat"] = lc_patch["lon"].round(3), lc_patch["lat"].round(3)
-                    for c in kc:
-                        lc_patch[c] = lc_patch[c].fillna(0.0).astype("float32")
-                    lc_patch = lc_patch.drop_duplicates(subset=["lat", "lon"]).reset_index(drop=True)
+            dsl = safe_open_nc(LC_NC_PATH)
+            ldf = dsl.to_dataframe().reset_index().rename(columns={"longitude": "lon", "latitude": "lat"})
+            dsl.close()
+            raw_c = [c for c in ldf.columns if c not in ["lon", "lat", "time", "date", "spatial_ref", "x", "y"]]
+            ldf = ldf.rename(columns={c: f"LC_{c}" for c in raw_c})
+            kc = [c for c in miss_c if c in ldf.columns]
+            if kc:
+                lc_patch = ldf[["lon", "lat"] + kc].copy()
+                lc_patch["lon"], lc_patch["lat"] = lc_patch["lon"].round(3), lc_patch["lat"].round(3)
+                for c in kc:
+                    lc_patch[c] = lc_patch[c].fillna(0.0).astype("float32")
+                lc_patch = lc_patch.drop_duplicates(subset=["lat", "lon"]).reset_index(drop=True)
 
         gcoords = pop_a = sh = sd = eh = ed = None
         miss_arr = {}
@@ -421,9 +442,10 @@ def main():
     sinfo = df_h[["site_code", "lon", "lat"]].drop_duplicates().reset_index(drop=True)
     km = KMeans(n_clusters=int(len(sinfo) * 0.15), random_state=42)
     sinfo["cluster"] = km.fit_predict(sinfo[["lon", "lat"]])
-    t44 = sinfo.groupby("cluster").apply(lambda x: x.sample(n=1, random_state=42)).reset_index(drop=True)
+    t44_codes = sinfo.groupby("cluster").apply(lambda x: x.sample(n=1, random_state=42)).reset_index(drop=True)["site_code"].tolist()
+    t44 = sinfo[sinfo["site_code"].isin(t44_codes)].reset_index(drop=True)
 
-    th = df_h[df_h["site_code"].isin(t44["site_code"])].copy()
+    th = df_h[df_h["site_code"].isin(t44_codes)].copy()
     hm, hf = joblib.load(HOURLY_MODEL_PATH), list(joblib.load(HOURLY_FEAT_PATH))
     th["pred_h"] = batch_predict(hm, th[hf].astype("float32").values, batch_size=50000)
     del hm

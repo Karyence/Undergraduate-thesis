@@ -1,29 +1,2 @@
 
-# conda environments:
-#
-base                 * /home/wangzonghan/anaconda3
-
-VJ119A2.A2025001.h13v05.002.2025289001356.h5
-VJ119A2.A2025001.h13v06.002.2025289001314.h5
-VJ119A2.A2025001.h14v05.002.2025289000943.h5
-VJ119A2.A2025001.h14v06.002.2025289001027.h5
-VJ119A2.A2025002.h13v05.002.2025289010037.h5
-
 [1/4] 正在核验 [待填#1] 原始 VJ119A2 插值 AOD 占比与 WorldPop 重投影核验...
-Traceback (most recent call last):
-  File "/home/wangzonghan/1/❀44_EP阶段一免重训补充统计_待填1至4.py", line 471, in <module>
-    main()
-  File "/home/wangzonghan/1/❀44_EP阶段一免重训补充统计_待填1至4.py", line 411, in main
-    r1 = compute_slot_1(df_h, df_dir)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/wangzonghan/1/❀44_EP阶段一免重训补充统计_待填1至4.py", line 105, in compute_slot_1
-    with xr.open_dataset(TARGET_GRID_NC) as ds:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/wangzonghan/anaconda3/lib/python3.12/site-packages/xarray/backends/api.py", line 587, in open_dataset
-    engine = plugins.guess_engine(filename_or_obj)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/wangzonghan/anaconda3/lib/python3.12/site-packages/xarray/backends/plugins.py", line 212, in guess_engine
-    raise ValueError(error_msg)
-ValueError: did not find a match in any of xarray's currently installed IO backends ['netcdf4', 'h5netcdf', 'scipy', 'rasterio']. Consider explicitly selecting one of the installed engines via the ``engine`` parameter, or installing additional IO dependencies, see:
-https://docs.xarray.dev/en/stable/getting-started-guide/installing.html
-https://docs.xarray.dev/en/stable/user-guide/io.html
