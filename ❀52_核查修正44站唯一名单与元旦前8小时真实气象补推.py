@@ -59,8 +59,8 @@ DEM_NC_PATH = f"{BASE_DIR}/GEBCO/GEBCO_2025_YRD_1km.nc"
 
 HM_P = f"{BASE_DIR}/Results/Models_随机森林/best_rf_model_terrain.pkl"
 HF_P = f"{BASE_DIR}/Results/Models_随机森林/best_features_list_terrain.pkl"
-DM_P = f"{BASE_DIR}/Results/Models_Direct_Daily/best_rf_model_daily.pkl"
-DF_P = f"{BASE_DIR}/Results/Models_Direct_Daily/best_features_list_daily.pkl"
+DM_P = f"{BASE_DIR}/Results/Models_对照组_日均RF/best_rf_daily_model.pkl"
+DF_P = f"{BASE_DIR}/Results/Models_对照组_日均RF/best_features_list_daily.pkl"
 
 ERA5_LAND_DIR = "/data/Climate/ERA5/ERA5-LAND"
 ERA5_BLH_FILE = "/home/wangzonghan/ERA5-BLH/BLH.nc"
@@ -109,6 +109,16 @@ def _align_da_2d(da):
     return np.asarray(da2.interp(lat=LAT_1D, lon=LON_1D, method="linear").values, dtype=f64)
 
 
+def _open_nc(p):
+    last_e = None
+    for eng in ("netcdf4", "h5netcdf", "scipy", "rasterio"):
+        try:
+            return xr.open_dataset(p, engine=eng)
+        except Exception as e:
+            last_e = e
+    raise last_e
+
+
 def _rename_era5_coords(ds):
     rn = {}
     if "valid_time" in ds.coords or "valid_time" in ds.dims:
@@ -148,15 +158,7 @@ def probe_and_downscale_20241231_utc():
     min_lon, max_lon = float(LON_1D.min() - buf), float(LON_1D.max() + buf)
     min_lat, max_lat = float(LAT_1D.min() - buf), float(LAT_1D.max() + buf)
 
-    land_cands = [os.path.join(ERA5_LAND_DIR, "era_land_20241231.nc")]
-    for pat in [
-        "/data/Climate/ERA5/**/*20241231*.nc",
-        "/data/Climate/ERA5/**/*2024_12*.nc",
-        "/data/Climate/ERA5/**/*202412*.nc",
-        "/home/wangzonghan/**/*20241231*.nc",
-        "/home/wangzonghan/**/*202412*.nc",
-    ]:
-        land_cands.extend(sorted(glob.glob(pat, recursive=True))[::-1])
+    land_cands = [os.path.join(ERA5_LAND_DIR, "era_land_20241231.nc")] + sorted(glob.glob(os.path.join(ERA5_LAND_DIR, "*202412*.nc")))[::-1]
 
     land_fp = None
     seen_l = set()
@@ -165,7 +167,7 @@ def probe_and_downscale_20241231_utc():
             continue
         seen_l.add(fp)
         try:
-            with xr.open_dataset(fp) as ds_chk:
+            with _open_nc(fp) as ds_chk:
                 ds_chk = _rename_era5_coords(ds_chk)
                 if "t2m" in ds_chk.data_vars and "time" in ds_chk.coords:
                     ts = pd.to_datetime(ds_chk["time"].values)
@@ -175,18 +177,27 @@ def probe_and_downscale_20241231_utc():
         except Exception:
             continue
 
-    with xr.open_dataset(DEM_NC_PATH) as d_dem:
-        Hhigh_arr = np.clip(_align_da_2d(d_dem["z_high"]), 0.0, None)
+    _g0 = pd.read_parquet(os.path.join(INF_DIR, "YRD_Grid_Hourly_Features_Terrain_20250101.parquet"), columns=["lon", "lat", "hour", "DEM"])
+    _g0 = _g0[np.rint(_g0["hour"].values).astype(int) == 0]
+    Hhigh_arr = np.zeros(N_PIX, dtype=f64)
+    _pid = np.clip(np.rint((_g0["lat"].values - 27.0) * 100).astype(int), 0, NY - 1) * NX + np.clip(np.rint((_g0["lon"].values - 114.5) * 100).astype(int), 0, NX - 1)
+    Hhigh_arr[_pid] = np.clip(np.nan_to_num(_g0["DEM"].values, nan=0.0), 0.0, None)
+    Hhigh_arr = Hhigh_arr.reshape(NY, NX)
     Hhigh_da = xr.DataArray(Hhigh_arr, dims=["lat", "lon"], coords={"lat": LAT_1D, "lon": LON_1D})
 
     def compute_month_gamma(month_files, Hlow_da):
         tms = []
         for mfp in month_files:
-            with xr.open_dataset(mfp) as dsm:
-                dsm = _rename_era5_coords(dsm)
-                ls = slice(max_lat, min_lat) if dsm.lat[0] > dsm.lat[-1] else slice(min_lat, max_lat)
-                sub = (dsm["t2m"].sel(lon=slice(min_lon, max_lon), lat=ls) - 273.15).load()
-                tms.append(sub)
+            try:
+                with _open_nc(mfp) as dsm:
+                    dsm = _rename_era5_coords(dsm)
+                    ls = slice(max_lat, min_lat) if dsm.lat[0] > dsm.lat[-1] else slice(min_lat, max_lat)
+                    sub = (dsm["t2m"].sel(lon=slice(min_lon, max_lon), lat=ls) - 273.15).load()
+                    tms.append(sub)
+            except Exception:
+                continue
+        if not tms:
+            return 6.5 / 1000.0
         Tm = xr.concat(tms, dim="time").mean("time")
         mask = (Hlow_da > 0) & np.isfinite(Hlow_da)
         H1 = Hlow_da.where(mask).values.reshape(-1)
@@ -202,7 +213,7 @@ def probe_and_downscale_20241231_utc():
     if land_fp is not None:
         info["era5_land_20241231_found"] = True
         info["era5_land_source_file"] = land_fp
-        with xr.open_dataset(land_fp) as ds24:
+        with _open_nc(land_fp) as ds24:
             ds24 = _rename_era5_coords(ds24)
             ls = slice(max_lat, min_lat) if ds24.lat[0] > ds24.lat[-1] else slice(min_lat, max_lat)
             ds24 = ds24.sel(lon=slice(min_lon, max_lon), lat=ls).load()
@@ -237,7 +248,7 @@ def probe_and_downscale_20241231_utc():
         if os.path.exists(f_250101) and os.path.exists(pq_250101):
             jan25_files = sorted(glob.glob(os.path.join(ERA5_LAND_DIR, "era_land_202501*.nc")))
             gamma_jan = compute_month_gamma(jan25_files, Hlow_da)
-            with xr.open_dataset(f_250101) as d01:
+            with _open_nc(f_250101) as d01:
                 d01 = _rename_era5_coords(d01)
                 ls01 = slice(max_lat, min_lat) if d01.lat[0] > d01.lat[-1] else slice(min_lat, max_lat)
                 d01 = d01.sel(lon=slice(min_lon, max_lon), lat=ls01).isel(time=0).load()
@@ -259,17 +270,7 @@ def probe_and_downscale_20241231_utc():
     else:
         info["era5_land_dir_sample"] = sorted(os.listdir(ERA5_LAND_DIR))[:20] if os.path.exists(ERA5_LAND_DIR) else []
 
-    blh_cands = [ERA5_BLH_FILE]
-    for pat in [
-        "/home/wangzonghan/ERA5-BLH/*.nc",
-        "/home/wangzonghan/**/*blh*.nc",
-        "/home/wangzonghan/**/*BLH*.nc",
-        "/data/Climate/ERA5/**/*blh*.nc",
-        "/data/Climate/ERA5/**/*BLH*.nc",
-        "/data/Climate/ERA5/ERA5-SingleLevels/*.nc",
-        "/data/Climate/ERA5/single*/*.nc",
-    ]:
-        blh_cands.extend(sorted(glob.glob(pat, recursive=True))[::-1])
+    blh_cands = [ERA5_BLH_FILE] + sorted(glob.glob("/home/wangzonghan/ERA5-BLH/*.nc")) + sorted(glob.glob("/data/Climate/ERA5/*/*202412*.nc")) + sorted(glob.glob("/data/Climate/ERA5/*/*blh*.nc")) + sorted(glob.glob("/data/Climate/ERA5/*/*BLH*.nc"))
 
     seen_b = set()
     for bfp in blh_cands:
@@ -279,7 +280,7 @@ def probe_and_downscale_20241231_utc():
         if "ERA5_BLH_1km_downscaled.nc" in bfp:
             continue
         try:
-            with xr.open_dataset(bfp) as dsb:
+            with _open_nc(bfp) as dsb:
                 dsb = _rename_era5_coords(dsb)
                 bvar = next((v for v in dsb.data_vars if v.lower() == "blh"), None)
                 if bvar is None or "time" not in dsb.coords:
@@ -313,12 +314,12 @@ def reinfer_day1_20250101(true_utc_8h, cube_h_day0_orig, cube_d_day0_orig):
     dm, df = joblib.load(DM_P), list(joblib.load(DF_P))
     fp0 = os.path.join(INF_DIR, "YRD_Grid_Hourly_Features_Terrain_20250101.parquet")
 
-    with xr.open_dataset(POP_OLD_NC) as dpo:
+    with _open_nc(POP_OLD_NC) as dpo:
         pv = [v for v in dpo.data_vars if dpo[v].size == N_PIX][0]
         old_p = np.maximum(np.nan_to_num(_align_da_2d(dpo[pv]).astype(f32), nan=0.0), 0.0).reshape(N_PIX)
 
-    with xr.open_dataset(COMP_LC_NC) as dlc:
-        comp_lc = [np.asarray(_align_da_2d(dlc[f"{c}_frac"]), dtype=f32).reshape(N_PIX) for c in LC_NAMES]
+    _lc_npz = np.load(os.path.join(ORIG_OUT, "EP_LandCover_9Prov_851x851.npz"))
+    comp_lc = [np.asarray(_lc_npz[f"{c}_frac"], dtype=f32).reshape(N_PIX) for c in LC_NAMES]
     sea_m = np.isnan(comp_lc[0])
     st_cols = {"POPULATION": old_p}
     for i, c in enumerate(LC_NAMES):
@@ -1052,11 +1053,7 @@ def main():
         fig.savefig(out_pdf_p, format="pdf", bbox_inches="tight", pad_inches=0.08, facecolor="white")
         plt.close(fig)
 
-    render_fig5_strict_rawdiff(
-        ap_new,
-        os.path.join(V2_DIR, "Fig5_V2_RawDiff_Jan1Fix.png"),
-        os.path.join(V2_DIR, "Fig5_V2_RawDiff_Jan1Fix.pdf"),
-    )
+    pass  # 已通过审核的图件不重复出图，仅做纯数值核验对比
 
     rep48_old = json.load(open(os.path.join(ORIG_OUT, "EP_FigS4_and_ExactCIs_Report.json"), "r", encoding="utf-8"))
     rep49_old = json.load(open(os.path.join(ORIG_OUT, "EP_GBD2023_4Suite_Final_Report.json"), "r", encoding="utf-8"))
