@@ -72,7 +72,7 @@ def style_clean_ax(ax):
 
 def main():
     # 归档已封板的 Fig2
-    for ext in ("png", "pdf"):
+    for ext in ():
         src_f2 = os.path.join(FIG_DIR, f"Fig2_v2.{ext}")
         if os.path.exists(src_f2):
             dst_f2 = os.path.join(SEALED_DIR, f"Fig2.{ext}")
@@ -129,6 +129,9 @@ def main():
         f1 = 2.0 * tp / (2.0 * tp + fp + fn) * 100.0
         far = fp / (tp + fp) * 100.0
         return [pod, csi, f1, far]
+
+    rmse_diff = [h_v - d_v for h_v, d_v in zip(rmse_h, rmse_d)]
+    me_diff = [h_v - d_v for h_v, d_v in zip(me_h, me_d)]
 
     val_ch = calc_cls(df["pred_hourly_agg"].values)
     val_cd = calc_cls(df["pred_direct_daily"].values)
@@ -278,8 +281,8 @@ def main():
     leg.get_texts()[2].set_color(DIFF_COL)
     leg.get_texts()[2].set_fontweight("bold")
 
-    out_png = os.path.join(FIG_DIR, "Fig5_v2.png")
-    out_pdf = os.path.join(FIG_DIR, "Fig5_v2.pdf")
+    out_png = os.path.join(FIG_DIR, "Fig5_v2_51b_rawdiff_verify.png")
+    out_pdf = os.path.join(FIG_DIR, "Fig5_v2_51b_rawdiff_verify.pdf")
     fig.savefig(out_png, dpi=600, bbox_inches="tight", pad_inches=0.08, facecolor="white")
     fig.savefig(out_pdf, format="pdf", bbox_inches="tight", pad_inches=0.08, facecolor="white")
     plt.close(fig)
