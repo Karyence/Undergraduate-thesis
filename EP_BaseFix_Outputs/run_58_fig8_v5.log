@@ -1,0 +1,57 @@
+================================================================================
+Fig. 8 v5 定向修订与全项定量核验报告 (600 DPI)
+================================================================================
+Python / Matplotlib : /home/wangzonghan/anaconda3/bin/python | matplotlib 3.10.8 (_mathtext.SHRINK_FACTOR=0.8)
+输出尺寸            : 4016 x 3528 px @ 600 DPI (17.00 cm x 14.94 cm)
+PDF 实读 /Tf 字号集 : [6.72, 6.8, 7.0, 7.1, 7.2, 7.4, 7.5, 7.6, 7.7, 7.8, 8.3, 8.4, 8.5, 9.8]
+  -> PDF 实读最小上下标字号: 6.72 pt (>= 6.0 pt ✅)
+  -> PNG 600 DPI 上下标像素高: 40 px (>= 33 px ✅)
+
+柱内标签到左右柱框轮廓线距离 (共 11 处，要求左右均 >= 8.0 px):
+  - (a) bar 1 +2.91%              : 左=10.68 px | 右=10.68 px | 下=160.33 px | 上=587.31 px ✅
+  - (a) bar 2 +3.54%              : 左=10.68 px | 右=10.68 px | 下=223.77 px | 上=567.38 px ✅
+  - (a) bar 3 +3.70%              : 左=10.68 px | 右=10.68 px | 下=240.05 px | 上=379.85 px ✅
+  - (b) bar 1 +3.52%              : 左=12.98 px | 右=12.98 px | 下=188.93 px | 上=600.58 px ✅
+  - (b) bar 2 +6.25%              : 左=12.98 px | 右=12.98 px | 下=117.00 px | 上=655.68 px ✅
+  - (b) bar 3 +6.26%              : 左=12.98 px | 右=12.98 px | 下=117.53 px | 上=270.19 px ✅
+  - (d) right C0=15 <35 33.2%     : 左=22.43 px | 右=22.43 px | 下=120.25 px | 上=120.25 px ✅
+  - (d) right C0=15 35-75 54.8%   : 左=22.37 px | 右=22.37 px | 下=217.50 px | 上=217.50 px ✅
+  - (d) right C0=15 >=75 12.0%    : 左=24.37 px | 右=24.37 px | 下= 25.17 px | 上= 25.17 px ✅
+  - (d) right C0=75 <75 32.4%     : 左=22.37 px | 右=22.37 px | 下=116.50 px | 上=116.50 px ✅
+  - (d) right C0=75 >=75 67.6%    : 左=22.49 px | 右=22.49 px | 下=275.42 px | 上=275.42 px ✅
+  -> 柱内标签到左右柱框最小距离 = 10.68 px (>= 8.0 px ✅)
+
+全图碰撞与间距核验:
+  - 文字-文字最小净间距            : 15.09 px (0 重叠，共 104 个文字对象 ✅)
+  - 文字-柱子轮廓线重叠数          : 0 处 ✅
+  - 文字-坐标轴脊线最小净间距      : 34.38 px (0 重叠 ✅)
+  - (c)(d) 字母与底部公共图例间距  : 34.77 px (>= 20.0 px ✅)
+  - (d) 左轴刻度负号               : ['−80', '−60', '−40', '−20', '0', '20'] (全用 U+2212 '−' ✅)
+  - (d) 左图 '+2.91%' x 坐标右移量 : +0.075 x 单位 (较 v4 初始 +0.120，严格 >= 0.05 ✅)
+
+圆点与误差棒端帽垂直净距重核:
+  - (a) col 1: 水平居中偏差 = 0.0 px | 垂直净距 = 334.99 px ✅
+  - (a) col 2: 水平居中偏差 = 0.0 px | 垂直净距 = 297.40 px ✅
+  - (a) col 3: 水平居中偏差 = 0.0 px | 垂直净距 = 144.46 px ✅
+  - (b) col 1: 水平居中偏差 = 0.0 px | 垂直净距 = 506.94 px ✅
+  - (b) col 2: 水平居中偏差 = 0.0 px | 垂直净距 = 389.27 px ✅
+  - (b) col 3: 水平居中偏差 = 0.0 px | 垂直净距 = 42.36 px ✅
+  - (b) col 4: 水平居中偏差 = 0.0 px | 垂直净距 = 501.37 px ✅
+
+SHA-256 清单:
+  - ❀58_重绘Fig8_v5.py         : 866ae7e6aabcceb139864cd4387d0bea95f44fea5712cdf76e5a4e4002648e9d
+  - Fig8_v5.png                : ddc082bfe6345fce28309b2debb89e39e9c5eb5404d1afa0f375df82f05dfa2f
+  - Fig8_v5.pdf                : e11cbac337f0469d9798422187774bde5f99b3013288fde9d11b1d32497252d2
+  - Fig8_v5_17cm_preview.png   : 95ac39dd6081ec650a8fafda6c5a0532f94130065200eddaf82f25defc95f541
+  - v4 文件未变动校验          : ALL IDENTICAL = True ✅
+
+pdffonts Fig8_v5.pdf:
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+CZRBLR+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     17  0
+FWBXUE+STIXGeneral-Bold              CID TrueType      Identity-H       yes yes yes     24  0
+DDWCPI+STIXGeneral-BoldItalic        CID TrueType      Identity-H       yes yes yes     31  0
+FTXWZA+STIXGeneral-Italic            CID TrueType      Identity-H       yes yes yes     38  0
+FXGCJY+LiberationSerif-Bold          CID TrueType      Identity-H       yes yes yes     45  0
+FXGCJY+LiberationSerif               CID TrueType      Identity-H       yes yes yes     52  0
+================================================================================

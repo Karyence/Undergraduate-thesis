@@ -1,0 +1,26 @@
+================================================================================
+Graphical Abstract (❀59) 全项定量核验报告
+================================================================================
+Python / Matplotlib : /home/wangzonghan/anaconda3/bin/python | matplotlib 3.10.8
+物理与像素尺寸      : 3075 x 1230 px @ 600 DPI (13.02 cm x 5.21 cm, 宽高比 = 2.5000:1 ✅)
+缩略图尺寸          : 500 x 200 px (Graphical_Abstract_500x200_thumb.png ✅)
+全图可见文字最小字号: 10.00 pt (>= 10.0 pt ✅)
+关键数字字号        : 14.00 pt (>= 14.0 pt ✅)
+PDF 实读 /Tf 字号集 : [8.0, 10.0, 10.2, 14.0]
+文字-文字碰撞对数   : 0 对 (共 40 个文字对象，最小净间距 = 16.67 px ✅)
+文字距所属框线最小距: 14.19 px (>= 8.0 px ✅)
+
+SHA-256 清单:
+  - ❀59_绘制Graphical_Abstract_600dpi.py : e9c160785ede928fcb191193eb0da39fa10fff32a16a98a44253aed703032987
+  - Graphical_Abstract.tif               : f6cd9b2586d95d6df247ce85076338ae4f7513c51bdf9a53e0c2e89e836ec6cc
+  - Graphical_Abstract.pdf               : 5f5cb74a392ef5f2b73cc804a2e54c49b52c41f4a701ee27375ca6d5d0d44bce
+  - Graphical_Abstract_preview.png       : 0c4c2f95938869e23fe5dfdab0d0f02d12aba5252c015412d6b9a3d091671bba
+  - Graphical_Abstract_500x200_thumb.png : 8c9625f478e7a84c29d6cbc3a8c1100bbe5f5fb2d5f7bfb5fa6f78d49ba4479e
+
+pdffonts Graphical_Abstract.pdf:
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+CZRBLR+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     15  0
+FXGCJY+LiberationSerif-Bold          CID TrueType      Identity-H       yes yes yes     22  0
+FXGCJY+LiberationSerif               CID TrueType      Identity-H       yes yes yes     29  0
+================================================================================
