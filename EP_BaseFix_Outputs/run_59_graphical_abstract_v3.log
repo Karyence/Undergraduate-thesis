@@ -1,0 +1,40 @@
+========================================================================================
+Graphical Abstract v3 (❀59) 终版候选稿与 TIFF/Poppler/MuPDF 600-DPI 实测核验报告
+========================================================================================
+Python / Matplotlib : /home/wangzonghan/anaconda3/bin/python | matplotlib 3.10.8 (_mathtext.SHRINK_FACTOR=0.8)
+物理与像素尺寸      : 3075 x 1230 px @ 600 DPI (13.02 cm x 5.21 cm, 宽高比 = 2.5000:1 ✅)
+缩略图尺寸          : 500 x 200 px (Graphical_Abstract_v3_500x200_thumb.png ✅)
+全图可见文字最小字号: 10.00 pt (>= 10.0 pt ✅)
+关键数字字号        : 14.00 pt (>= 14.0 pt ✅)
+PDF 实读 /Tf 字号集 : [8.0, 8.16, 10.0, 10.2, 10.5, 14.0] (最小上下标 = 8.00 pt ✅)
+
+[全元素自动几何碰撞检查 (Agg Renderer @ 600 DPI)]:
+  1. 文字与文字           : 0 重叠 | 最小净距 =   9.81 px (>= 8.0 px) | 最近对 = '44-Site Validation (2025)' <-> 'Dec 16–23 Haze (40 Sites)' ✅
+  2. 文字与全部9个圆角框线: 0 压线 | 最小净距 =   9.95 px (>= 8.0 px) | 所属框内最小边距 =  13.91 px ✅
+  3. 箭头与全部9个圆角框线: 0 相交 | 箭头距栏框最小净距 =   9.77 px (>= 8.0 px) ✅
+  4. 文字与分隔竖线/箭头  : 0 重叠 | 最小净距 =  12.52 px (>= 8.0 px) | 最近对 = '33.31 vs 32.17' <-> 'col3_exposure_divider' ✅
+  5. 文字/图例柄与坐标脊线: 0 重叠 | 文字距脊线最小 =  34.79 px | 图例全框距左脊线 =  62.06 px ✅
+  6. 文字/图例与时序曲线  : 0 重叠 | 最小净距 =  47.52 px (>= 8.0 px) ✅
+
+[最终成品 LZW TIFF vs Poppler PDF vs MuPDF PDF 600-DPI 实际像素级净距核验]:
+  - LZW TIFF (600 DPI)            : 纵轴标题距中栏左框=33 px (>=12 px) | 纵轴标题距刻度数字=28 px (>=8 px) | 箭头1(左距栏1框= 9 px, 距D虚线框=21 px, 右距栏2框= 9 px) | 箭头2(左距栏2框= 8 px, 右距栏3框= 9 px) ✅
+  - Poppler PDF (pdftoppm 600dpi) : 纵轴标题距中栏左框=20 px (>=12 px) | 纵轴标题距刻度数字=37 px (>=8 px) | 箭头1(左距栏1框= 9 px, 距D虚线框=21 px, 右距栏2框=10 px) | 箭头2(左距栏2框= 9 px, 右距栏3框= 9 px) ✅
+  - MuPDF PDF (mutool draw 600dpi): 纵轴标题距中栏左框=20 px (>=12 px) | 纵轴标题距刻度数字=37 px (>=8 px) | 箭头1(左距栏1框= 9 px, 距D虚线框=22 px, 右距栏2框= 9 px) | 箭头2(左距栏2框= 9 px, 右距栏3框= 9 px) ✅
+
+SHA-256 清单:
+  - ❀59_绘制Graphical_Abstract_v3_600dpi.py      : d74915139788fbba2e8c94f7dbe2ccdbca7025a30b1f5b22db98a84810a2cfda
+  - Graphical_Abstract_v3.tif                    : 501c78ca2b5efb4d39980b9862aa1e745c9dee5e9d3fd3ddef889269affe4af1
+  - Graphical_Abstract_v3.pdf                    : 456e2285f561b434d9cf92603d84bc04dcb95090e5c605689e02287f3eda41a2
+  - Graphical_Abstract_v3_preview.png            : 92c0a44ec43ce1a07a8640cde3d29cccea88b223fd66aee4937e2489a0c98155
+  - Graphical_Abstract_v3_500x200_thumb.png      : 76f00a9f1cf663517e7bce291c43db809da5ac4cce34fcfc78fe3246295bba4e
+  - Graphical_Abstract_v3_yaxis_zoom.png         : f0b12e6403cfe03132b70ebfa973a38d374d2dd9164963f9750f4507735c53c2
+  - Graphical_Abstract_v3_TIFF_vs_PDF_600dpi.png : a288fba1c0c79d66e028f81540e50322d1f260fcd31d5d1079f5884b4290aae4
+  - 历史 GA v1/v2/锁库零覆盖核验                 : ALL IDENTICAL = True ✅
+
+pdffonts Graphical_Abstract_v3.pdf:
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+CZRBLR+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     15  0
+FXGCJY+LiberationSerif-Bold          CID TrueType      Identity-H       yes yes yes     22  0
+FXGCJY+LiberationSerif               CID TrueType      Identity-H       yes yes yes     29  0
+========================================================================================
