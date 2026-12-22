@@ -1,0 +1,52 @@
+====================================================================================
+Fig. 8 v6 最终候选版修订与 6 类自动碰撞全项核验报告 (600 DPI)
+====================================================================================
+Python / Matplotlib : /home/wangzonghan/anaconda3/bin/python | matplotlib 3.10.8 (_mathtext.SHRINK_FACTOR=0.8)
+输出尺寸            : 4016 x 3528 px @ 600 DPI (17.00 cm x 14.94 cm)
+浓度分档边界核对    : Verified exact right=False counts on 14,808 rows: <35 (n=9956), 35–<75 (n=3970), >=75 (n=882), <75 combined (n=13926)
+PDF 实读 /Tf 字号集 : [6.72, 6.8, 7.0, 7.1, 7.2, 7.4, 7.5, 7.6, 7.7, 7.8, 8.3, 8.4, 8.5, 9.8]
+  -> PDF 实读最小上下标字号: 6.72 pt (>= 6.0 pt ✅)
+  -> PNG 600 DPI 上下标像素高: 40 px (>= 33 px ✅)
+
+[6 类自动碰撞检查结果与最小净距 (@ 600 DPI)]:
+  1. 文字与文字           : 0 重叠 | 最小净距 =  15.09 px | 最近对 = 'ST / ($C_0$=15)' <-> 'ST / ($C_0$=75)' ✅
+  2. 文字与柱框 (柱内11处): 0 越界 | 左右最小 =  10.68 px (>= 8.0 px) | 四边最小 =  10.68 px ✅
+     文字与柱框 (柱外文字): 0 压线 | 最小净距 =  25.17 px | 最近对 = '12.0%' <-> '(d2) 35-<75[0]' ✅
+  3. 文字与坐标轴/参考线  : 0 重叠 | 最小净距 =  34.38 px | 最近对 = '+2.91%' <-> 'ax_d1:spine_left' ✅
+  4. 文字与误差棒竖线     : 0 重叠 | 最小净距 =  17.75 px (>= 8.0 px) | 最近对 = '−49.71%' <-> 'ax_d1_H[2]_stem' ✅
+  5. 文字与误差棒上下端帽 : 0 重叠 | 最小净距 =  17.75 px (>= 8.0 px) | 最近对 = '−49.71%' <-> 'ax_d1_H[2]_lower_cap' ✅
+     -> 专项核验: '−49.71%' 距红柱(D)误差棒下端帽净距 = 21.32 px (>= 8.0 px ✅)
+  6. 图例与其他图形元素   : 0 重叠 | 最小净距 =  34.77 px (>= 8.0 px) | 最近对 = 'leg_bottom_shared' <-> 'text:(c)' ✅
+     -> (c)(d) 面板字母距底部公共图例净距 = 34.77 px (>= 20.0 px ✅)
+
+柱内标签到四边柱框轮廓线明细 (共 11 处):
+  - (a) bar 1 +2.91%               : 左=10.68 px | 右=10.68 px | 下=160.33 px | 上=587.31 px ✅
+  - (a) bar 2 +3.54%               : 左=10.68 px | 右=10.68 px | 下=223.77 px | 上=567.38 px ✅
+  - (a) bar 3 +3.70%               : 左=10.68 px | 右=10.68 px | 下=240.05 px | 上=379.85 px ✅
+  - (b) bar 1 +3.52%               : 左=12.98 px | 右=12.98 px | 下=188.93 px | 上=600.58 px ✅
+  - (b) bar 2 +6.25%               : 左=12.98 px | 右=12.98 px | 下=117.00 px | 上=655.68 px ✅
+  - (b) bar 3 +6.26%               : 左=12.98 px | 右=12.98 px | 下=117.53 px | 上=270.19 px ✅
+  - (d) right C0=15 <35 33.2%      : 左=22.43 px | 右=22.43 px | 下=120.25 px | 上=120.25 px ✅
+  - (d) right C0=15 35-<75 54.8%   : 左=22.37 px | 右=22.37 px | 下=217.50 px | 上=217.50 px ✅
+  - (d) right C0=15 >=75 12.0%     : 左=24.37 px | 右=24.37 px | 下= 25.17 px | 上= 25.17 px ✅
+  - (d) right C0=75 <75 32.4%      : 左=22.37 px | 右=22.37 px | 下=116.50 px | 上=116.50 px ✅
+  - (d) right C0=75 >=75 67.6%     : 左=22.49 px | 右=22.49 px | 下=275.42 px | 上=275.42 px ✅
+
+SHA-256 清单:
+  - ❀58_重绘Fig8_v6.py          : fa079275e2866ebbd07a249b4eaa70001ca417402348c8aea432873f61070321
+  - Fig8_v6.png                 : e220547a42a7afc6a9cba8fdea44098ac3727b4706e8bcbb191bb5281e421160
+  - Fig8_v6.pdf                 : 92aab29a1655ac9b7911dd1ee853f8101c366d994da2280ac977b0889b272f41
+  - Fig8_v6_17cm_preview.png    : fab487e6a3a20ac86d46a383750edea45b210b24c7d5219a07910841ccc8a59a
+  - Fig8_v6_panel_d_zoom.png    : 992e4056ce54fc1f9b3ec72aff1d8d04588cdafa33dc0d0a0352d30e4174c05c
+  - 历史 v4 / v5 文件零覆盖核验 : ALL IDENTICAL = True ✅
+
+pdffonts Fig8_v6.pdf:
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+CZRBLR+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     17  0
+FWBXUE+STIXGeneral-Bold              CID TrueType      Identity-H       yes yes yes     24  0
+DDWCPI+STIXGeneral-BoldItalic        CID TrueType      Identity-H       yes yes yes     31  0
+FTXWZA+STIXGeneral-Italic            CID TrueType      Identity-H       yes yes yes     38  0
+FXGCJY+LiberationSerif-Bold          CID TrueType      Identity-H       yes yes yes     45  0
+FXGCJY+LiberationSerif               CID TrueType      Identity-H       yes yes yes     52  0
+====================================================================================
