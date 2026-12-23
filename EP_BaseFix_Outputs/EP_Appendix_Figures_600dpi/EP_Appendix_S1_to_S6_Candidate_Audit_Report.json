@@ -1,0 +1,586 @@
+{
+  "elapsed_seconds": 347.19,
+  "environment": {
+    "python": "/home/wangzonghan/anaconda3/bin/python",
+    "matplotlib": "3.10.8",
+    "mathtext_shrink_factor": 0.8
+  },
+  "candidate_directory": "EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi/",
+  "sealed_appendix_directory_created": false,
+  "main_sealed_15_sha256sums_ok": true,
+  "locked_inputs_sha256_unchanged": true,
+  "locked_inputs_sha256": {
+    "EP_Appendix_S1_S2_S3_Native.npz": "311e3b7f4796125e9da949d8f699403a3b42a8bbbae0db021d3df2c151a4ab0a",
+    "EP_Round4_Clipped_GIS.json": "fa996f85152f3b30afdfdb9a9d342d8c04505c361751d5a9efe4af3207850bc6",
+    "EP_LandCover_9Prov_851x851.npz": "b4d9ac51f37e4ec2caa32881ec4b22fb29499fff421e46ba2bd3aa8c524adb85",
+    "EP_BaseFix_Pixel_Summary_UTC8_9Prov.npz": "a4e888e38de77b3d7c0c555ca7fbc97d27a99bcc9e6aac5dd2976a1b32603218",
+    "EP_BaseFix_Verification_Report.json": "ac6468e0b3476ea2172adb311f21a36ff9a2591cf4df380e6193e14b01c583ef",
+    "EP_GBD2023_4Suite_Final_Report.json": "2c486dbad12aa4459df1e75ed0676678cc09217b6f3253650156d86c40294ab1",
+    "EP_GBD2023_508Counties_4Suite_Summary.csv": "b796171b61bda4c37627b268da3e98983bbc080af5f80f0d83da6a063ca63f23",
+    "EP_GBD2023_Provincial_4Suite_Summary.csv": "b609cff23e3996e36c6e3ab118746b6e67e25733b18bd0c0997166ec49be89a3",
+    "EP_44Stations_Daily_Scatter_14808.csv": "dd53b45ef9507c8ee85fe02397d820240dcd870882d415989e2216eb1bb8a7d0"
+  },
+  "figures_candidate_audit": {
+    "FigS1": {
+      "png_path": "EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi/FigS1.png",
+      "pdf_path": "EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi/FigS1.pdf",
+      "png_sha256": "bfafaf55e2186077bbcbc7422e961f710830aac870d3246984ac6503dda7a870",
+      "pdf_sha256": "ef537af33af5a2b5d200b00724e3d1791c7a882add369c20082b16699397503d",
+      "png_bytes": 3663414,
+      "pdf_bytes": 3162334,
+      "geometry_audit": {
+        "canvas_px": "4016x2090",
+        "text_count": 40,
+        "min_nominal_pt": 7.6,
+        "min_text_to_text_gap_px": 25.0,
+        "nearest_text_pair": "'2-m air temperature (°C)' <-> '2'",
+        "min_text_to_spine_gap_px": 26.17,
+        "nearest_text_spine": "'3-Step (min = −3.88 °C)' <-> ax_spine_top",
+        "min_canvas_edge_margin_px": 85.09
+      },
+      "pdf_font_audit": {
+        "pdf_tf_sizes_pt": [
+          7.6,
+          8.0,
+          8.3,
+          9.4
+        ],
+        "min_pdf_pt_at_17cm": 7.6,
+        "pdffonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nFXGCJY+LiberationSerif-Bold          CID TrueType      Identity-H       yes yes yes     20  0\nFXGCJY+LiberationSerif               CID TrueType      Identity-H       yes yes yes     27  0"
+      },
+      "three_engine_render_audit": {
+        "png_600dpi": {
+          "size": "4016x2090",
+          "margins": {
+            "left_px": 124,
+            "right_px": 82,
+            "top_px": 93,
+            "bottom_px": 85
+          }
+        },
+        "poppler_pdf_600dpi": {
+          "size": "4016x2091",
+          "margins": {
+            "left_px": 122,
+            "right_px": 82,
+            "top_px": 94,
+            "bottom_px": 85
+          },
+          "mean_abs_diff_vs_png": 3.728
+        },
+        "mupdf_pdf_600dpi": {
+          "size": "4016x2091",
+          "margins": {
+            "left_px": 122,
+            "right_px": 81,
+            "top_px": 94,
+            "bottom_px": 85
+          },
+          "mean_abs_diff_vs_png": 3.949
+        }
+      }
+    },
+    "FigS2": {
+      "png_path": "EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi/FigS2.png",
+      "pdf_path": "EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi/FigS2.pdf",
+      "png_sha256": "285421925ac2c8d7dce235c77858a3da20d201b054b4340cefe0c516f925e6d7",
+      "pdf_sha256": "4de22d963ded4b820803cbde305d241eb676cf305b9ee4f5116a3d6732e4c197",
+      "png_bytes": 7294085,
+      "pdf_bytes": 4438001,
+      "geometry_audit": {
+        "canvas_px": "4016x4062",
+        "text_count": 63,
+        "min_nominal_pt": 7.2,
+        "min_text_to_text_gap_px": 41.57,
+        "nearest_text_pair": "'Colorbar scale: Land-cover area fraction (0–1)' <-> 'Provincial boundary'",
+        "min_text_to_spine_gap_px": 19.14,
+        "nearest_text_spine": "'(a) Cropland' <-> ax_spine_top",
+        "min_canvas_edge_margin_px": 92.5
+      },
+      "pdf_font_audit": {
+        "pdf_tf_sizes_pt": [
+          7.2,
+          7.5,
+          8.0,
+          8.4,
+          8.5
+        ],
+        "min_pdf_pt_at_17cm": 7.2,
+        "pdffonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nFXGCJY+LiberationSerif-Bold          CID TrueType      Identity-H       yes yes yes     33  0\nFXGCJY+LiberationSerif               CID TrueType      Identity-H       yes yes yes     40  0"
+      },
+      "three_engine_render_audit": {
+        "png_600dpi": {
+          "size": "4016x4062",
+          "margins": {
+            "left_px": 121,
+            "right_px": 121,
+            "top_px": 108,
+            "bottom_px": 92
+          }
+        },
+        "poppler_pdf_600dpi": {
+          "size": "4016x4063",
+          "margins": {
+            "left_px": 120,
+            "right_px": 121,
+            "top_px": 107,
+            "bottom_px": 92
+          },
+          "mean_abs_diff_vs_png": 5.949
+        },
+        "mupdf_pdf_600dpi": {
+          "size": "4016x4063",
+          "margins": {
+            "left_px": 120,
+            "right_px": 120,
+            "top_px": 107,
+            "bottom_px": 92
+          },
+          "mean_abs_diff_vs_png": 5.918
+        }
+      }
+    },
+    "FigS3": {
+      "png_path": "EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi/FigS3.png",
+      "pdf_path": "EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi/FigS3.pdf",
+      "png_sha256": "f91516330838544f1ac8624021e6fdea8cedbc691cacd5e76e92509cf094dec6",
+      "pdf_sha256": "23c48308da42d42ff6934d46b269c02daf2d2e20b7fadaca006d02393dad95b1",
+      "png_bytes": 391151,
+      "pdf_bytes": 635791,
+      "geometry_audit": {
+        "canvas_px": "4016x1866",
+        "text_count": 33,
+        "min_nominal_pt": 7.8,
+        "min_text_to_text_gap_px": 25.83,
+        "nearest_text_pair": "'0' <-> '0'",
+        "min_text_to_spine_gap_px": 37.83,
+        "nearest_text_spine": "'$10^0$' <-> ax_spine_right",
+        "min_canvas_edge_margin_px": 61.08
+      },
+      "pdf_font_audit": {
+        "pdf_tf_sizes_pt": [
+          6.4,
+          6.56,
+          6.8,
+          7.8,
+          8.0,
+          8.2,
+          8.4,
+          8.5,
+          9.5
+        ],
+        "min_pdf_pt_at_17cm": 6.4,
+        "pdffonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nCZRBLR+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     16  0\nFWBXUE+STIXGeneral-Bold              CID TrueType      Identity-H       yes yes yes     23  0\nFTXWZA+STIXGeneral-Italic            CID TrueType      Identity-H       yes yes yes     30  0\nFXGCJY+LiberationSerif-Bold          CID TrueType      Identity-H       yes yes yes     37  0\nFXGCJY+LiberationSerif               CID TrueType      Identity-H       yes yes yes     44  0"
+      },
+      "three_engine_render_audit": {
+        "png_600dpi": {
+          "size": "4016x1866",
+          "margins": {
+            "left_px": 150,
+            "right_px": 109,
+            "top_px": 64,
+            "bottom_px": 100
+          }
+        },
+        "poppler_pdf_600dpi": {
+          "size": "4016x1867",
+          "margins": {
+            "left_px": 145,
+            "right_px": 99,
+            "top_px": 63,
+            "bottom_px": 102
+          },
+          "mean_abs_diff_vs_png": 4.503
+        },
+        "mupdf_pdf_600dpi": {
+          "size": "4016x1867",
+          "margins": {
+            "left_px": 146,
+            "right_px": 99,
+            "top_px": 63,
+            "bottom_px": 101
+          },
+          "mean_abs_diff_vs_png": 4.636
+        }
+      }
+    },
+    "FigS4": {
+      "png_path": "EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi/FigS4.png",
+      "pdf_path": "EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi/FigS4.pdf",
+      "png_sha256": "4e70484bb9fbfade8bffca67ef8c5abf07bed5f711aca880a4d56a1e4a16597f",
+      "pdf_sha256": "7d6d569d04e9f28ec3629d305dc2b895489fc38571d48a3ccf8ea90e874f0659",
+      "png_bytes": 13402549,
+      "pdf_bytes": 14697114,
+      "geometry_audit": {
+        "canvas_px": "4016x5291",
+        "text_count": 55,
+        "min_nominal_pt": 7.5,
+        "min_text_to_text_gap_px": 23.33,
+        "nearest_text_pair": "'Monthly-mean $\\\\mathrm{PM_{2.5}}$ concentration (μg/m³)' <-> '40'",
+        "min_text_to_spine_gap_px": 17.17,
+        "nearest_text_spine": "'$\\\\mathbf{(d)\\\\ Apr}$ ($n$ = 1,219) / $R^2$=0.74, RMSE=6.69, NMB=+5.3%' <-> ax_spine_top",
+        "min_canvas_edge_margin_px": 82.71
+      },
+      "pdf_font_audit": {
+        "pdf_tf_sizes_pt": [
+          6.4,
+          6.72,
+          7.5,
+          7.6,
+          8.0,
+          8.4
+        ],
+        "min_pdf_pt_at_17cm": 6.4,
+        "pdffonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nCZRBLR+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     51  0\nFWBXUE+STIXGeneral-Bold              CID TrueType      Identity-H       yes yes yes     58  0\nFTXWZA+STIXGeneral-Italic            CID TrueType      Identity-H       yes yes yes     65  0\nFXGCJY+LiberationSerif               CID TrueType      Identity-H       yes yes yes     72  0"
+      },
+      "three_engine_render_audit": {
+        "png_600dpi": {
+          "size": "4016x5291",
+          "margins": {
+            "left_px": 236,
+            "right_px": 151,
+            "top_px": 106,
+            "bottom_px": 82
+          }
+        },
+        "poppler_pdf_600dpi": {
+          "size": "4016x5292",
+          "margins": {
+            "left_px": 235,
+            "right_px": 156,
+            "top_px": 94,
+            "bottom_px": 84
+          },
+          "mean_abs_diff_vs_png": 5.795
+        },
+        "mupdf_pdf_600dpi": {
+          "size": "4016x5292",
+          "margins": {
+            "left_px": 235,
+            "right_px": 156,
+            "top_px": 95,
+            "bottom_px": 84
+          },
+          "mean_abs_diff_vs_png": 5.652
+        }
+      }
+    },
+    "FigS5": {
+      "png_path": "EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi/FigS5.png",
+      "pdf_path": "EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi/FigS5.pdf",
+      "png_sha256": "76ca506e77ace3a322c586f4f14bba30c619904bd68e98906c3c2dc8fa2ec632",
+      "pdf_sha256": "ce5f47354d6e4642926cc954219bf0f0ea50bc670cde7b8f7ba9b2c2d832292f",
+      "png_bytes": 2950177,
+      "pdf_bytes": 1999378,
+      "geometry_audit": {
+        "canvas_px": "4016x2433",
+        "text_count": 29,
+        "min_nominal_pt": 7.8,
+        "min_text_to_text_gap_px": 25.0,
+        "nearest_text_pair": "'Population density (persons/km²)' <-> '$10^2$'",
+        "min_text_to_spine_gap_px": 37.0,
+        "nearest_text_spine": "'≤1' <-> ax_spine_bottom",
+        "min_canvas_edge_margin_px": 79.46
+      },
+      "pdf_font_audit": {
+        "pdf_tf_sizes_pt": [
+          6.56,
+          7.8,
+          8.0,
+          8.2,
+          8.4,
+          9.5
+        ],
+        "min_pdf_pt_at_17cm": 6.56,
+        "pdffonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nCZRBLR+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     18  0\nFXGCJY+LiberationSerif-Bold          CID TrueType      Identity-H       yes yes yes     25  0\nFXGCJY+LiberationSerif               CID TrueType      Identity-H       yes yes yes     32  0"
+      },
+      "three_engine_render_audit": {
+        "png_600dpi": {
+          "size": "4016x2433",
+          "margins": {
+            "left_px": 220,
+            "right_px": 190,
+            "top_px": 89,
+            "bottom_px": 78
+          }
+        },
+        "poppler_pdf_600dpi": {
+          "size": "4016x2434",
+          "margins": {
+            "left_px": 220,
+            "right_px": 190,
+            "top_px": 90,
+            "bottom_px": 80
+          },
+          "mean_abs_diff_vs_png": 2.779
+        },
+        "mupdf_pdf_600dpi": {
+          "size": "4016x2434",
+          "margins": {
+            "left_px": 220,
+            "right_px": 190,
+            "top_px": 89,
+            "bottom_px": 80
+          },
+          "mean_abs_diff_vs_png": 2.863
+        }
+      }
+    },
+    "FigS6": {
+      "png_path": "EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi/FigS6.png",
+      "pdf_path": "EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi/FigS6.pdf",
+      "png_sha256": "bf5ee864afd4fed8c4db438c21b9d47a1d6e4147dc9ad1683342a6d309c8a342",
+      "pdf_sha256": "6abcc246bc229de19c6033956e098fcbf7c606285f9b2ea0535ae1fc0b251556",
+      "png_bytes": 4345768,
+      "pdf_bytes": 2059141,
+      "geometry_audit": {
+        "canvas_px": "4016x4559",
+        "text_count": 55,
+        "min_nominal_pt": 7.7,
+        "min_text_to_text_gap_px": 23.33,
+        "nearest_text_pair": "'Short-term mortality rate under H (deaths/100,000)' <-> '4'",
+        "min_text_to_spine_gap_px": 34.5,
+        "nearest_text_spine": "'100' <-> ax_spine_bottom",
+        "min_canvas_edge_margin_px": 87.35
+      },
+      "pdf_font_audit": {
+        "pdf_tf_sizes_pt": [
+          7.7,
+          7.8,
+          8.0,
+          8.2,
+          9.5
+        ],
+        "min_pdf_pt_at_17cm": 7.7,
+        "pdffonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nFXGCJY+LiberationSerif-Bold          CID TrueType      Identity-H       yes yes yes     19  0\nFXGCJY+LiberationSerif               CID TrueType      Identity-H       yes yes yes     26  0"
+      },
+      "three_engine_render_audit": {
+        "png_600dpi": {
+          "size": "4016x4559",
+          "margins": {
+            "left_px": 210,
+            "right_px": 180,
+            "top_px": 97,
+            "bottom_px": 86
+          }
+        },
+        "poppler_pdf_600dpi": {
+          "size": "4016x4560",
+          "margins": {
+            "left_px": 210,
+            "right_px": 180,
+            "top_px": 97,
+            "bottom_px": 88
+          },
+          "mean_abs_diff_vs_png": 2.142
+        },
+        "mupdf_pdf_600dpi": {
+          "size": "4016x4560",
+          "margins": {
+            "left_px": 211,
+            "right_px": 180,
+            "top_px": 97,
+            "bottom_px": 88
+          },
+          "mean_abs_diff_vs_png": 2.164
+        }
+      }
+    }
+  },
+  "scientific_statistics_audit": {
+    "FigS1": {
+      "scenario_timestamp_utc": "2025-01-15 02:00 UTC",
+      "netcdf_hour_index": 338,
+      "valid_cells": 518600,
+      "t_3step_min_max_degC": [
+        -3.8795,
+        11.8563
+      ],
+      "t_rk_min_max_degC": [
+        -3.2034,
+        12.0442
+      ],
+      "diff_3step_minus_rk_min_max_degC": [
+        -8.4363,
+        4.7607
+      ]
+    },
+    "FigS2": {
+      "valid_land_cells": 564009,
+      "nan_ocean_outside_cells": 160192,
+      "exact_match_with_47_is_land_9prov": true,
+      "fraction_sum_min_max": [
+        1.0,
+        1.0
+      ],
+      "max_abs_deviation_from_unity": 2.6e-07,
+      "domain_mean_fraction_by_class": {
+        "cropland_frac": 0.463068,
+        "forest_frac": 0.34488,
+        "building_frac": 0.092998,
+        "water_frac": 0.062722,
+        "traffic_frac": 0.013532,
+        "barren_frac": 0.019819,
+        "grassland_frac": 0.002402,
+        "shrubland_frac": 0.0,
+        "wetland_frac": 0.000579
+      }
+    },
+    "FigS3": {
+      "n_hourly_samples": 338132,
+      "RF": {
+        "R2": 0.7746,
+        "RMSE": 12.9086,
+        "MAE": 8.5655,
+        "slope": 0.7056,
+        "intercept": 10.1734
+      },
+      "CatBoost": {
+        "R2": 0.6861,
+        "RMSE": 15.2312,
+        "MAE": 10.3255,
+        "slope": 0.6445,
+        "intercept": 11.7395
+      }
+    },
+    "FigS4": {
+      "source": "live_locked47_cube",
+      "total_station_days": 14808,
+      "annual_raw_h_grid_RMSE": 9.2231,
+      "annual_rfidw_grid_RMSE": 7.362,
+      "annual_rfidw_grid_R2": 0.9035,
+      "same_grid_RMSE_reduction_pct": 20.18,
+      "monthly_pooled_metrics": [
+        {
+          "month": 1,
+          "n_station_days": 1321,
+          "n_active_sites": 44,
+          "R2": 0.8688,
+          "RMSE": 11.4546,
+          "NMB_pct": 1.5182
+        },
+        {
+          "month": 2,
+          "n_station_days": 1175,
+          "n_active_sites": 42,
+          "R2": 0.8472,
+          "RMSE": 9.1562,
+          "NMB_pct": 2.6591
+        },
+        {
+          "month": 3,
+          "n_station_days": 1297,
+          "n_active_sites": 42,
+          "R2": 0.8498,
+          "RMSE": 7.2984,
+          "NMB_pct": 1.5499
+        },
+        {
+          "month": 4,
+          "n_station_days": 1219,
+          "n_active_sites": 41,
+          "R2": 0.7373,
+          "RMSE": 6.6921,
+          "NMB_pct": 5.2549
+        },
+        {
+          "month": 5,
+          "n_station_days": 1240,
+          "n_active_sites": 40,
+          "R2": 0.7963,
+          "RMSE": 5.7945,
+          "NMB_pct": 4.0881
+        },
+        {
+          "month": 6,
+          "n_station_days": 1200,
+          "n_active_sites": 40,
+          "R2": 0.7603,
+          "RMSE": 4.4814,
+          "NMB_pct": 3.0283
+        },
+        {
+          "month": 7,
+          "n_station_days": 1239,
+          "n_active_sites": 40,
+          "R2": 0.783,
+          "RMSE": 3.3415,
+          "NMB_pct": 5.5305
+        },
+        {
+          "month": 8,
+          "n_station_days": 1240,
+          "n_active_sites": 40,
+          "R2": 0.6789,
+          "RMSE": 3.5887,
+          "NMB_pct": 6.9507
+        },
+        {
+          "month": 9,
+          "n_station_days": 1199,
+          "n_active_sites": 40,
+          "R2": 0.7253,
+          "RMSE": 4.0391,
+          "NMB_pct": 3.9873
+        },
+        {
+          "month": 10,
+          "n_station_days": 1240,
+          "n_active_sites": 40,
+          "R2": 0.8464,
+          "RMSE": 6.3189,
+          "NMB_pct": 0.5657
+        },
+        {
+          "month": 11,
+          "n_station_days": 1198,
+          "n_active_sites": 40,
+          "R2": 0.8586,
+          "RMSE": 10.052,
+          "NMB_pct": 1.4332
+        },
+        {
+          "month": 12,
+          "n_station_days": 1240,
+          "n_active_sites": 40,
+          "R2": 0.8816,
+          "RMSE": 9.8953,
+          "NMB_pct": -1.3558
+        }
+      ]
+    },
+    "FigS5": {
+      "conserved_population_total": 333451222.67,
+      "positive_population_pixels": 504169,
+      "valid_counties": 501,
+      "nodata_polygons": 7,
+      "baseline_ne_all_age_sum": 2426216.12,
+      "baseline_ne_25plus_sum": 2404569.2,
+      "county_ne_all_min_max": [
+        0.875,
+        35869.191
+      ]
+    },
+    "FigS6": {
+      "valid_counties": 501,
+      "nodata_polygons": 7,
+      "manual_overrides": 0,
+      "LT_Suite1_rate_H_100k_min_max": [
+        119.176,
+        252.003
+      ],
+      "LT_Suite1_rate_diff_H_minus_D_100k_min_max": [
+        -5.083,
+        22.576
+      ],
+      "ST_Suite3_rate_H_100k_min_max": [
+        2.944,
+        8.567
+      ],
+      "ST_Suite3_rate_diff_H_minus_D_100k_min_max": [
+        -0.268,
+        1.178
+      ]
+    }
+  }
+}

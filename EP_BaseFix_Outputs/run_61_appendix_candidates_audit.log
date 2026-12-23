@@ -1,0 +1,38 @@
+[1/6] Building & 3-engine auditing FigS1...
+[2/6] Building & 3-engine auditing FigS2...
+[3/6] Building & 3-engine auditing FigS3...
+[4/6] Building & 3-engine auditing FigS4...
+    -> [FigS4 IDW] Day 60/365 (2025-03-01) done
+    -> [FigS4 IDW] Day 120/365 (2025-04-30) done
+    -> [FigS4 IDW] Day 180/365 (2025-06-29) done
+    -> [FigS4 IDW] Day 240/365 (2025-08-28) done
+    -> [FigS4 IDW] Day 300/365 (2025-10-27) done
+    -> [FigS4 IDW] Day 360/365 (2025-12-26) done
+    -> [FigS4 IDW] Day 365/365 (2025-12-31) done
+[5/6] Building & 3-engine auditing FigS5...
+[6/6] Building & 3-engine auditing FigS6...
+==============================================================================================
+Environmental Pollution 附录附图 Fig. S1–Fig. S6 (600 DPI 候选版) 绘制与三级碰撞质检报告
+==============================================================================================
+耗时: 347.19 s | Python: /home/wangzonghan/anaconda3/bin/python | Matplotlib: 3.10.8 (SHRINK=0.8)
+主图 15 项正式封板 SHA256SUMS 前后校验: 15/15 OK ✅ | 9 项锁库输入 SHA-256 前后恒等: True ✅
+  [FigS1] PNG=4016x2090 @ 600DPI | PDF最小字号=7.6 pt (>=6.0✅) | 文字最小净距=25.0 px | 脊线最小净距=26.17 px | 页边最小留白=85.09 px | 三引擎(png_600dpi/poppler_pdf_600dpi/mupdf_pdf_600dpi)核验通过 ✅
+         PNG SHA-256: bfafaf55e2186077bbcbc7422e961f710830aac870d3246984ac6503dda7a870
+         PDF SHA-256: ef537af33af5a2b5d200b00724e3d1791c7a882add369c20082b16699397503d
+  [FigS2] PNG=4016x4062 @ 600DPI | PDF最小字号=7.2 pt (>=6.0✅) | 文字最小净距=41.57 px | 脊线最小净距=19.14 px | 页边最小留白=92.5 px | 三引擎(png_600dpi/poppler_pdf_600dpi/mupdf_pdf_600dpi)核验通过 ✅
+         PNG SHA-256: 285421925ac2c8d7dce235c77858a3da20d201b054b4340cefe0c516f925e6d7
+         PDF SHA-256: 4de22d963ded4b820803cbde305d241eb676cf305b9ee4f5116a3d6732e4c197
+  [FigS3] PNG=4016x1866 @ 600DPI | PDF最小字号=6.4 pt (>=6.0✅) | 文字最小净距=25.83 px | 脊线最小净距=37.83 px | 页边最小留白=61.08 px | 三引擎(png_600dpi/poppler_pdf_600dpi/mupdf_pdf_600dpi)核验通过 ✅
+         PNG SHA-256: f91516330838544f1ac8624021e6fdea8cedbc691cacd5e76e92509cf094dec6
+         PDF SHA-256: 23c48308da42d42ff6934d46b269c02daf2d2e20b7fadaca006d02393dad95b1
+  [FigS4] PNG=4016x5291 @ 600DPI | PDF最小字号=6.4 pt (>=6.0✅) | 文字最小净距=23.33 px | 脊线最小净距=17.17 px | 页边最小留白=82.71 px | 三引擎(png_600dpi/poppler_pdf_600dpi/mupdf_pdf_600dpi)核验通过 ✅
+         PNG SHA-256: 4e70484bb9fbfade8bffca67ef8c5abf07bed5f711aca880a4d56a1e4a16597f
+         PDF SHA-256: 7d6d569d04e9f28ec3629d305dc2b895489fc38571d48a3ccf8ea90e874f0659
+  [FigS5] PNG=4016x2433 @ 600DPI | PDF最小字号=6.56 pt (>=6.0✅) | 文字最小净距=25.0 px | 脊线最小净距=37.0 px | 页边最小留白=79.46 px | 三引擎(png_600dpi/poppler_pdf_600dpi/mupdf_pdf_600dpi)核验通过 ✅
+         PNG SHA-256: 76ca506e77ace3a322c586f4f14bba30c619904bd68e98906c3c2dc8fa2ec632
+         PDF SHA-256: ce5f47354d6e4642926cc954219bf0f0ea50bc670cde7b8f7ba9b2c2d832292f
+  [FigS6] PNG=4016x4559 @ 600DPI | PDF最小字号=7.7 pt (>=6.0✅) | 文字最小净距=23.33 px | 脊线最小净距=34.5 px | 页边最小留白=87.35 px | 三引擎(png_600dpi/poppler_pdf_600dpi/mupdf_pdf_600dpi)核验通过 ✅
+         PNG SHA-256: bf5ee864afd4fed8c4db438c21b9d47a1d6e4147dc9ad1683342a6d309c8a342
+         PDF SHA-256: 6abcc246bc229de19c6033956e098fcbf7c606285f9b2ea0535ae1fc0b251556
+审计 JSON 已写入: /home/wangzonghan/1/EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi/EP_Appendix_S1_to_S6_Candidate_Audit_Report.json
+==============================================================================================
