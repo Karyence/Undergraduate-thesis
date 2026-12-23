@@ -1,0 +1,791 @@
+{
+  "elapsed_seconds": 11.24,
+  "sealed_directory": "EP_BaseFix_Outputs/EP_Sealed_Final_Figures_600dpi/",
+  "sealed_files_list": [
+    "Fig1.png",
+    "Fig2.pdf",
+    "Fig2.png",
+    "Fig3.png",
+    "Fig4.png",
+    "Fig5.pdf",
+    "Fig5.png",
+    "Fig6.pdf",
+    "Fig6.png",
+    "Fig7.pdf",
+    "Fig7.png",
+    "Fig8.pdf",
+    "Fig8.png",
+    "Graphical_Abstract.pdf",
+    "Graphical_Abstract.tif",
+    "SHA256SUMS"
+  ],
+  "sha256sums_verify_stdout": [
+    "Fig1.png: OK",
+    "Fig2.png: OK",
+    "Fig2.pdf: OK",
+    "Fig3.png: OK",
+    "Fig4.png: OK",
+    "Fig5.png: OK",
+    "Fig5.pdf: OK",
+    "Fig6.png: OK",
+    "Fig6.pdf: OK",
+    "Fig7.png: OK",
+    "Fig7.pdf: OK",
+    "Fig8.png: OK",
+    "Fig8.pdf: OK",
+    "Graphical_Abstract.tif: OK",
+    "Graphical_Abstract.pdf: OK"
+  ],
+  "fig8_v4_historical_archive": {
+    "archive_dir": "EP_BaseFix_Outputs/EP_Historical_Versions_Archive/Fig8_v4_from_Sealed/",
+    "Fig8_v4.png_sha256": "f91aa3ffb511292d792ae24a998be767e891440b716a84df17a2f796d2925bf5",
+    "Fig8_v4.pdf_sha256": "7b5e6d14573878ab0ae90f49f5919085610174fa2b675bea231d2acb46f63d63",
+    "repro_entrypoint": "❀58_重绘Fig8_v7_repro.py",
+    "isolated_repro_verified": true,
+    "isolated_repro_png_sha256": "811db36ac367dcd7ebb8be30d235ff0b9e8575621eaad659bb222f39cf0d3da5",
+    "isolated_repro_byte_identical_to_sealed": true,
+    "isolated_repro_rgba_pixel_identical": true,
+    "orig_v7_script_sha256_preserved": "4bc1ffecf98c311f3af56f5c4dd1208becddd9524422c0c12eb09ac27f4001fb"
+  },
+  "main_figures_and_ga_manifest": [
+    {
+      "formal_filename": "Fig1.png",
+      "source_version": "Round-4 600-DPI Approved (EP_Figures/Fig1.png; 无对应矢量 PDF)",
+      "relative_path": "EP_BaseFix_Outputs/EP_Sealed_Final_Figures_600dpi/Fig1.png",
+      "format": "PNG",
+      "pixel_size": "4307x4631",
+      "dpi": "600x600",
+      "bytes": 9202982,
+      "sha256": "2734744856bc83501c41368feb4e1d5612602734242c152271208400b58cd989",
+      "plotting_script": "❀43b_重绘Fig1_600dpi.py",
+      "source_git_commit": "3a1b4f88ce93"
+    },
+    {
+      "formal_filename": "Fig2.png",
+      "source_version": "Fig2_v2 (EP_Figures_600dpi/Fig2_v2.png)",
+      "relative_path": "EP_BaseFix_Outputs/EP_Sealed_Final_Figures_600dpi/Fig2.png",
+      "format": "PNG",
+      "pixel_size": "4710x3663",
+      "dpi": "600x600",
+      "bytes": 729884,
+      "sha256": "31a3f6b9a48f9754616b627af19b870ede2eb1ca1bcf2877eafc7631626633d1",
+      "plotting_script": "❀50_重绘Fig2_EP方法框架图_v2.py",
+      "source_git_commit": "1b75ba49a02f"
+    },
+    {
+      "formal_filename": "Fig2.pdf",
+      "source_version": "Fig2_v2 (EP_Figures_600dpi/Fig2_v2.pdf)",
+      "relative_path": "EP_BaseFix_Outputs/EP_Sealed_Final_Figures_600dpi/Fig2.pdf",
+      "format": "Vector PDF",
+      "pixel_size": "Vector",
+      "dpi": "Vector (600 DPI layout)",
+      "bytes": 41202,
+      "sha256": "1325ab9bfb1f4c0827fba2a8ddd764f7332582e9039a5125cf243ec42e6df838",
+      "plotting_script": "❀50_重绘Fig2_EP方法框架图_v2.py",
+      "source_git_commit": "1b75ba49a02f"
+    },
+    {
+      "formal_filename": "Fig3.png",
+      "source_version": "Round-4 600-DPI Approved (EP_Final_Figures/Fig3.png; 无对应矢量 PDF)",
+      "relative_path": "EP_BaseFix_Outputs/EP_Sealed_Final_Figures_600dpi/Fig3.png",
+      "format": "PNG",
+      "pixel_size": "5982x2691",
+      "dpi": "600x600",
+      "bytes": 522599,
+      "sha256": "6c9e92caa58f2dd016a862ce9ff47f94a98bfbdf002e61e88be283f8062a8eb8",
+      "plotting_script": "❀43g_重绘Fig3_600dpi.py",
+      "source_git_commit": "3a1b4f88ce93"
+    },
+    {
+      "formal_filename": "Fig4.png",
+      "source_version": "Round-4 600-DPI Approved (EP_Figures/Fig4.png; 无对应矢量 PDF)",
+      "relative_path": "EP_BaseFix_Outputs/EP_Sealed_Final_Figures_600dpi/Fig4.png",
+      "format": "PNG",
+      "pixel_size": "5150x3454",
+      "dpi": "600x600",
+      "bytes": 1148623,
+      "sha256": "1ada598ac9d25a2871ac7f1ad73bb939e939e7475465c8fd56ce4909031fde69",
+      "plotting_script": "❀43c_重绘Fig4_600dpi.py",
+      "source_git_commit": "3a1b4f88ce93"
+    },
+    {
+      "formal_filename": "Fig5.png",
+      "source_version": "Fig5_v2 (EP_Figures_600dpi/Fig5_v2.png)",
+      "relative_path": "EP_BaseFix_Outputs/EP_Sealed_Final_Figures_600dpi/Fig5.png",
+      "format": "PNG",
+      "pixel_size": "6603x4374",
+      "dpi": "600x600",
+      "bytes": 751464,
+      "sha256": "e09388a65325f86c2a4f985c4d2fd79211ed87e42e377f7dbd6c3d59f8f69cfe",
+      "plotting_script": "❀51b_重绘Fig5_统一原始精度求差_600dpi.py",
+      "source_git_commit": "826ac4689a1b"
+    },
+    {
+      "formal_filename": "Fig5.pdf",
+      "source_version": "Fig5_v2 (EP_Figures_600dpi/Fig5_v2.pdf)",
+      "relative_path": "EP_BaseFix_Outputs/EP_Sealed_Final_Figures_600dpi/Fig5.pdf",
+      "format": "Vector PDF",
+      "pixel_size": "Vector",
+      "dpi": "Vector (600 DPI layout)",
+      "bytes": 31852,
+      "sha256": "7f080f62ff012cde5bd1bea3a4a6c71e7b2b92f096f87458d38ae91b190a7363",
+      "plotting_script": "❀51b_重绘Fig5_统一原始精度求差_600dpi.py",
+      "source_git_commit": "826ac4689a1b"
+    },
+    {
+      "formal_filename": "Fig6.png",
+      "source_version": "Fig6_v3_legend324 (EP_Figures_600dpi/Fig6_v3_legend324.png)",
+      "relative_path": "EP_BaseFix_Outputs/EP_Sealed_Final_Figures_600dpi/Fig6.png",
+      "format": "PNG",
+      "pixel_size": "6579x3161",
+      "dpi": "600x600",
+      "bytes": 11366572,
+      "sha256": "30b9f60cd7debaa8ec493de97158caee0886d116f2983df49dbe11ee2cf6b4d2",
+      "plotting_script": "❀54b_生成Fig6新版图例并打包54核查结果.py",
+      "source_git_commit": "61f2deca8d8d"
+    },
+    {
+      "formal_filename": "Fig6.pdf",
+      "source_version": "Fig6_v3_legend324 (EP_Figures_600dpi/Fig6_v3_legend324.pdf)",
+      "relative_path": "EP_BaseFix_Outputs/EP_Sealed_Final_Figures_600dpi/Fig6.pdf",
+      "format": "Vector PDF",
+      "pixel_size": "Vector",
+      "dpi": "Vector (600 DPI layout)",
+      "bytes": 10923483,
+      "sha256": "01bd0d67f50c8bea7c4c4cba452ba02ee4334ebccf2feabec37cc9dc280636ba",
+      "plotting_script": "❀54b_生成Fig6新版图例并打包54核查结果.py",
+      "source_git_commit": "61f2deca8d8d"
+    },
+    {
+      "formal_filename": "Fig7.png",
+      "source_version": "Fig7_v3 (EP_Figures_600dpi/Fig7_v3.png)",
+      "relative_path": "EP_BaseFix_Outputs/EP_Sealed_Final_Figures_600dpi/Fig7.png",
+      "format": "PNG",
+      "pixel_size": "5473x6760",
+      "dpi": "600x600",
+      "bytes": 7084256,
+      "sha256": "ab490363281e886cf83fb0eec2e79a68f93e3271fdd781387d7185e1643be611",
+      "plotting_script": "❀56_重绘Fig7_v3_左列绝对负担右列相对路径差20pct_600dpi.py",
+      "source_git_commit": "cd32e26f2aee"
+    },
+    {
+      "formal_filename": "Fig7.pdf",
+      "source_version": "Fig7_v3 (EP_Figures_600dpi/Fig7_v3.pdf)",
+      "relative_path": "EP_BaseFix_Outputs/EP_Sealed_Final_Figures_600dpi/Fig7.pdf",
+      "format": "Vector PDF",
+      "pixel_size": "Vector",
+      "dpi": "Vector (600 DPI layout)",
+      "bytes": 2096882,
+      "sha256": "0e982ddb7e09b0e158b37e1ab8296f8814e35e43a4aea6ce43262e92b53eb341",
+      "plotting_script": "❀56_重绘Fig7_v3_左列绝对负担右列相对路径差20pct_600dpi.py",
+      "source_git_commit": "cd32e26f2aee"
+    },
+    {
+      "formal_filename": "Fig8.png",
+      "source_version": "Fig8_v7 (EP_Figures_600dpi/Fig8_v7.png)",
+      "relative_path": "EP_BaseFix_Outputs/EP_Sealed_Final_Figures_600dpi/Fig8.png",
+      "format": "PNG",
+      "pixel_size": "4016x3528",
+      "dpi": "600x600",
+      "bytes": 692755,
+      "sha256": "811db36ac367dcd7ebb8be30d235ff0b9e8575621eaad659bb222f39cf0d3da5",
+      "plotting_script": "❀58_重绘Fig8_v7.py (复现入口: ❀58_重绘Fig8_v7_repro.py)",
+      "source_git_commit": "76f11ef7e732"
+    },
+    {
+      "formal_filename": "Fig8.pdf",
+      "source_version": "Fig8_v7 (EP_Figures_600dpi/Fig8_v7.pdf)",
+      "relative_path": "EP_BaseFix_Outputs/EP_Sealed_Final_Figures_600dpi/Fig8.pdf",
+      "format": "Vector PDF",
+      "pixel_size": "Vector",
+      "dpi": "Vector (600 DPI layout)",
+      "bytes": 63700,
+      "sha256": "a5aa42d9f57f95e3bfef8577a0b3191858eeda8b5e3d901207f7ad224ae36a50",
+      "plotting_script": "❀58_重绘Fig8_v7.py (复现入口: ❀58_重绘Fig8_v7_repro.py)",
+      "source_git_commit": "76f11ef7e732"
+    },
+    {
+      "formal_filename": "Graphical_Abstract.tif",
+      "source_version": "Graphical_Abstract_v3 (EP_Figures_600dpi/Graphical_Abstract_v3.tif)",
+      "relative_path": "EP_BaseFix_Outputs/EP_Sealed_Final_Figures_600dpi/Graphical_Abstract.tif",
+      "format": "TIFF",
+      "pixel_size": "3075x1230",
+      "dpi": "600x600",
+      "bytes": 739622,
+      "sha256": "501c78ca2b5efb4d39980b9862aa1e745c9dee5e9d3fd3ddef889269affe4af1",
+      "plotting_script": "❀59_绘制Graphical_Abstract_v3_600dpi.py",
+      "source_git_commit": "76f11ef7e732"
+    },
+    {
+      "formal_filename": "Graphical_Abstract.pdf",
+      "source_version": "Graphical_Abstract_v3 (EP_Figures_600dpi/Graphical_Abstract_v3.pdf)",
+      "relative_path": "EP_BaseFix_Outputs/EP_Sealed_Final_Figures_600dpi/Graphical_Abstract.pdf",
+      "format": "Vector PDF",
+      "pixel_size": "Vector",
+      "dpi": "Vector (600 DPI layout)",
+      "bytes": 33297,
+      "sha256": "456e2285f561b434d9cf92603d84bc04dcb95090e5c605689e02287f3eda41a2",
+      "plotting_script": "❀59_绘制Graphical_Abstract_v3_600dpi.py",
+      "source_git_commit": "76f11ef7e732"
+    }
+  ],
+  "protected_files_all_unchanged": true,
+  "protected_files_sha256_verified": {
+    "EP_BaseFix_Verification_Report.json": "ac6468e0b3476ea2172adb311f21a36ff9a2591cf4df380e6193e14b01c583ef",
+    "EP_BaseFix_Pixel_Summary_UTC8_9Prov.npz": "a4e888e38de77b3d7c0c555ca7fbc97d27a99bcc9e6aac5dd2976a1b32603218",
+    "EP_LandCover_9Prov_851x851.npz": "b4d9ac51f37e4ec2caa32881ec4b22fb29499fff421e46ba2bd3aa8c524adb85",
+    "EP_GBD2023_4Suite_Final_Report.json": "2c486dbad12aa4459df1e75ed0676678cc09217b6f3253650156d86c40294ab1",
+    "EP_GBD2023_508Counties_4Suite_Summary.csv": "b796171b61bda4c37627b268da3e98983bbc080af5f80f0d83da6a063ca63f23",
+    "EP_GBD2023_Provincial_4Suite_Summary.csv": "b609cff23e3996e36c6e3ab118746b6e67e25733b18bd0c0997166ec49be89a3",
+    "EP_44Stations_Daily_Scatter_14808.csv": "dd53b45ef9507c8ee85fe02397d820240dcd870882d415989e2216eb1bb8a7d0",
+    "EP_44Stations_Daily_TimeSeries_2025.csv": "0afad76dbcb30b81154ae3c281b8460121decba0b3397ce72e0ef65b8cfd566a",
+    "❀58_重绘Fig8_v4.py": "9929ee2e98ef12afe5abe94e555171ef23c8fefe33041a3fd24c8fd1acfe4825",
+    "❀58_重绘Fig8_v5.py": "866ae7e6aabcceb139864cd4387d0bea95f44fea5712cdf76e5a4e4002648e9d",
+    "❀58_重绘Fig8_v6.py": "fa079275e2866ebbd07a249b4eaa70001ca417402348c8aea432873f61070321",
+    "❀58_重绘Fig8_v7.py": "4bc1ffecf98c311f3af56f5c4dd1208becddd9524422c0c12eb09ac27f4001fb",
+    "❀59_绘制Graphical_Abstract_600dpi.py": "e9c160785ede928fcb191193eb0da39fa10fff32a16a98a44253aed703032987",
+    "❀59_绘制Graphical_Abstract_v2_600dpi.py": "2e19b463d2754affa08ebe4a41321db68999889ee1216f49887a069cb6a2d0bb",
+    "❀59_绘制Graphical_Abstract_v3_600dpi.py": "d74915139788fbba2e8c94f7dbe2ccdbca7025a30b1f5b22db98a84810a2cfda",
+    "Cand/Fig8_v5.png": "ddc082bfe6345fce28309b2debb89e39e9c5eb5404d1afa0f375df82f05dfa2f",
+    "Cand/Fig8_v5.pdf": "e11cbac337f0469d9798422187774bde5f99b3013288fde9d11b1d32497252d2",
+    "Cand/Fig8_v6.png": "e220547a42a7afc6a9cba8fdea44098ac3727b4706e8bcbb191bb5281e421160",
+    "Cand/Fig8_v6.pdf": "92aab29a1655ac9b7911dd1ee853f8101c366d994da2280ac977b0889b272f41",
+    "Cand/Fig8_v7.png": "811db36ac367dcd7ebb8be30d235ff0b9e8575621eaad659bb222f39cf0d3da5",
+    "Cand/Fig8_v7.pdf": "a5aa42d9f57f95e3bfef8577a0b3191858eeda8b5e3d901207f7ad224ae36a50",
+    "Cand/Graphical_Abstract.tif": "f6cd9b2586d95d6df247ce85076338ae4f7513c51bdf9a53e0c2e89e836ec6cc",
+    "Cand/Graphical_Abstract.pdf": "5f5cb74a392ef5f2b73cc804a2e54c49b52c41f4a701ee27375ca6d5d0d44bce",
+    "Cand/Graphical_Abstract_v2.tif": "e39b89a5319a76c651f3732e33b8a5f43a4450457261f9d78f9dea8271e33ab8",
+    "Cand/Graphical_Abstract_v2.pdf": "75b2a491a975675f9d73b1ade1ef0362b85bfa5bac2e3bbe04447d7fe04e678e",
+    "Cand/Graphical_Abstract_v3.tif": "501c78ca2b5efb4d39980b9862aa1e745c9dee5e9d3fd3ddef889269affe4af1",
+    "Cand/Graphical_Abstract_v3.pdf": "456e2285f561b434d9cf92603d84bc04dcb95090e5c605689e02287f3eda41a2",
+    "Sealed/Fig2.png": "31a3f6b9a48f9754616b627af19b870ede2eb1ca1bcf2877eafc7631626633d1",
+    "Sealed/Fig2.pdf": "1325ab9bfb1f4c0827fba2a8ddd764f7332582e9039a5125cf243ec42e6df838",
+    "Sealed/Fig5.png": "e09388a65325f86c2a4f985c4d2fd79211ed87e42e377f7dbd6c3d59f8f69cfe",
+    "Sealed/Fig5.pdf": "7f080f62ff012cde5bd1bea3a4a6c71e7b2b92f096f87458d38ae91b190a7363",
+    "Sealed/Fig6.png": "30b9f60cd7debaa8ec493de97158caee0886d116f2983df49dbe11ee2cf6b4d2",
+    "Sealed/Fig6.pdf": "01bd0d67f50c8bea7c4c4cba452ba02ee4334ebccf2feabec37cc9dc280636ba",
+    "Sealed/Fig7.png": "ab490363281e886cf83fb0eec2e79a68f93e3271fdd781387d7185e1643be611",
+    "Sealed/Fig7.pdf": "0e982ddb7e09b0e158b37e1ab8296f8814e35e43a4aea6ce43262e92b53eb341",
+    "Orig/EP_Figures/Fig1.png": "2734744856bc83501c41368feb4e1d5612602734242c152271208400b58cd989",
+    "Orig/EP_Final_Figures/Fig3.png": "6c9e92caa58f2dd016a862ce9ff47f94a98bfbdf002e61e88be283f8062a8eb8",
+    "Orig/EP_Figures/Fig4.png": "1ada598ac9d25a2871ac7f1ad73bb939e939e7475465c8fd56ce4909031fde69"
+  },
+  "appendix_audit": {
+    "server_existing_inventory": {
+      "EP_Figures/FigS_SpatialDiff.png": {
+        "format": "PNG",
+        "pixel_size": "4209x1919",
+        "dpi": "300x300",
+        "bytes": 7238796,
+        "sha256": "e1dd64bb544634e4c24c3dbb4a55ff21b3a79bfd804f2cd7e22b3685d7b69c51"
+      },
+      "EP_Final_Figures/FigS5.png": {
+        "format": "PNG",
+        "pixel_size": "5729x7367",
+        "dpi": "300x300",
+        "bytes": 23412773,
+        "sha256": "b3e84b3adc151c61255634dca9c0d17c2df41e3d42fb3eeed4619f5ebafbef14"
+      },
+      "EP_Round4_Outputs/EP_Appendix_S1_S2_S3_Native.npz": {
+        "bytes": 15251179,
+        "sha256": "311e3b7f4796125e9da949d8f699403a3b42a8bbbae0db021d3df2c151a4ab0a"
+      },
+      "EP_BaseFix_Outputs/EP_LandCover_9Prov_851x851.npz": {
+        "bytes": 9876918,
+        "sha256": "b4d9ac51f37e4ec2caa32881ec4b22fb29499fff421e46ba2bd3aa8c524adb85"
+      },
+      "EP_BaseFix_Outputs/EP_FigS4_and_ExactCIs.npz": {
+        "bytes": 15645863,
+        "sha256": "90a10b221a8153772c9e87e469b436cf2969411928c615d67b507f6692f5b207"
+      },
+      "EP_BaseFix_Outputs/EP_V2_Canonical44_Jan1Fix/EP_FigS4_V2_Canonical44_Jan1Fix.npz": {
+        "bytes": 15622381,
+        "sha256": "b870571d4c26da84e44a14becf7621d64024b8897d1159085af313dbe19cb991"
+      },
+      "EP_BaseFix_Outputs/EP_GBD2023_508Counties_4Suite_Summary.csv": {
+        "bytes": 244736,
+        "sha256": "b796171b61bda4c37627b268da3e98983bbc080af5f80f0d83da6a063ca63f23"
+      }
+    },
+    "FigS2_SinoLC1_audit": {
+      "locked_47_valid_land_cells": 564009,
+      "locked_47_nan_ocean_out_cells": 160192,
+      "round4_old_valid_cells": 497158,
+      "max_abs_diff_cropland_on_overlap": 0.952381
+    },
+    "FigS4_Canonical44_Locked47_audit": {
+      "station_lag01_window_breakdown_for_Fig8_caption": {
+        "total_station_days": 14808,
+        "consecutive_2day_windows": 14759,
+        "station_series_start_days": 44,
+        "post_gap_single_days": 5
+      },
+      "figs4_live_cube_audit_available": true,
+      "annual_pooled_14808_raw_H_grid": {
+        "n": 14808,
+        "R2": 0.8485277691049192,
+        "r": 0.9251814549743063,
+        "RMSE": 9.223067649940832,
+        "MAE": 6.362914453918209,
+        "NMB_pct": 2.614264767400778,
+        "NME_pct": 19.97904898793086
+      },
+      "annual_pooled_14808_RFIDW_grid": {
+        "n": 14808,
+        "R2": 0.90348843700472,
+        "r": 0.9528326000398788,
+        "RMSE": 7.362046526510512,
+        "MAE": 4.885455230667146,
+        "NMB_pct": 2.2271748660366653,
+        "NME_pct": 15.339943682841263
+      },
+      "monthly_4definitions_locked47_canonical44": [
+        {
+          "month": 1,
+          "n_station_days": 1321,
+          "n_active_sites": 44,
+          "n_sites_ge15d": 42,
+          "n_sites_dropped_by_legacy_R2_ge_0": 0,
+          "Def1_Pooled_StationDays": {
+            "R2": 0.8688,
+            "r": 0.9352,
+            "RMSE": 11.4546,
+            "NMB_pct": 1.5182,
+            "NME_pct": 14.3738
+          },
+          "Def2_SiteMean_Uncensored_ge15d": {
+            "R2": 0.8271,
+            "r": 0.9449,
+            "RMSE": 10.6541,
+            "NMB_pct": 3.2094,
+            "NME_pct": 14.4253
+          },
+          "Def3_Legacy_SiteMean_Censored_R2ge0": {
+            "R2": 0.8271,
+            "r": 0.9449,
+            "RMSE": 10.6541,
+            "NMB_pct": 3.2094,
+            "NME_pct": 14.4253
+          },
+          "Def4_MonthlyMean_Spatial_AcrossActiveSites": {
+            "R2": 0.764,
+            "r": 0.8837,
+            "RMSE": 6.0138,
+            "NMB_pct": 0.9548,
+            "NME_pct": 7.9883
+          }
+        },
+        {
+          "month": 2,
+          "n_station_days": 1175,
+          "n_active_sites": 42,
+          "n_sites_ge15d": 42,
+          "n_sites_dropped_by_legacy_R2_ge_0": 3,
+          "Def1_Pooled_StationDays": {
+            "R2": 0.8472,
+            "r": 0.9274,
+            "RMSE": 9.1562,
+            "NMB_pct": 2.6591,
+            "NME_pct": 14.6077
+          },
+          "Def2_SiteMean_Uncensored_ge15d": {
+            "R2": 0.74,
+            "r": 0.9414,
+            "RMSE": 8.3824,
+            "NMB_pct": 5.2625,
+            "NME_pct": 16.094
+          },
+          "Def3_Legacy_SiteMean_Censored_R2ge0": {
+            "R2": 0.8345,
+            "r": 0.9548,
+            "RMSE": 7.8512,
+            "NMB_pct": 2.225,
+            "NME_pct": 13.8325
+          },
+          "Def4_MonthlyMean_Spatial_AcrossActiveSites": {
+            "R2": 0.6313,
+            "r": 0.8205,
+            "RMSE": 5.7141,
+            "NMB_pct": 2.678,
+            "NME_pct": 9.4898
+          }
+        },
+        {
+          "month": 3,
+          "n_station_days": 1297,
+          "n_active_sites": 42,
+          "n_sites_ge15d": 42,
+          "n_sites_dropped_by_legacy_R2_ge_0": 0,
+          "Def1_Pooled_StationDays": {
+            "R2": 0.8498,
+            "r": 0.9307,
+            "RMSE": 7.2984,
+            "NMB_pct": 1.5499,
+            "NME_pct": 14.4158
+          },
+          "Def2_SiteMean_Uncensored_ge15d": {
+            "R2": 0.7523,
+            "r": 0.9292,
+            "RMSE": 6.7858,
+            "NMB_pct": 3.8926,
+            "NME_pct": 15.0314
+          },
+          "Def3_Legacy_SiteMean_Censored_R2ge0": {
+            "R2": 0.7523,
+            "r": 0.9292,
+            "RMSE": 6.7858,
+            "NMB_pct": 3.8926,
+            "NME_pct": 15.0314
+          },
+          "Def4_MonthlyMean_Spatial_AcrossActiveSites": {
+            "R2": 0.7882,
+            "r": 0.9151,
+            "RMSE": 4.2802,
+            "NMB_pct": 1.5509,
+            "NME_pct": 9.3412
+          }
+        },
+        {
+          "month": 4,
+          "n_station_days": 1219,
+          "n_active_sites": 41,
+          "n_sites_ge15d": 41,
+          "n_sites_dropped_by_legacy_R2_ge_0": 1,
+          "Def1_Pooled_StationDays": {
+            "R2": 0.7373,
+            "r": 0.8761,
+            "RMSE": 6.6921,
+            "NMB_pct": 5.2549,
+            "NME_pct": 14.5955
+          },
+          "Def2_SiteMean_Uncensored_ge15d": {
+            "R2": 0.6721,
+            "r": 0.9138,
+            "RMSE": 6.0739,
+            "NMB_pct": 6.39,
+            "NME_pct": 14.9533
+          },
+          "Def3_Legacy_SiteMean_Censored_R2ge0": {
+            "R2": 0.7054,
+            "r": 0.9177,
+            "RMSE": 5.967,
+            "NMB_pct": 5.7361,
+            "NME_pct": 14.5057
+          },
+          "Def4_MonthlyMean_Spatial_AcrossActiveSites": {
+            "R2": 0.3048,
+            "r": 0.6568,
+            "RMSE": 4.0417,
+            "NMB_pct": 5.1443,
+            "NME_pct": 9.3869
+          }
+        },
+        {
+          "month": 5,
+          "n_station_days": 1240,
+          "n_active_sites": 40,
+          "n_sites_ge15d": 40,
+          "n_sites_dropped_by_legacy_R2_ge_0": 0,
+          "Def1_Pooled_StationDays": {
+            "R2": 0.7963,
+            "r": 0.9038,
+            "RMSE": 5.7945,
+            "NMB_pct": 4.0881,
+            "NME_pct": 14.4621
+          },
+          "Def2_SiteMean_Uncensored_ge15d": {
+            "R2": 0.7367,
+            "r": 0.9209,
+            "RMSE": 5.23,
+            "NMB_pct": 5.6371,
+            "NME_pct": 14.9644
+          },
+          "Def3_Legacy_SiteMean_Censored_R2ge0": {
+            "R2": 0.7367,
+            "r": 0.9209,
+            "RMSE": 5.23,
+            "NMB_pct": 5.6371,
+            "NME_pct": 14.9644
+          },
+          "Def4_MonthlyMean_Spatial_AcrossActiveSites": {
+            "R2": 0.6879,
+            "r": 0.8562,
+            "RMSE": 3.2905,
+            "NMB_pct": 4.0881,
+            "NME_pct": 8.9449
+          }
+        },
+        {
+          "month": 6,
+          "n_station_days": 1200,
+          "n_active_sites": 40,
+          "n_sites_ge15d": 40,
+          "n_sites_dropped_by_legacy_R2_ge_0": 3,
+          "Def1_Pooled_StationDays": {
+            "R2": 0.7603,
+            "r": 0.8792,
+            "RMSE": 4.4814,
+            "NMB_pct": 3.0283,
+            "NME_pct": 19.0455
+          },
+          "Def2_SiteMean_Uncensored_ge15d": {
+            "R2": 0.589,
+            "r": 0.8946,
+            "RMSE": 4.1028,
+            "NMB_pct": 6.9163,
+            "NME_pct": 20.6249
+          },
+          "Def3_Legacy_SiteMean_Censored_R2ge0": {
+            "R2": 0.7183,
+            "r": 0.9128,
+            "RMSE": 3.8284,
+            "NMB_pct": 4.2812,
+            "NME_pct": 17.6925
+          },
+          "Def4_MonthlyMean_Spatial_AcrossActiveSites": {
+            "R2": 0.6583,
+            "r": 0.8292,
+            "RMSE": 2.764,
+            "NMB_pct": 3.0283,
+            "NME_pct": 12.7084
+          }
+        },
+        {
+          "month": 7,
+          "n_station_days": 1239,
+          "n_active_sites": 40,
+          "n_sites_ge15d": 40,
+          "n_sites_dropped_by_legacy_R2_ge_0": 3,
+          "Def1_Pooled_StationDays": {
+            "R2": 0.783,
+            "r": 0.8946,
+            "RMSE": 3.3415,
+            "NMB_pct": 5.5305,
+            "NME_pct": 18.3792
+          },
+          "Def2_SiteMean_Uncensored_ge15d": {
+            "R2": 0.6883,
+            "r": 0.9354,
+            "RMSE": 3.111,
+            "NMB_pct": 8.238,
+            "NME_pct": 19.6487
+          },
+          "Def3_Legacy_SiteMean_Censored_R2ge0": {
+            "R2": 0.7774,
+            "r": 0.9411,
+            "RMSE": 2.8909,
+            "NMB_pct": 4.6391,
+            "NME_pct": 16.9068
+          },
+          "Def4_MonthlyMean_Spatial_AcrossActiveSites": {
+            "R2": 0.4656,
+            "r": 0.7237,
+            "RMSE": 2.3196,
+            "NMB_pct": 5.4995,
+            "NME_pct": 13.0045
+          }
+        },
+        {
+          "month": 8,
+          "n_station_days": 1240,
+          "n_active_sites": 40,
+          "n_sites_ge15d": 40,
+          "n_sites_dropped_by_legacy_R2_ge_0": 3,
+          "Def1_Pooled_StationDays": {
+            "R2": 0.6789,
+            "r": 0.8406,
+            "RMSE": 3.5887,
+            "NMB_pct": 6.9507,
+            "NME_pct": 18.992
+          },
+          "Def2_SiteMean_Uncensored_ge15d": {
+            "R2": 0.5311,
+            "r": 0.895,
+            "RMSE": 3.2584,
+            "NMB_pct": 9.5807,
+            "NME_pct": 20.1027
+          },
+          "Def3_Legacy_SiteMean_Censored_R2ge0": {
+            "R2": 0.6465,
+            "r": 0.9143,
+            "RMSE": 3.0313,
+            "NMB_pct": 6.9922,
+            "NME_pct": 17.781
+          },
+          "Def4_MonthlyMean_Spatial_AcrossActiveSites": {
+            "R2": 0.3369,
+            "r": 0.6692,
+            "RMSE": 2.4435,
+            "NMB_pct": 6.9507,
+            "NME_pct": 13.9531
+          }
+        },
+        {
+          "month": 9,
+          "n_station_days": 1199,
+          "n_active_sites": 40,
+          "n_sites_ge15d": 40,
+          "n_sites_dropped_by_legacy_R2_ge_0": 3,
+          "Def1_Pooled_StationDays": {
+            "R2": 0.7253,
+            "r": 0.8673,
+            "RMSE": 4.0391,
+            "NMB_pct": 3.9873,
+            "NME_pct": 18.2894
+          },
+          "Def2_SiteMean_Uncensored_ge15d": {
+            "R2": 0.5623,
+            "r": 0.8946,
+            "RMSE": 3.804,
+            "NMB_pct": 6.9568,
+            "NME_pct": 19.6632
+          },
+          "Def3_Legacy_SiteMean_Censored_R2ge0": {
+            "R2": 0.6652,
+            "r": 0.9084,
+            "RMSE": 3.6959,
+            "NMB_pct": 4.0416,
+            "NME_pct": 17.5503
+          },
+          "Def4_MonthlyMean_Spatial_AcrossActiveSites": {
+            "R2": 0.4905,
+            "r": 0.7396,
+            "RMSE": 2.6313,
+            "NMB_pct": 3.9781,
+            "NME_pct": 12.2654
+          }
+        },
+        {
+          "month": 10,
+          "n_station_days": 1240,
+          "n_active_sites": 40,
+          "n_sites_ge15d": 40,
+          "n_sites_dropped_by_legacy_R2_ge_0": 2,
+          "Def1_Pooled_StationDays": {
+            "R2": 0.8464,
+            "r": 0.9314,
+            "RMSE": 6.3189,
+            "NMB_pct": 0.5657,
+            "NME_pct": 16.5796
+          },
+          "Def2_SiteMean_Uncensored_ge15d": {
+            "R2": 0.7325,
+            "r": 0.9159,
+            "RMSE": 5.6789,
+            "NMB_pct": 3.1024,
+            "NME_pct": 17.5032
+          },
+          "Def3_Legacy_SiteMean_Censored_R2ge0": {
+            "R2": 0.7892,
+            "r": 0.9263,
+            "RMSE": 5.6357,
+            "NMB_pct": 1.3776,
+            "NME_pct": 16.4204
+          },
+          "Def4_MonthlyMean_Spatial_AcrossActiveSites": {
+            "R2": 0.8134,
+            "r": 0.9166,
+            "RMSE": 2.9782,
+            "NMB_pct": 0.5657,
+            "NME_pct": 9.1085
+          }
+        },
+        {
+          "month": 11,
+          "n_station_days": 1198,
+          "n_active_sites": 40,
+          "n_sites_ge15d": 40,
+          "n_sites_dropped_by_legacy_R2_ge_0": 2,
+          "Def1_Pooled_StationDays": {
+            "R2": 0.8586,
+            "r": 0.9296,
+            "RMSE": 10.052,
+            "NMB_pct": 1.4332,
+            "NME_pct": 15.921
+          },
+          "Def2_SiteMean_Uncensored_ge15d": {
+            "R2": 0.6966,
+            "r": 0.9205,
+            "RMSE": 9.2419,
+            "NMB_pct": 4.2963,
+            "NME_pct": 16.7391
+          },
+          "Def3_Legacy_SiteMean_Censored_R2ge0": {
+            "R2": 0.7695,
+            "r": 0.9335,
+            "RMSE": 9.0129,
+            "NMB_pct": 3.0617,
+            "NME_pct": 15.8723
+          },
+          "Def4_MonthlyMean_Spatial_AcrossActiveSites": {
+            "R2": 0.8503,
+            "r": 0.9409,
+            "RMSE": 4.9913,
+            "NMB_pct": 1.3898,
+            "NME_pct": 9.642
+          }
+        },
+        {
+          "month": 12,
+          "n_station_days": 1240,
+          "n_active_sites": 40,
+          "n_sites_ge15d": 40,
+          "n_sites_dropped_by_legacy_R2_ge_0": 1,
+          "Def1_Pooled_StationDays": {
+            "R2": 0.8816,
+            "r": 0.946,
+            "RMSE": 9.8953,
+            "NMB_pct": -1.3558,
+            "NME_pct": 13.6594
+          },
+          "Def2_SiteMean_Uncensored_ge15d": {
+            "R2": 0.8033,
+            "r": 0.9498,
+            "RMSE": 9.1621,
+            "NMB_pct": 0.551,
+            "NME_pct": 13.9374
+          },
+          "Def3_Legacy_SiteMean_Censored_R2ge0": {
+            "R2": 0.8412,
+            "r": 0.9504,
+            "RMSE": 9.0606,
+            "NMB_pct": -0.4082,
+            "NME_pct": 13.3215
+          },
+          "Def4_MonthlyMean_Spatial_AcrossActiveSites": {
+            "R2": 0.7827,
+            "r": 0.9002,
+            "RMSE": 5.6704,
+            "NMB_pct": -1.3558,
+            "NME_pct": 8.6554
+          }
+        }
+      ]
+    },
+    "FigS5_FigS6_County_GBD2023_audit": {
+      "total_polygons": 508,
+      "valid_populated_counties": 501,
+      "nodata_zero_pop_polygons": 7,
+      "domain_pop_millions": 333.451223,
+      "allcause_base_deaths_sum": 2569161.63,
+      "ne_25plus_base_deaths_sum": 2404569.2,
+      "ne_all_base_deaths_sum": 2426216.12,
+      "lt_s1_rate_h_100k_min_max": [
+        119.176,
+        252.003
+      ],
+      "lt_s1_rate_diff_100k_min_max": [
+        -5.083,
+        22.576
+      ],
+      "st_s3_rate_h_100k_min_max": [
+        2.944,
+        8.567
+      ],
+      "st_s3_rate_diff_100k_min_max": [
+        -0.268,
+        1.178
+      ]
+    }
+  }
+}
