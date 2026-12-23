@@ -1,0 +1,203 @@
+=== [1] Base Commit & Sealed Appendix Directory Check ===
+Parent HEAD: 92b665d2a9ed0a6aeffa2da374e8c7e71afd1dfc
+EP_BaseFix_Outputs/EP_Sealed_Appendix_Figures_600dpi exists: False
+export_ep_s1_s2_s3.py lines 71-84 2D subsampling t_3step[::25, ::25] shape=(35, 35), valid_samples=815 [VERIFIED]
+
+=== [2] Candidate v2 Frozen 12 Files (sha256sum -c SHA256SUMS_CANDIDATE_V2) ===
+FigS1.png: OK
+FigS1.pdf: OK
+FigS2.png: OK
+FigS2.pdf: OK
+FigS3.png: OK
+FigS3.pdf: OK
+FigS4.png: OK
+FigS4.pdf: OK
+FigS5.png: OK
+FigS5.pdf: OK
+FigS6.png: OK
+FigS6.pdf: OK
+
+=== [3] Main Sealed 15 Files (sha256sum -c SHA256SUMS) ===
+Fig1.png: OK
+Fig2.png: OK
+Fig2.pdf: OK
+Fig3.png: OK
+Fig4.png: OK
+Fig5.png: OK
+Fig5.pdf: OK
+Fig6.png: OK
+Fig6.pdf: OK
+Fig7.png: OK
+Fig7.pdf: OK
+Fig8.png: OK
+Fig8.pdf: OK
+Graphical_Abstract.tif: OK
+Graphical_Abstract.pdf: OK
+
+=== [4] Round-1 Candidate 12 Files (sha256sum -c SHA256SUMS_CANDIDATE) ===
+FigS1.png: OK
+FigS1.pdf: OK
+FigS2.png: OK
+FigS2.pdf: OK
+FigS3.png: OK
+FigS3.pdf: OK
+FigS4.png: OK
+FigS4.pdf: OK
+FigS5.png: OK
+FigS5.pdf: OK
+FigS6.png: OK
+FigS6.pdf: OK
+
+=== [5] Locked Repo Inputs SHA-256 Verification ===
+311e3b7f4796125e9da949d8f699403a3b42a8bbbae0db021d3df2c151a4ab0a  EP_Round4_Outputs/EP_Appendix_S1_S2_S3_Native.npz  [OK]
+fa996f85152f3b30afdfdb9a9d342d8c04505c361751d5a9efe4af3207850bc6  EP_Round4_Outputs/EP_Round4_Clipped_GIS.json  [OK]
+b4d9ac51f37e4ec2caa32881ec4b22fb29499fff421e46ba2bd3aa8c524adb85  EP_BaseFix_Outputs/EP_LandCover_9Prov_851x851.npz  [OK]
+a4e888e38de77b3d7c0c555ca7fbc97d27a99bcc9e6aac5dd2976a1b32603218  EP_BaseFix_Outputs/EP_BaseFix_Pixel_Summary_UTC8_9Prov.npz  [OK]
+ac6468e0b3476ea2172adb311f21a36ff9a2591cf4df380e6193e14b01c583ef  EP_BaseFix_Outputs/EP_BaseFix_Verification_Report.json  [OK]
+2c486dbad12aa4459df1e75ed0676678cc09217b6f3253650156d86c40294ab1  EP_BaseFix_Outputs/EP_GBD2023_4Suite_Final_Report.json  [OK]
+b796171b61bda4c37627b268da3e98983bbc080af5f80f0d83da6a063ca63f23  EP_BaseFix_Outputs/EP_GBD2023_508Counties_4Suite_Summary.csv  [OK]
+b609cff23e3996e36c6e3ab118746b6e67e25733b18bd0c0997166ec49be89a3  EP_BaseFix_Outputs/EP_GBD2023_Provincial_4Suite_Summary.csv  [OK]
+dd53b45ef9507c8ee85fe02397d820240dcd870882d415989e2216eb1bb8a7d0  EP_Fig1_Fig4_Stats/EP_44Stations_Daily_Scatter_14808.csv  [OK]
+6a472be9cfd928ab6f6dd5bd4c7b3a77752cf016233eb9356be4e064b684e016  ❀61_重绘附录FigS1至S6候选版与三级碰撞质检_600dpi.py  [OK]
+0ef24598fdd55de13206bd6759eb612d4b1ed3705adc1d34c59b832509f9b01c  export_ep_s1_s2_s3.py  [OK]
+
+=== [6] Locked Upstream Inputs SHA-256 Verification ===
+a3498f244da66cae2ebdd0e73ba85129b23c846724420f2b994d2a9bc5d10765  /data/Machine_Learning/wangzonghan/YRD_PM25_Project/EP_UTC8_9Prov_Daily_Cube/PM25_Daily_H_2025_365x724201_float32.npy  [OK]
+de610572305ee661da77d74d0a1bf1c112ca6a1352076046f9a4ea16e2fbb275  /data/Machine_Learning/wangzonghan/YRD_PM25_Project/EP_UTC8_9Prov_Daily_Cube/dates_2025_UTC8_9Prov.json  [OK]
+00c07b3749f0bdc6f59abe8f3053523045955c725b3f27fe5fba1459b8c22c29  /home/wangzonghan/bisheshuju/训练集/YRD_PM25_Hourly_ML_Dataset_2025.parquet  [OK]
+
+=== [7] Git Diff (Text-Only Errata) ===
+diff --git a/EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi_v2/EP_Appendix_S1_to_S6_Candidate_v2_Audit_Report.json b/EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi_v2/EP_Appendix_S1_to_S6_Candidate_v2_Audit_Report.json
+index 08e34a1..b330bf2 100644
+--- a/EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi_v2/EP_Appendix_S1_to_S6_Candidate_v2_Audit_Report.json
++++ b/EP_BaseFix_Outputs/EP_Appendix_Figures_600dpi_v2/EP_Appendix_S1_to_S6_Candidate_v2_Audit_Report.json
+@@ -407,7 +407,7 @@
+     "FigS1": {
+       "scenario_timestamp_utc": "2025-01-15 02:00 UTC",
+       "netcdf_hour_index": 338,
+-      "rk_provenance": "Every 25th grid cell subsampled from the same 3-Step field -> OLS DEM elevation regression -> ordinary kriging of residuals (spatial structure comparison only)",
++      "rk_provenance": "2D subsampling t_3step[::25, ::25] at 25-cell intervals along both grid axes (retaining 815 valid samples; export_ep_s1_s2_s3.py lines 71-84) -> linear regression of temperature against DEM elevation -> ordinary kriging of residuals (spatial structural comparison only; not validation against independent meteorological observations)",
+       "valid_cells": 518600,
+       "t_3step_min_max_degC": [
+         -3.8795,
+@@ -975,8 +975,8 @@
+     }
+   },
+   "revised_english_captions": {
+-    "Figure_8": "Sensitivity of attributable non-accidental mortality differences between the hourly-aggregated (H) and direct-daily (D) exposure pathways across epidemiological parameter suites and observation-anchored station validation in 2025. (a) Long-term regional pathway differences (H − D, deaths; purple bars, left axis) and relative differences ((H − D)/D × 100%, %; teal circles, right axis) evaluated on the study's adult (≥25 years) non-accidental baseline mortality pool (2,404,569.20 deaths; national IHME GBD 2023 year-2021 conversion factor q_NE,25+ = 0.935935), comparing the Chinese cohort hazard ratio HR₁₀ = 1.11 (95% CI: 1.08–1.14) per 10 μg/m³ increase in PM₂.₅ (Yang et al., 2020) at counterfactual thresholds C₀ = 0 and 5 μg/m³ against the global meta-analytic pooled relative risk RR₁₀ = 1.08 (95% CI: 1.06–1.09) per 10 μg/m³ (Chen and Hoek, 2020) at C₀ = 5 μg/m³. (b) Short-term daily (2-day moving average, lag 0–1; January 1 evaluated using same-day concentration) pathway differences and relative differences ((H − D)/D × 100%; teal circles) evaluated on the study's all-age non-accidental baseline mortality pool (2,426,216.12 deaths; q_NE,all = 0.944361), comparing the 272-Chinese-city excess risk ER₁₀ = 0.41% (95% CI: 0.32%–0.50%) per 10 μg/m³ increase in PM₂.₅ (Liu et al., 2019) at reference concentrations C₀ = 0, 15, and 75 μg/m³ with ER₁₀ = 0.22% (95% posterior interval: 0.15%–0.28%) per 10 μg/m³ (Chen et al., 2017) at C₀ = 15 μg/m³. Bold x-axis labels in (a) (HR₁₀ = 1.11, C₀ = 5 μg/m³) and (b) (ER₁₀ = 0.41%, C₀ = 15 μg/m³) denote the primary long-term and short-term reference scenarios adopted in the main analysis; the ≥25-year and all-age populations specify the target baseline mortality pools applied in our burden calculations rather than identical source-cohort age ranges across all cited studies; and vertical error bars in (a, b) denote deterministic ranges propagated from the lower and upper endpoints of the published epidemiological effect-size intervals while holding modeled PM₂.₅ concentrations fixed (rather than joint statistical confidence intervals combining exposure and epidemiological uncertainties). (c) Monthly side-by-side short-term attributable non-accidental deaths under pathways H (light blue bars) and D (pink bars) from January to December 2025 (ER₁₀ = 0.41% per 10 μg/m³, C₀ = 15 μg/m³). (d) Left: relative bias of modeled attributable fraction (AF) against observation-derived AF ((AF_modeled − AF_observed)/AF_observed × 100%) under pathways H (light blue bars) and D (pink bars) at held-out test stations for long-term exposure (C₀ = 5 μg/m³, HR₁₀ = 1.11 per 10 μg/m³; n = 40 held-out test stations with ≥300 valid observation days in 2025) and short-term lag 0–1 exposure (C₀ = 15 and 75 μg/m³, ER₁₀ = 0.41% per 10 μg/m³; 44 held-out test stations comprising 14,808 valid station-days, including 14,759 consecutive two-day windows plus 44 series-start days and 5 post-gap single days evaluated with same-day concentrations), with error bars showing 95% percentile bootstrap confidence intervals from B = 1,000 station-cluster resamples holding HR₁₀ and ER₁₀ fixed. Right: percentage contributions (× 100%) of observed daily PM₂.₅ concentration regimes (<35, 35 to <75, and ≥75 μg/m³, with <75 μg/m³ combined at C₀ = 75 μg/m³) to the cumulative all-station-day short-term AF difference (∑AF_H − ∑AF_D), where regime binning follows observed same-day station PM₂.₅ and pathway AF follows each pathway's lag 0–1 concentration under identical fallback rules.",
+-    "Fig_S1": "Methodological spatial-structure comparison of 1-km downscaled 2-m air temperature across the nine-province study domain for a representative winter snapshot (15 January 2025, 02:00 UTC [10:00 UTC+8]; NetCDF hour index = 338) over the common valid mask (518,600 valid 1-km grid cells without nearest-neighbor extrapolation; unmodeled coastal, island, and domain-margin areas within the nine-province boundary are shaded in gray): (a) three-step topography-aware downscaling (3-Step; range: −3.88 to 11.86 °C), (b) regression kriging (RK; range: −3.20 to 12.04 °C), and (c) spatial difference (3-Step − RK; range: −8.44 to +4.76 °C). The RK field is reconstructed by subsampling every 25th grid cell from the same 3-Step temperature field, fitting a digital elevation model (DEM) linear regression, and interpolating residuals via ordinary kriging, and serves solely to compare spatial structural representation rather than to validate against independent ground meteorological observations.",
++    "Figure_8": "Sensitivity of attributable non-accidental mortality differences between the hourly-aggregated (H) and direct-daily (D) exposure pathways across epidemiological parameter suites and observation-anchored station validation in 2025. (a) Long-term regional pathway differences (H − D, deaths; purple bars, left axis) and relative differences ((H − D)/D × 100%, %; teal circles, right axis) evaluated on the study's adult (≥25 years) non-accidental baseline mortality pool (2,404,569.20 deaths; national IHME GBD 2023 year-2021 conversion factor q_NE,25+ = 0.935935), comparing the Chinese cohort hazard ratio HR₁₀ = 1.11 (95% CI: 1.08–1.14) per 10 μg/m³ increase in PM₂.₅ (Yang et al., 2020) at counterfactual thresholds C₀ = 0 and 5 μg/m³ against the global meta-analytic pooled relative risk RR₁₀ = 1.08 (95% CI: 1.06–1.09) per 10 μg/m³ (Chen and Hoek, 2020) at C₀ = 5 μg/m³. (b) Short-term daily (2-day moving average, lag 0–1; January 1 evaluated using same-day concentration) pathway differences (H − D, deaths; purple bars, left axis) and relative differences ((H − D)/D × 100%, %; teal circles, right axis) evaluated on the study's all-age non-accidental baseline mortality pool (2,426,216.12 deaths; q_NE,all = 0.944361), comparing the China-specific pooled estimate from 272 cities, ER₁₀ = 0.41% (95% CI: 0.32%–0.50%) per 10 μg/m³ increase in PM₂.₅ (Liu et al., 2019), at reference concentrations C₀ = 0, 15, and 75 μg/m³ with ER₁₀ = 0.22% (95% posterior interval: 0.15%–0.28%) per 10 μg/m³ (Chen et al., 2017) at C₀ = 15 μg/m³. Bold x-axis labels in (a) (HR₁₀ = 1.11, C₀ = 5 μg/m³) and (b) (ER₁₀ = 0.41%, C₀ = 15 μg/m³) denote the primary long-term and short-term reference scenarios adopted in the main analysis; the ≥25-year and all-age populations specify the target baseline mortality pools applied in our burden calculations rather than identical source-cohort age ranges across all cited studies; and vertical error bars in (a, b) denote deterministic ranges propagated from the lower and upper endpoints of the published epidemiological effect-size intervals while holding modeled PM₂.₅ concentrations fixed (rather than joint statistical confidence intervals combining exposure and epidemiological uncertainties). (c) Monthly side-by-side short-term attributable non-accidental deaths under pathways H (light blue bars) and D (pink bars) from January to December 2025 (ER₁₀ = 0.41% per 10 μg/m³, C₀ = 15 μg/m³). (d) Left: relative bias of modeled attributable fraction (AF) against observation-derived AF ((AF_modeled − AF_observed)/AF_observed × 100%) under pathways H (light blue bars) and D (pink bars) at held-out test stations for long-term exposure (C₀ = 5 μg/m³, HR₁₀ = 1.11 per 10 μg/m³; n = 40 held-out test stations with ≥300 valid observation days in 2025) and short-term lag 0–1 exposure (C₀ = 15 and 75 μg/m³, ER₁₀ = 0.41% per 10 μg/m³; 44 held-out test stations comprising 14,808 valid station-days, including 14,759 consecutive two-day windows plus 44 series-start days and 5 post-gap single days evaluated with same-day concentrations), with error bars showing 95% percentile bootstrap confidence intervals from B = 1,000 station-cluster resamples holding HR₁₀ and ER₁₀ fixed. Relative biases were calculated from equally weighted station-level mean AFs for long-term exposure and from summed AFs across all valid station-days for short-term exposure. Right: percentage contributions (× 100%) of observed daily PM₂.₅ concentration regimes (<35, 35 to <75, and ≥75 μg/m³, with <75 μg/m³ combined at C₀ = 75 μg/m³) to the cumulative all-station-day short-term AF difference (∑AF_H − ∑AF_D), where regime binning follows observed same-day station PM₂.₅ and pathway AF follows each pathway's lag 0–1 concentration under identical fallback rules.",
++    "Fig_S1": "Methodological spatial-structure comparison of 1-km downscaled 2-m air temperature across the nine-province study domain for a representative winter snapshot (15 January 2025, 02:00 UTC [10:00 UTC+8]; NetCDF hour index = 338) over the common valid mask (518,600 valid 1-km grid cells without nearest-neighbor extrapolation; unmodeled coastal, island, and domain-margin areas within the nine-province boundary are shaded in gray): (a) three-step topography-aware downscaling (3-Step; range: −3.88 to 11.86 °C), (b) regression kriging (RK; range: −3.20 to 12.04 °C), and (c) spatial difference (3-Step − RK; range: −8.44 to +4.76 °C). The difference color scale saturates at ±3 °C. The RK field was reconstructed by sampling the same 3-Step temperature field at 25-cell intervals along both grid axes, retaining 815 valid samples, fitting a linear regression of temperature against digital elevation model (DEM) elevation, and interpolating the residuals using ordinary kriging. This comparison assesses spatial structural representation and does not constitute validation against independent meteorological observations.",
+     "Fig_S2": "Spatial distributions of 1-km grid-cell area fractions (0–1) for the nine land-cover classes aggregated from the 1-m SinoLC-1 dataset across the nine-province land mask (564,009 valid 1-km land grid cells, pixel-aligned with the locked PM₂.₅ modeling domain; class fractions sum to unity at every valid land cell): (a) cropland, (b) forest, (c) building, (d) inland water, (e) traffic, (f) barren land, (g) grassland, (h) shrubland, and (i) wetland.",
+     "Fig_S3": "Hourly out-of-sample PM₂.₅ validation density scatter plots comparing (a) Random Forest (RF) and (b) CatBoost predictions against ground observations across the canonical 44 held-out test stations in 2025 (N = 338,132 station-hours; UTC+8). Axes are displayed over 0–300 μg/m³, with 46 (RF) and 75 (CatBoost, comprising 33 negative predictions and 42 pairs above 300 μg/m³) station-hour pairs falling outside the plotting window; all evaluation metrics (R², RMSE, and MAE) and ordinary least-squares regression lines (solid red; dashed black: 1:1 reference) are computed using all 338,132 unmodified pairs without removing negative predictions or high-concentration values.",
+     "Fig_S4": "Monthly mean 1-km PM₂.₅ spatial fields (January–December 2025, UTC+8) generated by applying daily inverse-distance-weighted residual assimilation (RF–IDW; k = 15, p = 2) from the 254 training/validation stations to the hourly-aggregated (H) daily PM₂.₅ cube, overlaid with observed monthly means at active stations among the 44 held-out test sites. Panel headers report pooled out-of-sample daily evaluation metrics (R², RMSE in μg/m³, normalized mean bias [NMB], and pooled valid station-days n; 12-month total = 14,808 station-days, reducing annual pooled RMSE on the same 1-km H grid from 9.22 to 7.36 μg/m³, or 20.18%, without filtering stations by R² or minimum monthly valid days).",
+diff --git a/❀62_重绘附录FigS1至S6候选版v2与专项质检_600dpi.py b/❀62_重绘附录FigS1至S6候选版v2与专项质检_600dpi.py
+index 11fc27a..5e2782e 100644
+--- a/❀62_重绘附录FigS1至S6候选版v2与专项质检_600dpi.py
++++ b/❀62_重绘附录FigS1至S6候选版v2与专项质检_600dpi.py
+@@ -321,7 +321,7 @@ def build_fig_s1(land_path, prov_paths, city_paths):
+     return save_and_audit(fig, "FigS1"), {
+         "scenario_timestamp_utc": "2025-01-15 02:00 UTC",
+         "netcdf_hour_index": 338,
+-        "rk_provenance": "Every 25th grid cell subsampled from the same 3-Step field -> OLS DEM elevation regression -> ordinary kriging of residuals (spatial structure comparison only)",
++        "rk_provenance": "2D subsampling t_3step[::25, ::25] at 25-cell intervals along both grid axes (retaining 815 valid samples; export_ep_s1_s2_s3.py lines 71-84) -> linear regression of temperature against DEM elevation -> ordinary kriging of residuals (spatial structural comparison only; not validation against independent meteorological observations)",
+         "valid_cells": int(common_valid.sum()),
+         "t_3step_min_max_degC": [round(min_3s, 4), round(max_3s, 4)],
+         "t_rk_min_max_degC": [round(min_rk, 4), round(max_rk, 4)],
+@@ -849,46 +849,58 @@ def build_fig_s6(prov_paths, county_paths, county_geoms):
+ 
+ REVISED_ENGLISH_CAPTIONS = {
+     "Figure_8": (
+-        "Sensitivity of attributable non-accidental mortality differences between the hourly-aggregated (H) and direct-daily (D) "
+-        "exposure pathways across epidemiological parameter suites and observation-anchored station validation in 2025. "
+-        "(a) Long-term regional pathway differences (H \u2212 D, deaths; purple bars, left axis) and relative differences "
+-        "((H \u2212 D)/D \u00d7 100%, %; teal circles, right axis) evaluated on the study's adult (\u226525 years) non-accidental "
+-        "baseline mortality pool (2,404,569.20 deaths; national IHME GBD 2023 year-2021 conversion factor q_NE,25+ = 0.935935), "
+-        "comparing the Chinese cohort hazard ratio HR\u2081\u2080 = 1.11 (95% CI: 1.08\u20131.14) per 10 \u03bcg/m\u00b3 increase in PM\u2082.\u2085 "
+-        "(Yang et al., 2020) at counterfactual thresholds C\u2080 = 0 and 5 \u03bcg/m\u00b3 against the global meta-analytic pooled relative risk "
+-        "RR\u2081\u2080 = 1.08 (95% CI: 1.06\u20131.09) per 10 \u03bcg/m\u00b3 (Chen and Hoek, 2020) at C\u2080 = 5 \u03bcg/m\u00b3. "
+-        "(b) Short-term daily (2-day moving average, lag 0\u20131; January 1 evaluated using same-day concentration) pathway differences "
+-        "and relative differences ((H \u2212 D)/D \u00d7 100%; teal circles) evaluated on the study's all-age non-accidental baseline mortality pool "
+-        "(2,426,216.12 deaths; q_NE,all = 0.944361), comparing the 272-Chinese-city excess risk ER\u2081\u2080 = 0.41% (95% CI: 0.32%\u20130.50%) "
+-        "per 10 \u03bcg/m\u00b3 increase in PM\u2082.\u2085 (Liu et al., 2019) at reference concentrations C\u2080 = 0, 15, and 75 \u03bcg/m\u00b3 with "
+-        "ER\u2081\u2080 = 0.22% (95% posterior interval: 0.15%\u20130.28%) per 10 \u03bcg/m\u00b3 (Chen et al., 2017) at C\u2080 = 15 \u03bcg/m\u00b3. "
+-        "Bold x-axis labels in (a) (HR\u2081\u2080 = 1.11, C\u2080 = 5 \u03bcg/m\u00b3) and (b) (ER\u2081\u2080 = 0.41%, C\u2080 = 15 \u03bcg/m\u00b3) denote the "
+-        "primary long-term and short-term reference scenarios adopted in the main analysis; the \u226525-year and all-age populations "
+-        "specify the target baseline mortality pools applied in our burden calculations rather than identical source-cohort age ranges across "
+-        "all cited studies; and vertical error bars in (a, b) denote deterministic ranges propagated from the lower and upper endpoints of the "
+-        "published epidemiological effect-size intervals while holding modeled PM\u2082.\u2085 concentrations fixed (rather than joint statistical "
+-        "confidence intervals combining exposure and epidemiological uncertainties). "
+-        "(c) Monthly side-by-side short-term attributable non-accidental deaths under pathways H (light blue bars) and D (pink bars) from "
+-        "January to December 2025 (ER\u2081\u2080 = 0.41% per 10 \u03bcg/m\u00b3, C\u2080 = 15 \u03bcg/m\u00b3). "
+-        "(d) Left: relative bias of modeled attributable fraction (AF) against observation-derived AF ((AF_modeled \u2212 AF_observed)/AF_observed \u00d7 100%) "
+-        "under pathways H (light blue bars) and D (pink bars) at held-out test stations for long-term exposure (C\u2080 = 5 \u03bcg/m\u00b3, "
+-        "HR\u2081\u2080 = 1.11 per 10 \u03bcg/m\u00b3; n = 40 held-out test stations with \u2265300 valid observation days in 2025) and short-term lag 0\u20131 "
+-        "exposure (C\u2080 = 15 and 75 \u03bcg/m\u00b3, ER\u2081\u2080 = 0.41% per 10 \u03bcg/m\u00b3; 44 held-out test stations comprising 14,808 valid station-days, "
+-        "including 14,759 consecutive two-day windows plus 44 series-start days and 5 post-gap single days evaluated with same-day concentrations), "
+-        "with error bars showing 95% percentile bootstrap confidence intervals from B = 1,000 station-cluster resamples holding HR\u2081\u2080 and ER\u2081\u2080 fixed. "
+-        "Right: percentage contributions (\u00d7 100%) of observed daily PM\u2082.\u2085 concentration regimes (<35, 35 to <75, and \u226575 \u03bcg/m\u00b3, with "
+-        "<75 \u03bcg/m\u00b3 combined at C\u2080 = 75 \u03bcg/m\u00b3) to the cumulative all-station-day short-term AF difference (\u2211AF_H \u2212 \u2211AF_D), where "
+-        "regime binning follows observed same-day station PM\u2082.\u2085 and pathway AF follows each pathway's lag 0\u20131 concentration under identical fallback rules."
++        "Sensitivity of attributable non-accidental mortality differences between the hourly-aggregated (H) and "
++        "direct-daily (D) exposure pathways across epidemiological parameter suites and observation-anchored "
++        "station validation in 2025. (a) Long-term regional pathway differences (H \u2212 D, deaths; purple bars, "
++        "left axis) and relative differences ((H \u2212 D)/D \xd7 100%, %; teal circles, right axis) evaluated on the "
++        "study's adult (\u226525 years) non-accidental baseline mortality pool (2,404,569.20 deaths; national IHME "
++        "GBD 2023 year-2021 conversion factor q_NE,25+ = 0.935935), comparing the Chinese cohort hazard ratio "
++        "HR\u2081\u2080 = 1.11 (95% CI: 1.08\u20131.14) per 10 \u03bcg/m\xb3 increase in PM\u2082.\u2085 (Yang et al., 2020) at counterfactual "
++        "thresholds C\u2080 = 0 and 5 \u03bcg/m\xb3 against the global meta-analytic pooled relative risk RR\u2081\u2080 = 1.08 (95% "
++        "CI: 1.06\u20131.09) per 10 \u03bcg/m\xb3 (Chen and Hoek, 2020) at C\u2080 = 5 \u03bcg/m\xb3. (b) Short-term daily (2-day moving "
++        "average, lag 0\u20131; January 1 evaluated using same-day concentration) pathway differences (H \u2212 D, "
++        "deaths; purple bars, left axis) and relative differences ((H \u2212 D)/D \xd7 100%, %; teal circles, right "
++        "axis) evaluated on the study's all-age non-accidental baseline mortality pool (2,426,216.12 deaths; "
++        "q_NE,all = 0.944361), comparing the China-specific pooled estimate from 272 cities, ER\u2081\u2080 = 0.41% (95% "
++        "CI: 0.32%\u20130.50%) per 10 \u03bcg/m\xb3 increase in PM\u2082.\u2085 (Liu et al., 2019), at reference concentrations C\u2080 = "
++        "0, 15, and 75 \u03bcg/m\xb3 with ER\u2081\u2080 = 0.22% (95% posterior interval: 0.15%\u20130.28%) per 10 \u03bcg/m\xb3 (Chen et al., "
++        "2017) at C\u2080 = 15 \u03bcg/m\xb3. Bold x-axis labels in (a) (HR\u2081\u2080 = 1.11, C\u2080 = 5 \u03bcg/m\xb3) and (b) (ER\u2081\u2080 = 0.41%, "
++        "C\u2080 = 15 \u03bcg/m\xb3) denote the primary long-term and short-term reference scenarios adopted in the main "
++        "analysis; the \u226525-year and all-age populations specify the target baseline mortality pools applied in "
++        "our burden calculations rather than identical source-cohort age ranges across all cited studies; and "
++        "vertical error bars in (a, b) denote deterministic ranges propagated from the lower and upper "
++        "endpoints of the published epidemiological effect-size intervals while holding modeled PM\u2082.\u2085 "
++        "concentrations fixed (rather than joint statistical confidence intervals combining exposure and "
++        "epidemiological uncertainties). (c) Monthly side-by-side short-term attributable non-accidental deaths "
++        "under pathways H (light blue bars) and D (pink bars) from January to December 2025 (ER\u2081\u2080 = 0.41% per "
++        "10 \u03bcg/m\xb3, C\u2080 = 15 \u03bcg/m\xb3). (d) Left: relative bias of modeled attributable fraction (AF) against "
++        "observation-derived AF ((AF_modeled \u2212 AF_observed)/AF_observed \xd7 100%) under pathways H (light blue "
++        "bars) and D (pink bars) at held-out test stations for long-term exposure (C\u2080 = 5 \u03bcg/m\xb3, HR\u2081\u2080 = 1.11 "
++        "per 10 \u03bcg/m\xb3; n = 40 held-out test stations with \u2265300 valid observation days in 2025) and short-term "
++        "lag 0\u20131 exposure (C\u2080 = 15 and 75 \u03bcg/m\xb3, ER\u2081\u2080 = 0.41% per 10 \u03bcg/m\xb3; 44 held-out test stations "
++        "comprising 14,808 valid station-days, including 14,759 consecutive two-day windows plus 44 "
++        "series-start days and 5 post-gap single days evaluated with same-day concentrations), with error bars "
++        "showing 95% percentile bootstrap confidence intervals from B = 1,000 station-cluster resamples holding "
++        "HR\u2081\u2080 and ER\u2081\u2080 fixed. Relative biases were calculated from equally weighted station-level mean AFs for "
++        "long-term exposure and from summed AFs across all valid station-days for short-term exposure. Right: "
++        "percentage contributions (\xd7 100%) of observed daily PM\u2082.\u2085 concentration regimes (<35, 35 to <75, and "
++        "\u226575 \u03bcg/m\xb3, with <75 \u03bcg/m\xb3 combined at C\u2080 = 75 \u03bcg/m\xb3) to the cumulative all-station-day short-term AF "
++        "difference (\u2211AF_H \u2212 \u2211AF_D), where regime binning follows observed same-day station PM\u2082.\u2085 and pathway "
++        "AF follows each pathway's lag 0\u20131 concentration under identical fallback rules."
+     ),
+     "Fig_S1": (
+-        "Methodological spatial-structure comparison of 1-km downscaled 2-m air temperature across the nine-province study domain "
+-        "for a representative winter snapshot (15 January 2025, 02:00 UTC [10:00 UTC+8]; NetCDF hour index = 338) over the common valid "
+-        "mask (518,600 valid 1-km grid cells without nearest-neighbor extrapolation; unmodeled coastal, island, and domain-margin areas "
+-        "within the nine-province boundary are shaded in gray): (a) three-step topography-aware downscaling (3-Step; range: \u22123.88 to 11.86 \u00b0C), "
+-        "(b) regression kriging (RK; range: \u22123.20 to 12.04 \u00b0C), and (c) spatial difference (3-Step \u2212 RK; range: \u22128.44 to +4.76 \u00b0C). "
+-        "The RK field is reconstructed by subsampling every 25th grid cell from the same 3-Step temperature field, fitting a digital elevation "
+-        "model (DEM) linear regression, and interpolating residuals via ordinary kriging, and serves solely to compare spatial structural "
+-        "representation rather than to validate against independent ground meteorological observations."
++        "Methodological spatial-structure comparison of 1-km downscaled 2-m air temperature across the "
++        "nine-province study domain for a representative winter snapshot (15 January 2025, 02:00 UTC [10:00 "
++        "UTC+8]; NetCDF hour index = 338) over the common valid mask (518,600 valid 1-km grid cells without "
++        "nearest-neighbor extrapolation; unmodeled coastal, island, and domain-margin areas within the "
++        "nine-province boundary are shaded in gray): (a) three-step topography-aware downscaling (3-Step; "
++        "range: \u22123.88 to 11.86 \xb0C), (b) regression kriging (RK; range: \u22123.20 to 12.04 \xb0C), and (c) spatial "
++        "difference (3-Step \u2212 RK; range: \u22128.44 to +4.76 \xb0C). The difference color scale saturates at \xb13 \xb0C. The "
++        "RK field was reconstructed by sampling the same 3-Step temperature field at 25-cell intervals along "
++        "both grid axes, retaining 815 valid samples, fitting a linear regression of temperature against "
++        "digital elevation model (DEM) elevation, and interpolating the residuals using ordinary kriging. This "
++        "comparison assesses spatial structural representation and does not constitute validation against "
++        "independent meteorological observations."
+     ),
+     "Fig_S2": (
+         "Spatial distributions of 1-km grid-cell area fractions (0\u20131) for the nine land-cover classes aggregated from the 1-m SinoLC-1 "
