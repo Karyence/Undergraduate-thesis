@@ -1,0 +1,120 @@
+{
+  "Generated_At": "2026-12-28 09:56:48",
+  "Elapsed_Seconds": 11.04,
+  "Source_Cube_Dir": "/data/Machine_Learning/wangzonghan/YRD_PM25_Project/EP_UTC8_9Prov_Daily_Cube",
+  "YRD4_Populated_Cells": 307304,
+  "Grids_CSV_Exact_Match": false,
+  "Locked_75_Assertion_Passed": true,
+  "YRD4_Total": {
+    "n_cells": 307304,
+    "pop_all_ages": 235977154.66028973,
+    "ge_75": {
+      "Hour_RF_days": 14.855770762282907,
+      "Day_RF_days": 13.128333562502524,
+      "diff_days": 1.7274371997803826,
+      "rel_diff_pct": 13.15808431859419
+    },
+    "ge_60": {
+      "Hour_RF_days": 35.012015317959246,
+      "Day_RF_days": 29.30264011105152,
+      "diff_days": 5.709375206907726,
+      "rel_diff_pct": 19.484166564071575
+    },
+    "ge_50": {
+      "Hour_RF_days": 58.685539213102366,
+      "Day_RF_days": 52.547160996372305,
+      "diff_days": 6.138378216730061,
+      "rel_diff_pct": 11.681655298473377
+    }
+  },
+  "By_Province": {
+    "Shanghai": {
+      "n_cells": 6849,
+      "pop_all_ages": 25014551.7136664,
+      "ge_75": {
+        "Hour_RF_days": 8.375009500413416,
+        "Day_RF_days": 7.07899416022996,
+        "diff_days": 1.2960153401834562,
+        "rel_diff_pct": 18.30790237777729
+      },
+      "ge_60": {
+        "Hour_RF_days": 22.79982092456456,
+        "Day_RF_days": 18.692981707144533,
+        "diff_days": 4.106839217420028,
+        "rel_diff_pct": 21.969952583061573
+      },
+      "ge_50": {
+        "Hour_RF_days": 43.422378561148896,
+        "Day_RF_days": 37.99372380700277,
+        "diff_days": 5.428654754146123,
+        "rel_diff_pct": 14.288293460578208
+      }
+    },
+    "Jiangsu": {
+      "n_cells": 94477,
+      "pop_all_ages": 84780435.46436895,
+      "ge_75": {
+        "Hour_RF_days": 16.213766958218983,
+        "Day_RF_days": 15.533828021001986,
+        "diff_days": 0.6799389372169973,
+        "rel_diff_pct": 4.377149896971364
+      },
+      "ge_60": {
+        "Hour_RF_days": 38.54903696151898,
+        "Day_RF_days": 33.57958641678822,
+        "diff_days": 4.969450544730762,
+        "rel_diff_pct": 14.799022486608918
+      },
+      "ge_50": {
+        "Hour_RF_days": 61.30376091963442,
+        "Day_RF_days": 57.23129451877166,
+        "diff_days": 4.0724664008627585,
+        "rel_diff_pct": 7.115803399356979
+      }
+    },
+    "Zhejiang": {
+      "n_cells": 81489,
+      "pop_all_ages": 64978439.34196401,
+      "ge_75": {
+        "Hour_RF_days": 5.99281634923577,
+        "Day_RF_days": 4.35765571483459,
+        "diff_days": 1.6351606344011795,
+        "rel_diff_pct": 37.52386010750388
+      },
+      "ge_60": {
+        "Hour_RF_days": 20.89221448320007,
+        "Day_RF_days": 14.72583263720025,
+        "diff_days": 6.166381845999821,
+        "rel_diff_pct": 41.87458867638064
+      },
+      "ge_50": {
+        "Hour_RF_days": 42.96428891069202,
+        "Day_RF_days": 35.43674183370219,
+        "diff_days": 7.527547076989826,
+        "rel_diff_pct": 21.24220988575969
+      }
+    },
+    "Anhui": {
+      "n_cells": 124489,
+      "pop_all_ages": 61203728.14029041,
+      "ge_75": {
+        "Hour_RF_days": 25.032973908626435,
+        "Day_RF_days": 21.580230527665066,
+        "diff_days": 3.452743380961369,
+        "rel_diff_pct": 15.999566717024077
+      },
+      "ge_60": {
+        "Hour_RF_days": 50.09434744238685,
+        "Day_RF_days": 43.190236579711396,
+        "diff_days": 6.904110862675452,
+        "rel_diff_pct": 15.985350878857322
+      },
+      "ge_50": {
+        "Hour_RF_days": 77.98778582571586,
+        "Day_RF_days": 70.172446151997,
+        "diff_days": 7.815339673718867,
+        "rel_diff_pct": 11.137333956964325
+      }
+    }
+  }
+}
